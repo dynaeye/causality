@@ -4,7 +4,7 @@ import Foundation
 /// 命令行与 App 共用的版本号。发版时和 project.yml 的 MARKETING_VERSION 一起改。
 public enum CausalityBuild {
     /// 与 project.yml 的 MARKETING_VERSION 必须一致；scripts/check.sh 会核对。
-    public static let version = "1.0.2"
+    public static let version = "1.0.3"
 }
 
 public struct StoryProject: Codable, Sendable, Equatable {
