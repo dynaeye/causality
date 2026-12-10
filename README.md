@@ -4,7 +4,7 @@
 
 A writing tool for long-form branching stories. Causality puts scene, decision, and consequence on one surface, so the shape of the book stays visible while you draft, and the manuscript and its diagram come out when you finish.
 
-Requires macOS 15.0 or later, on Apple Silicon or Intel. [Download the DMG](https://github.com/dynaeye/causality/releases/download/v1.0.1/Causality-1.0.1.dmg) and drag Causality into Applications.
+Requires macOS 15.0 or later, on Apple Silicon or Intel. [Download the DMG](https://github.com/dynaeye/causality/releases/download/v1.0.2/Causality-1.0.2.dmg) and drag Causality into Applications.
 
 ![Start page: new project, open project](docs/images/00-startpage.png)
 
@@ -79,6 +79,7 @@ One column per chapter, first to last left to right, your order top to bottom. T
 - **Drag and drop**: cards move within a column and across columns; on release a card lands where you dropped it, and edges and text follow it.
 - **Where the mainline runs**: cards on the mainline carry an accent bar on the left, so mainline and subplot read apart at a glance.
 - **Branch groups**: a fork shows a small marker and a branch number (1, 2, 3, …), each branch in its own colour, and a diamond where routes merge again. A group folds into one small card, and the right-click menu lets you write the condition that sends a reader down a branch, saved with the project.
+- **Chapter order**: drag the handle at the left of a chapter header, or use Move Chapter Left / Right (左移一章 / 右移一章) in that header's menu. Cards travel with their chapter.
 
 ### 3.2 Outline
 
@@ -107,6 +108,7 @@ Two readings: the relationship graph and the matrix.
 
 - Relationship graph: one card per character, growing with its content. A solid edge means the two appear in scenes together, thicker where they share more; a dashed edge means cause or kinship. Hover an edge to see the scene it came from. Cards drag anywhere and remember where you put them.
 - Matrix: each cell is one character in one chapter, in one of four states — on stage, mentioned but off stage, absent from that chapter, chapter not written yet. Beside the matrix sit the per-chapter word counts, the first and last appearance, and the longest gap. Click a cell to jump to that scene.
+- Relations read one way round: **this character is the [relation] of [character]**. Pick the person and the relation in the character's detail and the direction is fixed, so a kinship or a debt never gets read backwards.
 
 ---
 
@@ -119,9 +121,12 @@ These words come up throughout the interface, and half a minute here makes the r
 | Scene | A narrative unit with text of its own, its opening shown on the card. The interface says card, writing mode says scene, and both mean this | A scene reached by several routes still stores one body, so there is one place to edit |
 | Decision | A kind of scene: the reader arrives and picks a route, with the options and their conditions living on the edges | Editing options or reasons leaves the scene itself alone |
 | Ending | The other kind: a scene with nowhere left to go | Marking endings lets Story Check find problems such as an ending nobody can reach |
-| Idea card | A thought that stays on the board and stays out of the outline | An idea in the manuscript turns into an unwritten scene in the outline |
+| Idea card | A thought kept as a card of its own, badged as an idea and listed in the outline after the scene it follows | A line you are not ready to write stays in view without becoming a half-written scene |
 | Story link | A causal edge between two scenes, with one line of causality and an optional condition. Drawing one says the later scene follows from the earlier | That line is written for you; the app never reads it to judge the plot |
 | Story fact | A worldbuilding entry at one of three levels: draft, confirmed, locked | The levels differ in strictness, and the AI may touch only the loosest |
+| Library entry | An item, skill, or attribute kept outside the prose: who holds it, where it appears, what it is worth | Gear and numbers stay tracked without being written into the book |
+| Category | A grouping inside the library; one entry can sit in several | A relation can point at a whole category, so a recipe is one edge, not a paragraph |
+| Narration | One line attached to a scene that appears only when its conditions match — weather, time of day, mood, company | Variants of a scene without cutting a branch for each one |
 | Thread | A setup, theme, or character arc that spans chapters, lined up along them so you can follow it end to end | One thread crosses many chapters, so you stop flipping through them |
 | Chapter | A container for reading order; a card belongs to exactly one | Deleting a chapter deletes its cards, and one Undo brings them all back |
 
@@ -149,11 +154,15 @@ Scene Craft is a set of writing prompts you set yourself: point of view (whose e
 
 **While you type**: long text such as scene bodies, notes, and character summaries is not recomputed on every keystroke; it lands when you pause or move away. Save, export, and AI requests carry the last input along, so the final paragraph is never lost.
 
-### 5.3 Idea cards and drafts
+### 5.3 Cards, ideas, and drafts
 
-A thought that arrives mid-sentence is a shame to lose and a mess to push straight into the manuscript.
+A card in a chapter is one of three kinds:
 
-Use Story › New Idea Card, or insert a card at the foot of a column and write that single line. Idea cards carry a small corner badge, stay out of the outline, and take no part in causality. Right-click Convert to Scene and the card becomes a real scene, keeping its number, image, and place on the board; from then on it appears in the outline and the story graph.
+- **Scene**: the body that counts for causality, word count, and Play Through.
+- **Idea**: a line or a direction not written yet, carrying an Idea badge.
+- **Scene setting** (场景设定): the environment, rules, or narration notes for that chapter or scene — the smell of the school at dawn, when the market closes, the rain that never stops in this chapter — written down instead of forced into the body.
+
+A card inserted into a chapter starts as an idea. Right-click Convert to Scene, or Change to Scene Setting (改为场景设定), and the card keeps its number, image, and place on the board; the reverse works too. Ideas and scene settings show in the outline after the scene rows, badged and summarised, so a chapter can be tidied by kind; they take no word count, stay out of the story graph, and take no part in Story Check or the character matrix. Story › New Idea Card still makes an idea that belongs to no chapter, and converting that one to a scene setting puts it in the current chapter.
 
 Drafts are a separate matter. A new project is stored as a draft first, so closing the window loses nothing, and the permanent location is chosen at the first save. The start page lists drafts and recently opened projects (at most 5 recent and 3 drafts); right-click to reveal in Finder, save a copy, copy the path, or move an unwanted one to the Trash. Drafts beyond the retained count, or untouched for 30 days, go to the Trash on their own; projects already saved for real are unaffected.
 
@@ -227,18 +236,50 @@ Before sending, the materials going out this round are listed under the input an
 
 **How much goes in one request**: up to roughly ten thousand-plus words of material, trimmed against the service's own limits when it runs over. Delete anything you would rather keep back before sending. A failed request retries twice on its own and keeps whatever arrived.
 
+The panel names the two models it will actually use, so splitting the work between services never leaves you guessing whether a change in Settings took effect. Accepting a proposal keeps whatever you edited after it was generated.
+
 ### 5.10 Story Facts
 
 Worldbuilding entries come at three levels: draft, confirmed, and locked. Drafts stay on this Mac; confirmed entries travel with the material sent to the AI; locked entries cannot be changed, deleted, or unlocked by the AI, and deleting a scene that references one leaves the fact standing.
 
-### 5.11 Importing Markdown
+### 5.11 Library
+
+What a character carries does not have to be written into the prose. Story › Library, or the Library entry in the sidebar, holds three kinds of entry:
+
+- **Items**: who holds one, which scenes it appears in, where it came from, what limits it.
+- **Skills**: what they do, what they cost, who can use them.
+- **Attributes**: a value, a state, how it changes as the story moves.
+
+They do not hang off the same thing:
+
+- **Skills and attributes belong to a character.** A new one goes to the protagonist by default (to the first character when none is marked) and can be moved to somebody else. The holder can change but never lapse: the last holder's tick is locked, so the entry changes hands rather than losing them.
+- **Items can belong to a character or to a scene.** The Entries section of a scene's inspector lists items only, one click to attach or detach; skills and attributes do not attach to scenes, they appear wherever their holder does.
+- **Skills and attributes carry a current value and a limit** — health 72 / 100, for instance. Nothing drops below zero, nothing passes its limit, and the `+` / `−` buttons and the command line clamp the same way.
+- **One character can be marked the protagonist**, the first by default and changeable in that character's detail. The mark follows them into the character map, the matrix, scene casts, and exports.
+
+The sidebar and the character map list what each character holds. Markdown and PDF exports collect the library at the end, sorted into items, skills, and attributes and following the outline; attributes and skills carry their numbers, and a single route takes only what that route uses.
+
+**Categories and relations.** Items, skills, and attributes each get categories of their own — food, weapons, medicine, herbs; swordwork, poison, hidden weapons — and one entry can sit in several. The sidebar holds the three kinds and the categories beneath them, with no "all" above them: a kind opens its categories and entries, a category or entry opens its detail. The switch at the top of the library flips between **Entry** and **Map**, and **New relation** connects materials to what they make. The map draws only what already has relations, scoped to the current kind, category, or entry and running from output to input; entries without relations stay off it. A relation can point at an entry or at a whole category, so "any herb plus any pill base makes a pill" and "swordwork plus poison makes a poisoned palm" are one edge rather than a paragraph. An entry's relation row creates one either way — use as output, or use as input. Deleting a category keeps its entries; relations that referenced it go with it, and Undo brings them back.
+
+### 5.12 Narration
+
+One scene often needs small lines that change with the situation: what someone is thinking in the rain, the cat's running commentary, the noise of a market. They live in the Narration section of a scene's inspector, each attached to that scene, each with conditions:
+
+- Kind: narration, inner voice, pet, environment, or note.
+- Speaker: a character, or a free name such as "the inn's cat".
+- Conditions: weather, time of day, mood, situation, companion, place, or a custom value. All of them have to match before the line appears; leave a value empty and any value passes, write `rain|snow` and either one does. With no condition at all, the line shows every time.
+- Priority: when several lines match, the higher number comes first.
+
+Narration stays out of the body, the word count, and Story Check. PDF export gives it a paragraph of its own after each scene's text, with kind, speaker, and conditions; Markdown does the same.
+
+### 5.13 Importing Markdown
 
 If you already have a script, a scene breakdown, or a settings document, the first card does not have to be blank. Use File › Import Markdown…, pick a `.md`, and the format decides between two routes:
 
 - The file holds a table headed "Beat and Timing" → **storyboard import**: each row becomes a card, placed in its chapter in table order, with the last three columns written into the scene (what the player sees / does / leaves). The cards are joined causally in row order, and each edge takes the first sentence of the last column, so the chain is there from the start and you can redraw it on the story graph afterwards.
 - Plain Markdown → **prose import**: `#` names the book, `##` is a chapter, `###` (or `####`) is a scene, and paragraphs go into scenes; sections such as `## Characters`, `## Places`, and `## Settings` are read as lists of entities rather than chapters; the Chinese headers `## 人物`, `## 地点`, and `## 设定` are recognised in any language, as are the aliases `## Roles`, `## Locations`, `## Facts`, and `## World`.
 
-An imported project behaves like a new one: stored as a draft first, with the permanent location chosen at the first save. Prose import reports how many chapters and scenes it found ("Imported as plain Markdown: N chapters, M scenes."), and parsing problems arrive as notes — fix the source and import again.
+An imported project behaves like a new one: stored as a draft first, with the permanent location chosen at the first save. Prose import reports how many chapters and scenes it found ("Imported as plain Markdown: N chapters, M scenes."), and parsing problems arrive as notes — fix the source and import again. Importing never writes over a project you already have; choose another name or another folder, or on the command line ask for `--overwrite`.
 
 ---
 
@@ -399,6 +440,7 @@ Everything here is also in the menus, so none of it needs memorising.
 | `⇧⌘A` | Story Check |
 | `⇧⌘B` | Branch Synopsis |
 | `⇧⌘L` | Threads |
+| `⇧⌘K` | Library |
 | `⌥⌘P` | Play Through |
 | `⌥⌘I` / `⌥⌘R` | Show Inspector / Focus Mode |
 | `⌘,` | Settings |
