@@ -108,6 +108,11 @@ struct RootView: View {
                     session.routeEndingID = session.project?.nodes.first { $0.title == title }?.id
                 }
                 if arguments.contains("--ai") { session.detailMode = .ai }
+                if arguments.contains("--library") { session.openLibrary() }
+                if let entryIndex = arguments.firstIndex(of: "--library-entry"), entryIndex + 1 < arguments.count {
+                    let name = arguments[entryIndex + 1]
+                    session.openLibrary(focus: session.project?.library.first { $0.name == name }?.id)
+                }
                 if arguments.contains("--ai-settings") {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { session.openAISettings() }
                 }
@@ -297,7 +302,7 @@ struct StartView: View {
             Button("移到废纸篓", role: .destructive) { discardDraft(url) }
             Button("取消", role: .cancel) { draftPendingDelete = nil }
         } message: { url in
-            Text(String(format: InterfaceLanguage.label("「%@」还没有保存到正式位置。删除会把整个工程包移到废纸篓，之后可以从废纸篓恢复。"), DraftStore.title(of: url)))
+            Text("「\(DraftStore.title(of: url))」还没有保存到正式位置。删除会把整个工程包移到废纸篓，之后可以从废纸篓恢复。")
         }
     }
 
@@ -377,7 +382,7 @@ struct WorkbenchView: View {
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
 
     private var panelVisible: Bool {
-        showInspector && !focusMode && !session.isWriting && !session.isAuditing && !session.isSynopsizing && !session.isThreading && !session.isPlaying
+        showInspector && !focusMode && !session.isWriting && !session.isAuditing && !session.isSynopsizing && !session.isThreading && !session.isBrowsingLibrary && !session.isPlaying
     }
 
     var body: some View {
@@ -395,6 +400,8 @@ struct WorkbenchView: View {
                         SynopsisPane(session: session)
                     } else if session.isThreading {
                         ThreadPane(session: session)
+                    } else if session.isBrowsingLibrary {
+                        LibraryPane(session: session)
                     } else if session.isPlaying {
                         PlaythroughPane(session: session)
                     } else if session.isWriting {
@@ -437,9 +444,9 @@ struct WorkbenchView: View {
             Button("重新载入磁盘", role: .destructive) { session.resolveConflictByReloadingDisk() }
             Button("取消", role: .cancel) { session.dismissSaveConflict() }
         } message: {
-            Text(session.conflictMessage ?? InterfaceLanguage.label("磁盘上的工程包已经变了。另存为可以保住两边的改动。"))
+            Text(session.conflictMessage ?? "磁盘上的工程包已经变了。另存为可以保住两边的改动。")
         }
-        .navigationTitle(session.project?.title ?? InterfaceLanguage.label("因果"))
+        .navigationTitle(session.project?.title ?? "因果")
         .navigationSubtitle(session.saveState.displayText)
         .toolbar(removing: .title)
         .onAppear {
@@ -522,7 +529,7 @@ struct WorkbenchView: View {
                     .onAppear { titleFocused = true }
             } else {
                 // 顶栏的工具项收不到点击，改名走「文件 → 重命名项目…」（⇧⌘R）。
-                Text(session.project?.title ?? InterfaceLanguage.label("因果"))
+                Text(session.project?.title ?? "因果")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
@@ -551,7 +558,7 @@ struct WorkbenchView: View {
         guard !trimmed.isEmpty, trimmed != project.title else { return }
         session.apply(
             ProjectMutations.updateHeader(title: trimmed, in: project),
-            name: InterfaceLanguage.label("改项目名")
+            name: "改项目名"
         )
     }
 
@@ -617,6 +624,7 @@ struct WorkbenchView: View {
                     session.isAuditing = false
                     session.isSynopsizing = false
                     session.isThreading = false
+                    session.isBrowsingLibrary = false
                     session.isPlaying = false
                 }
             )) {
@@ -641,7 +649,7 @@ struct WorkbenchView: View {
                     }
                     .foregroundStyle(.red)
                 }
-                .help(String(format: InterfaceLanguage.label("体检：%lld 个错误"), session.auditErrorCount))
+                .help("体检：\(session.auditErrorCount) 个错误")
             }
 
             Button {
@@ -659,6 +667,7 @@ struct WorkbenchView: View {
                     session.isAuditing = false
                     session.isSynopsizing = false
                     session.isThreading = false
+                    session.isBrowsingLibrary = false
                     session.isPlaying = false
                     session.detailMode = .ai
                 } else {
@@ -693,6 +702,7 @@ struct WorkbenchView: View {
                     session.isAuditing = false
                     session.isSynopsizing = false
                     session.isThreading = false
+                    session.isBrowsingLibrary = false
                     session.isPlaying = false
                 }
             } label: {

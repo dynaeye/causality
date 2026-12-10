@@ -100,11 +100,11 @@ enum OutlinePDFExport {
     // MARK: - 字体
 
     /// 用能嵌进 PDF 的字体。系统 UI 字体的粗体在 PDF 里不可嵌入，会整段消失。
-    private static func regular(_ size: CGFloat) -> NSFont {
+    static func regular(_ size: CGFloat) -> NSFont {
         NSFont(name: "PingFangSC-Regular", size: size) ?? .systemFont(ofSize: size)
     }
 
-    private static func bold(_ size: CGFloat) -> NSFont {
+    static func bold(_ size: CGFloat) -> NSFont {
         NSFont(name: "PingFangSC-Semibold", size: size) ?? .systemFont(ofSize: size, weight: .semibold)
     }
 
@@ -122,6 +122,10 @@ enum OutlinePDFExport {
                 .filter { !$0.rows.isEmpty }
         } ?? OutlineBuilder.build(project: project, index: index)
 
+        let allowedNodes: Set<NodeID>? = route == nil
+            ? nil
+            : Set(outlines.flatMap(\.rows).map(\.nodeID))
+
         let body = NSMutableAttributedString()
         body.append(paragraph(project.title, font: bold(22), color: NSColor(white: 0.1, alpha: 1), after: 6))
 
@@ -132,104 +136,14 @@ enum OutlinePDFExport {
             body.append(paragraph(project.logline, font: regular(10), color: .darkGray, after: 14))
         }
 
-        for outline in outlines {
-            body.append(paragraph(
-                outline.chapterTitle,
-                font: bold(15),
-                color: NSColor(white: 0.1, alpha: 1),
-                before: 12,
-                after: 4
-            ))
-            if !outline.chapterSummary.isEmpty {
-                body.append(paragraph(outline.chapterSummary, font: regular(9.5), color: .gray, after: 6))
-            }
-            for row in outline.rows {
-                let indent = CGFloat(row.indent) * 14
-                if let incoming = row.incoming {
-                    body.append(paragraph(
-                        "↳ \(incoming.displayText(localize: language.label))",
-                        font: regular(9),
-                        color: NSColor(white: 0.45, alpha: 1),
-                        indent: indent + 10,
-                        after: 1
-                    ))
-                }
-                let titleColor = NSColor(white: row.role == .scene ? 0.1 : 0.4, alpha: 1)
-                body.append(paragraph(
-                    (row.role == .scene ? "" : "↪ ") + row.nodeTitle,
-                    font: row.role == .scene ? bold(11.5) : regular(11),
-                    color: titleColor,
-                    indent: indent,
-                    before: 4,
-                    after: 2
-                ))
-
-                guard row.role == .scene, let node = index.nodeByID[row.nodeID] else { continue }
-                if !node.body.isEmpty {
-                    body.append(paragraph(
-                        node.body,
-                        font: regular(9.5),
-                        color: NSColor(white: 0.25, alpha: 1),
-                        indent: indent + 10,
-                        after: 2,
-                        lineSpacing: 2
-                    ))
-                }
-                let extras = entityLines(index: index, node: node, project: project, language: language)
-                if !extras.isEmpty {
-                    body.append(paragraph(
-                        extras,
-                        font: regular(9),
-                        color: NSColor(white: 0.4, alpha: 1),
-                        indent: indent + 10,
-                        after: 3
-                    ))
-                }
-                if let packageURL,
-                   let assetID = node.coverAssetID,
-                   let asset = project.asset(assetID),
-                   let image = NSImage(contentsOf: ProjectPackage.assetURL(for: asset, in: packageURL)) {
-                    body.append(imageParagraph(image))
-                    if !asset.caption.isEmpty {
-                        body.append(paragraph(
-                            asset.caption,
-                            font: regular(8.5),
-                            color: NSColor(white: 0.45, alpha: 1),
-                            before: 1,
-                            after: 9,
-                            lineSpacing: 1,
-                            align: .center
-                        ))
-                    }
-                }
-            }
+        appendOutlines(outlines, project: project, index: index, packageURL: packageURL, language: language, to: body)
+        for paragraph in referenceSections(project: project, allowedNodes: allowedNodes, language: language) {
+            body.append(paragraph)
         }
 
-        if !project.threads.isEmpty {
-            body.append(paragraph(language.label("线索"), font: bold(13), color: NSColor(white: 0.1, alpha: 1), before: 14, after: 4))
-            for thread in project.threads {
-                body.append(paragraph(
-                    "\(language.label(thread.kind.displayName)) · \(thread.name)",
-                    font: bold(10.5),
-                    color: NSColor(white: 0.15, alpha: 1),
-                    before: 6,
-                    after: 2
-                ))
-                for point in ThreadSpine.points(for: thread, in: project) {
-                    let separator = language.labelSeparator
-                    let text = point.entry.text.isEmpty ? "" : "\(separator)\(point.entry.text)"
-                    body.append(paragraph(
-                        "\(language.label(point.entry.role.displayName))\(separator)\(point.chapterTitle) · \(point.node.title)\(text)",
-                        font: regular(9.5),
-                        color: NSColor(white: 0.3, alpha: 1),
-                        indent: 10,
-                        after: 1
-                    ))
-                }
-            }
-        }
-
-        let ideas = route == nil ? project.nodes.filter { $0.status == .idea } : []
+        let ideas = route == nil
+            ? project.nodes.filter { $0.status == .idea && $0.chapterID == nil }
+            : []
         if !ideas.isEmpty {
             body.append(paragraph(language.label("灵感卡"), font: bold(13), color: NSColor(white: 0.1, alpha: 1), before: 14, after: 4))
             for idea in ideas {
@@ -244,7 +158,7 @@ enum OutlinePDFExport {
         return body
     }
 
-    private static func entityLines(
+    static func entityLines(
         index: ProjectIndex,
         node: StoryNode,
         project: StoryProject,
@@ -253,7 +167,12 @@ enum OutlinePDFExport {
         var parts: [String] = []
         let separator = language.labelSeparator
         let list = language.listSeparator
-        let characters = node.characterIDs.compactMap { index.characterByID[$0]?.name }
+        let characters = node.characterIDs.compactMap { id -> String? in
+            guard let character = index.characterByID[id] else { return nil }
+            return character.isProtagonist
+                ? String(format: language.label("%@（主人公）"), character.name)
+                : character.name
+        }
         if !characters.isEmpty { parts.append(language.label("出场") + separator + characters.joined(separator: list)) }
         let places = node.placeIDs.compactMap { index.placeByID[$0]?.name }
         if !places.isEmpty { parts.append(language.label("地点") + separator + places.joined(separator: list)) }
@@ -267,7 +186,7 @@ enum OutlinePDFExport {
     /// 配图按栏宽缩放，宽度不超版心、高度不超过 220pt；保持原比例。
     ///
     /// CoreText 不认 NSTextAttachment，用 CTRunDelegate 占位，画完正文后按 run 的位置把图贴上去。
-    private static func imageParagraph(_ image: NSImage) -> NSAttributedString {
+    static func imageParagraph(_ image: NSImage) -> NSAttributedString {
         let size = image.size
         guard size.width > 0, size.height > 0 else { return NSAttributedString() }
         let maxWidth = columnWidth
@@ -355,7 +274,7 @@ enum OutlinePDFExport {
         context.restoreGState()
     }
 
-    private static func paragraph(
+    static func paragraph(
         _ text: String,
         font: NSFont,
         color: NSColor,

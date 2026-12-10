@@ -60,6 +60,12 @@ enum SaveState: Equatable {
     }
 }
 
+/// 资料库的范围：某一类（物品 / 技能 / 属性），或某一个分类。
+enum LibraryScope: Equatable, Hashable {
+    case kind(LibraryKind)
+    case category(CategoryID)
+}
+
 /// 一次保存的结局。换工程、关窗之前先看它：没落盘就不动当前窗口。
 enum SaveOutcome: Equatable {
     case saved
@@ -129,6 +135,13 @@ final class ProjectSession {
     var isSynopsizing = false
     /// 线索账本面板。
     var isThreading = false
+    /// 资料库面板：物品 / 技能 / 属性。
+    var isBrowsingLibrary = false
+    var focusedLibraryEntryID: LibraryID?
+    /// 资料库当前看的那一类。新建条目、编辑器换类别时用。
+    var libraryKind: LibraryKind = .item
+    /// 资料库当前的范围：某一类，或某一个分类。
+    var libraryScope: LibraryScope = .kind(.item)
     /// 试玩。
     var isPlaying = false
     var playthrough: Playthrough?
@@ -140,6 +153,7 @@ final class ProjectSession {
     var synopsisPolishing: Set<String> = []
     /// 故事板上被折叠的并列组（按分叉点记，只在本次会话）。
     var collapsedAlternateGroups: Set<NodeID> = []
+    @ObservationIgnored var alternateGroupsCache: [ChapterID: [AlternateGroup]] = [:]
     var searchText: String = ""
     var focusedChapterID: ChapterID?
     /// 人物脉络里选中的那个人。右栏按它切换成人物编辑。
@@ -279,8 +293,14 @@ final class ProjectSession {
         selectedNodeID = first.id
     }
 
-    func open(project: StoryProject, at url: URL?) {
+    func open(project: StoryProject, at url: URL?, stamp: PackageStamp? = nil) {
+        // 旧工程没有主人公：按第一位人物补上，存一次就落进包里。
+        var project = project
+        if !project.characters.isEmpty, project.protagonist == nil {
+            project.characters[0].isProtagonist = true
+        }
         // 换工程：断开上一个工程的自动保存与写盘回调。
+        resetAIForProjectSwitch()
         autosaveTask?.cancel()
         autosaveTask = nil
         saveInFlight = nil
@@ -296,7 +316,7 @@ final class ProjectSession {
         self.packageURL = url
         self.warnings = ProjectValidator.issues(in: project)
         self.saveState = .idle
-        self.lastStamp = url.flatMap { ProjectPackage.stamp(in: $0) }
+        self.lastStamp = stamp ?? url.flatMap { ProjectPackage.stamp(in: $0) }
         self.hasSaveConflict = false
         self.conflictMessage = nil
         refreshUndoAvailability()
@@ -322,7 +342,7 @@ final class ProjectSession {
     func openExisting(at url: URL) {
         do {
             let loaded = try ProjectPackage.load(from: url)
-            open(project: loaded.project, at: url)
+            open(project: loaded.project, at: url, stamp: loaded.stamp)
             warnings = loaded.warnings
             if loaded.recoveredFromPreviousVersion {
                 errorMessage = InterfaceLanguage.label("project.json 损坏，已打开上一版本。")
@@ -390,6 +410,7 @@ final class ProjectSession {
 
     func close() {
         // 关掉之后到达的写盘回调不再属于任何工程。
+        resetAIForProjectSwitch()
         sessionToken = UUID()
         saveGeneration += 1
         saveInFlight = nil
@@ -410,12 +431,17 @@ final class ProjectSession {
         selectedNodeID = nil
         outlines = []
         projectIndex = nil
+        alternateGroupsCache = [:]
         writingScenes = []
         isWriting = false
         isAuditing = false
         isSynopsizing = false
         isThreading = false
         focusedThreadID = nil
+        isBrowsingLibrary = false
+        focusedLibraryEntryID = nil
+        libraryKind = .item
+        libraryScope = .kind(.item)
         isPlaying = false
         playthrough = nil
         synopsisGroups = []
@@ -440,11 +466,14 @@ final class ProjectSession {
 
     func apply(_ operations: [EditOperation], name: String, coalescingKey: String? = nil) {
         guard let editor, !operations.isEmpty else { return }
+        let previous = editor.project
         do {
             try editor.apply(operations, name: name, coalescingKey: coalescingKey)
             markEdited()
             refreshUndoAvailability()
-            refreshDerived()
+            if !refreshNodeContent(for: operations) {
+                refreshDerived(previous: previous)
+            }
             saveState = .dirty
             scheduleAutosave()
         } catch {
@@ -455,11 +484,12 @@ final class ProjectSession {
     func undo() {
         commitAllTextDrafts()
         guard let editor else { return }
+        let previous = editor.project
         do {
             try editor.undo()
             markEdited()
             refreshUndoAvailability()
-            refreshDerived()
+            refreshDerived(previous: previous)
             saveState = .dirty
             scheduleAutosave()
         } catch {
@@ -470,11 +500,12 @@ final class ProjectSession {
     func redo() {
         commitAllTextDrafts()
         guard let editor else { return }
+        let previous = editor.project
         do {
             try editor.redo()
             markEdited()
             refreshUndoAvailability()
-            refreshDerived()
+            refreshDerived(previous: previous)
             saveState = .dirty
             scheduleAutosave()
         } catch {
@@ -484,7 +515,7 @@ final class ProjectSession {
 
     func updateNode(_ id: NodeID, coalescingKey: String? = nil, _ body: @escaping (inout StoryNode) -> Void) {
         guard let project else { return }
-        apply(ProjectMutations.updateNode(id, in: project, body), name: InterfaceLanguage.label("修改场景"), coalescingKey: coalescingKey)
+        apply(ProjectMutations.updateNode(id, in: project, body), name: "修改场景", coalescingKey: coalescingKey)
     }
 
     func addNode(title: String = InterfaceLanguage.label("新场景"), kind: NodeKind = .event) {
@@ -499,21 +530,21 @@ final class ProjectSession {
         )
         var operations = ProjectMutations.appendNode(node, to: project)
         operations += ProjectMutations.setCanvasPoint(nextCanvasPoint(), for: node.id, in: project)
-        apply(operations, name: InterfaceLanguage.label("新建场景"))
+        apply(operations, name: "新建场景")
         selectedNodeID = node.id
     }
 
     func addChapter() {
         guard let project else { return }
         let chapter = Chapter(title: String(format: InterfaceLanguage.label("第%lld章"), project.chapters.count + 1))
-        apply(ProjectMutations.appendChapter(chapter, to: project), name: InterfaceLanguage.label("新建章节"))
+        apply(ProjectMutations.appendChapter(chapter, to: project), name: "新建章节")
         focusedChapterID = chapter.id
     }
 
     func addIdeaCard() {
         guard let project else { return }
         let node = StoryNode(status: .idea, title: InterfaceLanguage.label("灵感"))
-        apply(ProjectMutations.appendNode(node, to: project), name: InterfaceLanguage.label("新建灵感卡"))
+        apply(ProjectMutations.appendNode(node, to: project), name: "新建灵感卡")
         selectedNodeID = node.id
     }
 
@@ -528,7 +559,7 @@ final class ProjectSession {
                 condition: condition,
                 in: project
             ),
-            name: InterfaceLanguage.label("连线")
+            name: "连线"
         )
     }
 
@@ -536,7 +567,7 @@ final class ProjectSession {
         guard let project else { return }
         apply(
             ProjectMutations.setCanvasPoint(point, for: id, in: project),
-            name: InterfaceLanguage.label("移动卡片"),
+            name: "移动卡片",
             coalescingKey: "canvas:\(id)"
         )
     }
@@ -563,7 +594,7 @@ final class ProjectSession {
             pendingAssets[asset.id] = data
             var operations = ProjectMutations.appendAsset(asset, to: project)
             operations += ProjectMutations.attachCover(asset.id, to: nodeID, in: project)
-            apply(operations, name: InterfaceLanguage.label("添加配图"))
+            apply(operations, name: "添加配图")
         }
     }
 
@@ -673,7 +704,7 @@ final class ProjectSession {
             clearPendingAssets(report, assets: assets)
             packageURL = chosen
             isDraft = false
-            lastStamp = ProjectPackage.stamp(in: chosen)
+            lastStamp = report.stamp
             hasSaveConflict = false
             conflictMessage = nil
             rememberIfReal(chosen)
@@ -703,11 +734,14 @@ final class ProjectSession {
             index += 1
         }
         guard destination.path != current.path else { return current }
-        guard (try? FileManager.default.moveItem(at: current, to: destination)) != nil else { return current }
+        do {
+            try ProjectPackage.relocatePackage(from: current, to: destination, expecting: lastStamp)
+        } catch {
+            return current
+        }
 
         forget(current)
         packageURL = destination
-        lastStamp = ProjectPackage.stamp(in: destination)
         remember(destination)
         return destination
     }
@@ -774,7 +808,7 @@ final class ProjectSession {
         guard generation == saveGeneration else { return .cancelled }
         clearPendingAssets(report, assets: assets)
         packageURL = url
-        lastStamp = ProjectPackage.stamp(in: url)
+        lastStamp = report.stamp
         hasSaveConflict = false
         conflictMessage = nil
         rememberIfReal(url)
@@ -864,7 +898,7 @@ final class ProjectSession {
                 pendingAssets[id] = nil
             }
             packageURL = url
-            lastStamp = ProjectPackage.stamp(in: url)
+            lastStamp = report.stamp
             rememberIfReal(url)
             applyMissingAssets(report, project: project)
             savedRevision = revision
@@ -889,7 +923,7 @@ final class ProjectSession {
         guard let project else { return }
         let trimmed = renameDraft.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty, trimmed != project.title else { return }
-        apply(ProjectMutations.updateHeader(title: trimmed, in: project), name: InterfaceLanguage.label("改项目名"))
+        apply(ProjectMutations.updateHeader(title: trimmed, in: project), name: "改项目名")
     }
 
     func clearErrorHistory() {
@@ -1107,22 +1141,55 @@ final class ProjectSession {
         canRedo = editor?.canRedo ?? false
     }
 
-    func refreshDerived() {
+    /// 正文和摘要不影响故事结构。只刷新拿着节点副本的索引和写作场次。
+    private func refreshNodeContent(for operations: [EditOperation]) -> Bool {
+        guard operations.count == 1, case let .replaceNode(before, after) = operations[0],
+              projectIndex?.nodeByID[before.id] == before else { return false }
+        var contentEdit = before
+        contentEdit.body = after.body
+        contentEdit.summary = after.summary
+        contentEdit.revision = after.revision
+        contentEdit.modifiedAt = after.modifiedAt
+        guard contentEdit == after else { return false }
+
+        projectIndex?.updateNodeContent(after)
+        if let offset = writingScenes.firstIndex(where: { $0.id == after.id }) {
+            writingScenes[offset].node = after
+        }
+        if before.body != after.body { wordCounts.updateBody(of: after) }
+        if (before.body.isEmpty && before.summary.isEmpty) != (after.body.isEmpty && after.summary.isEmpty) {
+            refreshAudit()
+        }
+        return true
+    }
+
+    func refreshDerived(previous: StoryProject? = nil) {
         guard let project else {
             outlines = []
             projectIndex = nil
             writingScenes = []
             wordCounts = .empty
             mainline = .empty
+            alternateGroupsCache = [:]
             return
+        }
+        if previous.map({ Self.alternateGroupInputsMatch($0, project) }) != true {
+            alternateGroupsCache = [:]
         }
         let index = project.makeIndex()
         projectIndex = index
         wordCounts = WordCount.Book(project: project)
         writingScenes = WritingOrder.scenes(in: project)
         outlines = OutlineBuilder.build(project: project, index: index)
-        mainline = Mainline.derive(in: project)
+        mainline = Mainline.derive(in: project, index: index)
         refreshAudit()
+    }
+
+    private static func alternateGroupInputsMatch(_ previous: StoryProject, _ current: StoryProject) -> Bool {
+        previous.cardGroupOverrides == current.cardGroupOverrides
+            && previous.chapters.elementsEqual(current.chapters) { $0.id == $1.id && $0.order == $1.order }
+            && previous.nodes.elementsEqual(current.nodes) { $0.id == $1.id && $0.chapterID == $1.chapterID && $0.status == $1.status }
+            && previous.edges.elementsEqual(current.edges) { $0.from == $1.from && $0.to == $1.to }
     }
 
     var auditErrorCount: Int { auditFindings.count { $0.severity == .error } }
@@ -1130,8 +1197,8 @@ final class ProjectSession {
     var auditInfoCount: Int { auditFindings.count { $0.severity == .info } }
 
     func chapterTitle(_ id: ChapterID?) -> String {
-        guard let id, let project else { return InterfaceLanguage.label("未分章") }
-        return project.chapter(id)?.title ?? InterfaceLanguage.label("未分章")
+        guard let id, let project else { return "未分章" }
+        return project.chapter(id)?.title ?? "未分章"
     }
 
     var searchResults: [(node: StoryNode, chapterTitle: String)] {
@@ -1220,7 +1287,7 @@ enum AIState: Equatable {
     var displayText: String {
         switch self {
         case .idle: ""
-        case .waiting: InterfaceLanguage.label("等待首个字…")
+        case .waiting: "等待首个字…"
         case let .streaming(text): text
         case let .failed(message): String(format: InterfaceLanguage.label("失败：%@"), message)
         }

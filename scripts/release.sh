@@ -69,8 +69,17 @@ SIGN_ARGS=()
 if [ -n "$TEAM" ]; then
   SIGN_ARGS+=("DEVELOPMENT_TEAM=$TEAM")
 fi
-if [ -z "${NOTARY_PROFILE:-}" ]; then
-  echo "缺少 NOTARY_PROFILE：先 xcrun notarytool store-credentials 建一个。"
+# 公证凭据二选一：钥匙串 profile，或 App Store Connect API key。
+# 锁屏后非交互进程读不到钥匙串（报 No Keychain password item），API key 不受影响。
+NOTARY_ARGS=()
+if [ -n "${NOTARY_KEY:-}" ]; then
+  : "${NOTARY_KEY_ID:?缺少 NOTARY_KEY_ID}"
+  : "${NOTARY_ISSUER:?缺少 NOTARY_ISSUER}"
+  NOTARY_ARGS+=(--key "$NOTARY_KEY" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER")
+elif [ -n "${NOTARY_PROFILE:-}" ]; then
+  NOTARY_ARGS+=(--keychain-profile "$NOTARY_PROFILE")
+else
+  echo "缺少公证凭据：给 NOTARY_PROFILE，或 NOTARY_KEY + NOTARY_KEY_ID + NOTARY_ISSUER。"
   exit 1
 fi
 
@@ -124,7 +133,7 @@ rm -f "$ZIP"
 ditto -c -k --keepParent "$APP" "$ZIP"
 
 echo "== notarize app =="
-xcrun notarytool submit "$ZIP" --keychain-profile "$NOTARY_PROFILE" --wait
+xcrun notarytool submit "$ZIP" "${NOTARY_ARGS[@]}" --wait
 xcrun stapler staple "$APP"
 xcrun stapler validate "$APP"
 echo "完成：${ZIP}（已公证、已 staple）"
@@ -144,7 +153,7 @@ hdiutil create -quiet -volname "Causality $VERSION" \
 codesign --force --sign "Developer ID Application" --timestamp "$DMG"
 
 echo "== notarize dmg =="
-xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait
+xcrun notarytool submit "$DMG" "${NOTARY_ARGS[@]}" --wait
 xcrun stapler staple "$DMG"
 xcrun stapler validate "$DMG"
 

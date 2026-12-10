@@ -5,6 +5,17 @@ import SwiftUI
 // MARK: - 凭据（转发到共享设置）
 
 extension ProjectSession {
+    func resetAIForProjectSwitch() {
+        aiTask?.cancel()
+        aiTask = nil
+        aiState = .idle
+        aiDiscussionID = nil
+        aiLastContext = nil
+        aiLastError = nil
+        pendingProposal = nil
+        showingProposalSheet = false
+    }
+
     var hasCredential: Bool { ai.hasCredential }
 
     func loadCredential() -> AICredential? { ai.loadCredential() }
@@ -24,6 +35,16 @@ extension ProjectSession {
     /// 打开系统设置窗口。
     func openAISettings() {
         NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+    }
+
+    /// 右栏显示的当前角色模型。读的是真正会用的 roleChoices，不是设置页正在编辑的服务。
+    func aiModelSummary(for role: AIUsageRole) -> String {
+        guard let choice = ai.choice(for: role),
+              let provider = ai.provider(id: choice.providerID) else {
+            return InterfaceLanguage.label("未选择")
+        }
+        let model = choice.model.isEmpty ? provider.defaultModel : choice.model
+        return "\(provider.localizedDisplayName) · \(model)"
     }
 }
 
@@ -190,6 +211,7 @@ extension ProjectSession {
         var note: String?
         do {
             for try await event in stream {
+                guard !Task.isCancelled else { return }
                 switch event {
                 case let .textDelta(delta):
                     text += delta
@@ -199,6 +221,7 @@ extension ProjectSession {
                     note = completion.note
                 }
             }
+            guard !Task.isCancelled else { return }
             aiState = .idle
             // 断流或撞到上限时也要把已收到的正文留下来，再补一句说明。
             appendMessage(text, role: .assistant, to: discussionID)
@@ -223,6 +246,7 @@ extension ProjectSession {
                 project: project,
                 localize: workLanguage.label
             )
+            guard !Task.isCancelled else { return }
             aiState = .idle
             if let validated = result.validated {
                 pendingProposal = validated
@@ -257,6 +281,12 @@ extension ProjectSession {
 
     /// 失败时保留作者输入，并把可操作的下一步说出来。
     private func handleAIError(_ error: Error, discussionID: DiscussionID, role: AIUsageRole) {
+        guard !Task.isCancelled else { return }
+        if let aiError = error as? AIError, aiError == .cancelled {
+            // 取消是作者主动做的，不再记成一条失败。
+            aiState = .idle
+            return
+        }
         let message = (error as? AIError)?.description ?? error.localizedDescription
         aiState = .failed(message)
         aiLastError = message
@@ -282,11 +312,12 @@ extension ProjectSession {
     func adoptPendingProposal(itemIDs: [String]? = nil) {
         commitAllTextDrafts()
         guard let validated = pendingProposal, let editor else { return }
+        let previous = editor.project
         do {
             let count = try editor.adopt(validated, itemIDs: itemIDs)
             markEdited()
             refreshUndoAvailability()
-            refreshDerived()
+            refreshDerived(previous: previous)
             saveState = .dirty
             scheduleAutosaveAfterAdoption()
             if let discussionID = aiDiscussionID {
@@ -336,7 +367,7 @@ extension ProjectSession {
             anchorNodeID: selectedNodeID,
             references: (liveContext?.references ?? []).map(Self.reference)
         )
-        apply(ProjectMutations.appendDiscussion(discussion, to: project), name: InterfaceLanguage.label("新建讨论"))
+        apply(ProjectMutations.appendDiscussion(discussion, to: project), name: "新建讨论")
         aiDiscussionID = discussion.id
         return discussion.id
     }
@@ -345,16 +376,19 @@ extension ProjectSession {
         guard let project, !text.isEmpty else { return }
         apply(
             ProjectMutations.appendMessage(Message(role: role, text: text), to: discussionID, in: project),
-            name: InterfaceLanguage.label("记录讨论")
+            name: "记录讨论"
         )
     }
 
     /// 清空当前讨论的历史消息，保留讨论本身；一笔撤销可以找回。
     func clearAIDiscussion() {
+        if aiState.isBusy {
+            cancelAI()
+        }
         guard let project, let discussionID = aiDiscussionID else { return }
         apply(
             ProjectMutations.clearMessages(in: discussionID, in: project),
-            name: InterfaceLanguage.label("清空讨论记录")
+            name: "清空讨论记录"
         )
         aiLastError = nil
         if case .failed = aiState {

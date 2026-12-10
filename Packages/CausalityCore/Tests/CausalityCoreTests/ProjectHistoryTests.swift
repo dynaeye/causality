@@ -62,6 +62,53 @@ struct ProjectHistoryTests {
         #expect(try ProjectHistory.list(in: packageURL).count == 1)
     }
 
+    @Test("过期保存不会写入元数据或增加历史快照")
+    func staleSaveLeavesHistoryUnchanged() throws {
+        let (url, project) = try makePackage(title: "初稿")
+        let opened = try ProjectPackage.load(from: url)
+        var newer = project
+        newer.title = "另一进程的稿件"
+        let report = try ProjectPackage.save(newer, to: url, expecting: opened.stamp, recordingHistory: true)
+        let history = try ProjectHistory.list(in: url)
+        #expect(history.count == 1)
+        #expect(report.stamp == (try ProjectPackage.load(from: url).stamp))
+        #expect(throws: PackageError.self) {
+            try ProjectPackage.save(project, to: url, expecting: opened.stamp, recordingHistory: true)
+        }
+        #expect(throws: PackageError.self) {
+            try ProjectHistory.undo(steps: 1, in: url, expecting: opened.stamp)
+        }
+        #expect(try ProjectPackage.load(from: url).project.title == newer.title)
+        #expect(try ProjectHistory.list(in: url) == history)
+        #expect(try ProjectHistory.redoList(in: url).isEmpty)
+    }
+
+    @Test("历史引用的旧封面可从回收目录取回")
+    func restoresArchivedCover() throws {
+        let (url, _) = try makePackage(title: "空包")
+        let bytes = Data([1, 2, 3, 4])
+        let cover = Asset(fileName: "cover.png", sha256: Digest.sha256Hex(bytes), byteCount: bytes.count)
+        let node = StoryNode(title: "一张卡", coverAssetID: cover.id)
+        var project = StoryProject(title: "带图原稿", nodes: [node], assets: [cover])
+        try ProjectPackage.save(project, to: url, newAssetData: [cover.id: bytes])
+        project.assets = []
+        project.nodes[0].coverAssetID = nil
+        try ProjectPackage.save(project, to: url, recordingHistory: true)
+        project.title = "移除封面后又存一版"
+        let report = try ProjectPackage.save(project, to: url, recordingHistory: true)
+        #expect(report.prunedAssetFileNames == [cover.fileName])
+        let assetURL = ProjectPackage.assetURL(for: cover, in: url)
+        #expect(!FileManager.default.fileExists(atPath: assetURL.path))
+        #expect(ProjectPackage.purgeAssetTrash(in: url, olderThan: -1) == 0)
+        #expect(try ProjectHistory.undo(steps: 2, in: url).count == 2)
+        #expect(try Data(contentsOf: assetURL) == bytes)
+        let restored = try ProjectPackage.load(from: url)
+        #expect(restored.project.nodes[0].coverAssetID == cover.id)
+        #expect(restored.warnings.isEmpty)
+        #expect(try ProjectHistory.redo(steps: 2, in: url).count == 2)
+        #expect(try ProjectPackage.load(from: url).project.title == project.title)
+    }
+
     @Test("超出上限时丢最旧的")
     func prunes() throws {
         let (packageURL, _) = try makePackage(title: "起点")

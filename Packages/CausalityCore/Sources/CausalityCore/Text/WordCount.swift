@@ -68,11 +68,11 @@ public enum WordCount {
     /// 逐卡正文各算一遍；章、路线、全书只把正式场景加总，灵感卡不计入。
     public struct Book: Sendable, Equatable {
         /// 每张卡的正文长度（含灵感卡）。
-        public let byNode: [NodeID: Int]
+        public private(set) var byNode: [NodeID: Int]
         /// 每章的正文长度（只算正式场景）。
-        public let byChapter: [ChapterID: Int]
+        public private(set) var byChapter: [ChapterID: Int]
         /// 全书正文长度（只算正式场景）。
-        public let total: Int
+        public private(set) var total: Int
         /// 正式场景数。
         public let sceneCount: Int
         /// 写作状态为「定稿」的正式场景数。
@@ -102,6 +102,20 @@ public enum WordCount {
             self.sceneCount = sceneCount
             self.finalCount = finalCount
             self.draftNodeIDs = draftNodeIDs
+        }
+
+        /// 同一张卡只改正文时，章归属、卡片类型与写作状态保持不变。
+        public mutating func updateBody(of node: StoryNode) {
+            guard let previous = byNode[node.id] else { return }
+            let count = WordCount.count(of: node)
+            let delta = count - previous
+            guard delta != 0 else { return }
+            byNode[node.id] = count
+            guard draftNodeIDs.contains(node.id) else { return }
+            total += delta
+            if let chapter = node.chapterID {
+                byChapter[chapter, default: 0] += delta
+            }
         }
 
         public init(project: StoryProject) {

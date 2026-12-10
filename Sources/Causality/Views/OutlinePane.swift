@@ -8,6 +8,8 @@ struct OutlinePane: View {
     var inspectorWidth: CGFloat = 0
     /// 拖动排序时落在哪一行上，用来画插入线。
     @State private var dropTarget: NodeID?
+    @State private var renamingChapterID: ChapterID?
+    @State private var chapterNameDraft = ""
 
     var body: some View {
         VStack(spacing: 0) {
@@ -51,6 +53,21 @@ struct OutlinePane: View {
             }
             }
         }
+        .alert(
+            "重命名章节",
+            isPresented: Binding(
+                get: { renamingChapterID != nil },
+                set: { if !$0 { renamingChapterID = nil } }
+            )
+        ) {
+            TextField("章节名", text: $chapterNameDraft)
+            Button("确定") {
+                guard let id = renamingChapterID else { return }
+                session.renameChapter(id, title: chapterNameDraft)
+                renamingChapterID = nil
+            }
+            Button("取消", role: .cancel) { renamingChapterID = nil }
+        }
     }
 
     /// 顶部的路线筛选：全部 / 只看通往某个结局。
@@ -72,10 +89,10 @@ struct OutlinePane: View {
             .menuStyle(.borderlessButton)
             .fixedSize()
             .disabled(session.endings.isEmpty)
-            .help(LocalizedStringKey(session.endings.isEmpty ? "还没有结局卡" : "只看通往某个结局的路径"))
+            .help(session.endings.isEmpty ? "还没有结局卡" : "只看通往某个结局的路径")
 
             if let route = session.activeRoute {
-                Text(String(format: InterfaceLanguage.label("路上 %lld 张 · %@"), route.nodeIDs.count, WordCountText.text(session.wordCounts.count(of: route))))
+                Text("路上 \(route.nodeIDs.count) 张 · \(WordCountText.text(session.wordCounts.count(of: route)))")
                     .font(theme.fontMin)
                     .foregroundStyle(theme.textTertiary)
             }
@@ -134,21 +151,42 @@ struct OutlinePane: View {
         .padding(.horizontal, 22)
         .padding(.top, 8)
         .padding(.bottom, 6)
+        .contextMenu {
+            Button("重命名章节…") {
+                renamingChapterID = outline.chapterID
+                chapterNameDraft = outline.chapterTitle
+            }
+            Button("左移一章") { moveChapter(outline.chapterID, by: -1) }
+                .disabled(chapterIndex(outline.chapterID) <= 0)
+            Button("右移一章") { moveChapter(outline.chapterID, by: 1) }
+                .disabled(chapterIndex(outline.chapterID) >= (session.project?.chapters.count ?? 1) - 1)
+        }
+    }
+
+    private func chapterIndex(_ id: ChapterID) -> Int {
+        session.project?.chapters.firstIndex { $0.id == id } ?? 0
+    }
+
+    private func moveChapter(_ id: ChapterID, by delta: Int) {
+        session.moveChapter(id, to: chapterIndex(id) + delta)
     }
 
     private func statsRow(_ outline: ChapterOutline) -> some View {
         HStack(spacing: 8) {
-            Text(String(format: InterfaceLanguage.label("场景 %lld"), outline.sceneCount))
-            Text(String(format: InterfaceLanguage.label("字数 %@"), WordCountText.bare(session.wordCounts.count(of: outline.chapterID))))
+            Text("场景 \(outline.sceneCount)")
+            Text("字数 \(WordCountText.bare(session.wordCounts.count(of: outline.chapterID)))")
             if outline.revisitCount > 0 {
-                Text(String(format: InterfaceLanguage.label("汇合跳转 %lld"), outline.revisitCount))
+                Text("汇合跳转 \(outline.revisitCount)")
             }
             if outline.crossChapterCount > 0 {
-                Text(String(format: InterfaceLanguage.label("跨章 %lld"), outline.crossChapterCount))
+                Text("跨章 \(outline.crossChapterCount)")
             }
             if outline.detachedCount > 0 {
-                Text(String(format: InterfaceLanguage.label("未接线 %lld"), outline.detachedCount))
+                Text("未接线 \(outline.detachedCount)")
                     .foregroundStyle(.orange)
+            }
+            if outline.referenceCount > 0 {
+                Text("设定 \(outline.referenceCount)")
             }
         }
         .font(theme.fontMin)
@@ -197,6 +235,16 @@ struct OutlinePane: View {
                                 .font(.system(size: 10))
                                 .foregroundStyle(theme.textTertiary)
                                 .monospacedDigit()
+                        } else if row.role == .reference {
+                            Text(LocalizedStringKey(row.nodeStatus.displayName))
+                                .font(theme.fontMin)
+                                .padding(.horizontal, 4)
+                                .padding(.vertical, 1)
+                                .background(
+                                    (row.nodeStatus == .setting ? theme.accent : theme.warning).opacity(0.16),
+                                    in: Capsule()
+                                )
+                                .foregroundStyle(row.nodeStatus == .setting ? theme.accent : theme.warning)
                         }
                         if isBranch {
                             Text("支线")
@@ -206,7 +254,7 @@ struct OutlinePane: View {
                                 .foregroundStyle(theme.textTertiary)
                         }
                         if row.role == .crossChapter {
-                            Text(String(format: InterfaceLanguage.label("跨章 → %@"), session.chapterTitle(row.targetChapterID)))
+                            Text("跨章 → \(session.chapterTitle(row.targetChapterID))")
                                 .font(theme.fontMin)
                                 .padding(.horizontal, 4)
                                 .background(.quaternary, in: Capsule())
@@ -223,6 +271,15 @@ struct OutlinePane: View {
                         Text("尚未接入故事")
                             .font(theme.fontMin)
                             .foregroundStyle(theme.warning)
+                    }
+                    if row.role == .reference, let node = session.project?.node(row.nodeID) {
+                        let preview = node.body.isEmpty ? node.summary : node.body
+                        if !preview.isEmpty {
+                            Text(verbatim: String(preview.prefix(120)).replacingOccurrences(of: "\n", with: " "))
+                                .font(theme.fontMin)
+                                .foregroundStyle(theme.textTertiary)
+                                .lineLimit(2)
+                        }
                     }
                 }
                 Spacer(minLength: 0)
@@ -253,9 +310,9 @@ struct OutlinePane: View {
         .contextMenu {
             Button("选中") { session.selectedNodeID = row.nodeID }
             ReachableEndingsMenu(session: session, nodeID: row.nodeID)
-            Button("删除场景", role: .destructive) {
+            Button("删除这张卡", role: .destructive) {
                 guard let project = session.project, let node = project.node(row.nodeID) else { return }
-                session.apply(ProjectMutations.deleteNode(node.id, in: project), name: InterfaceLanguage.label("删除场景"))
+                session.apply(ProjectMutations.deleteNode(node.id, in: project), name: "删除场景")
             }
         }
     }
@@ -284,6 +341,11 @@ struct OutlinePane: View {
                 .frame(width: 12)
         case .crossChapter:
             Image(systemName: "arrow.right.to.line")
+                .font(theme.fontMin)
+                .foregroundStyle(.secondary)
+                .frame(width: 12)
+        case .reference:
+            Image(systemName: "text.alignleft")
                 .font(theme.fontMin)
                 .foregroundStyle(.secondary)
                 .frame(width: 12)

@@ -152,7 +152,7 @@ extension InspectorPane {
     func basicsHint(_ node: StoryNode) -> String {
         var parts = [session.chapterTitle(node.chapterID)]
         if node.isEntry { parts.append(InterfaceLanguage.label("入口")) }
-        if node.status == .idea { parts.append(InterfaceLanguage.label("灵感卡")) }
+        if node.status != .draft { parts.append(InterfaceLanguage.label(node.status.displayName)) }
         return parts.joined(separator: " · ")
     }
 
@@ -205,6 +205,18 @@ extension InspectorPane {
         let incoming = index?.incomingEdges(of: node.id).count ?? 0
         if outgoing == 0, incoming == 0 { return InterfaceLanguage.label("未接线") }
         return String(format: InterfaceLanguage.label("去 %lld · 来 %lld"), outgoing, incoming)
+    }
+
+    func ambientHint(_ node: StoryNode) -> String {
+        let count = session.ambientLines(at: node.id).count
+        guard count > 0 else { return InterfaceLanguage.label("未加旁白") }
+        return String(format: InterfaceLanguage.label("%lld 条"), count)
+    }
+
+    func libraryHint(_ node: StoryNode) -> String {
+        let count = (session.project?.library ?? []).filter { $0.attachedNodeIDs.contains(node.id) }.count
+        guard count > 0 else { return InterfaceLanguage.label("未挂资料") }
+        return String(format: InterfaceLanguage.label("%lld 条"), count)
     }
 
     func notesHint(_ node: StoryNode) -> String {

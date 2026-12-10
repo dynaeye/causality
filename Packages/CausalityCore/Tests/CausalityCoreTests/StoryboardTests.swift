@@ -34,23 +34,24 @@ struct StoryboardTests {
         #expect(project.edges.count == 2)
     }
 
-    @Test("念头留在板上，不进大纲；写成正式场景后才出现")
-    func ideaCardStaysOffOutline() throws {
+    @Test("念头留在章内大纲；写成正文后变成场景行")
+    func ideaCardStaysInOutline() throws {
         let demo = threeCardProject()
         var project = demo.project
         let idea = StoryNode(status: .idea, title: "她是怎么认出母亲笔迹的？", chapterID: demo.chapterID)
         try ProjectEditing.apply(ProjectMutations.insertCard(idea, in: demo.chapterID, at: 1, in: project), to: &project)
 
         let before = OutlineBuilder.build(project: project).flatMap(\.rows)
-        #expect(before.count == 3)
-        #expect(before.contains { $0.nodeID == idea.id } == false)
+        #expect(before.count == 4)
+        #expect(before.contains { $0.nodeID == idea.id && $0.role == .reference })
+        #expect(before.filter { $0.role == .scene }.count == 3)
 
         try ProjectEditing.apply(
             ProjectMutations.updateNode(idea.id, in: project) { $0.status = .draft },
             to: &project
         )
         let after = OutlineBuilder.build(project: project).flatMap(\.rows)
-        #expect(after.contains { $0.nodeID == idea.id })
+        #expect(after.contains { $0.nodeID == idea.id && $0.role == .scene })
         #expect(after.count == 4)
     }
 

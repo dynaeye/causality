@@ -1,0 +1,3823 @@
+{
+  "literals": {
+    "# %@ · 分支梗概": [
+      "Sources/Causality/App/ProjectSession+Synopsis.swift:133"
+    ],
+    "# 《%@》试读稿": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/PlaythroughMarkdown.swift:10"
+    ],
+    "## 结局 · %@": [
+      "Sources/Causality/App/ProjectSession+Synopsis.swift:135"
+    ],
+    "$0.0)：$0.1)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/StoryboardMarkdown.swift:177"
+    ],
+    "$0.label)｜$0.text)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/BranchSynopsis.swift:76"
+    ],
+    "%@ · 在「%@」之后": [
+      "Sources/Causality/Views/AIPanel.swift:82"
+    ],
+    "%@ · 开头": [
+      "Sources/Causality/Views/AIPanel.swift:83"
+    ],
+    "%@ → %@｜%@：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:74",
+      "Sources/Causality/Views/MindMapGraphView.swift:579"
+    ],
+    "%@ 与 %@ 是 %@ 的关联人（其他）": [
+      "Sources/Causality/Views/CharacterEditor.swift:194"
+    ],
+    "%@ 与 %@ 是仇敌": [
+      "Sources/Causality/Views/CharacterEditor.swift:191"
+    ],
+    "%@ 与 %@ 是兄弟姐妹": [
+      "Sources/Causality/Views/CharacterEditor.swift:189"
+    ],
+    "%@ 与 %@ 是夫妻": [
+      "Sources/Causality/Views/CharacterEditor.swift:186"
+    ],
+    "%@ 与 %@ 是对手": [
+      "Sources/Causality/Views/CharacterEditor.swift:190"
+    ],
+    "%@ 与 %@ 是恋人": [
+      "Sources/Causality/Views/CharacterEditor.swift:187"
+    ],
+    "%@ 与 %@ 是朋友": [
+      "Sources/Causality/Views/CharacterEditor.swift:188"
+    ],
+    "%@ 字": [
+      "Sources/Causality/Views/Components.swift:238"
+    ],
+    "%@ 是 %@ 的%@": [
+      "Sources/Causality/Views/CharacterEditor.swift:199"
+    ],
+    "%@ 的出边": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:97"
+    ],
+    "%@ 的配置不是标准 JSON，没有改动它。点「打开配置文件」自己看一眼。": [
+      "Sources/Causality/App/CLITool.swift:31"
+    ],
+    "%@（%@）↔ %@（%@）": [
+      "Sources/Causality/Views/MindMapGraphView.swift:566"
+    ],
+    "%@（%lld）": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIRetry.swift:71"
+    ],
+    "%@，以及 DSH 这类没有固定配置位置的客户端": [
+      "Sources/Causality/Views/CLISettingsView.swift:296"
+    ],
+    "%@：%@": [
+      "Sources/Causality/Views/CharacterEditor.swift:251"
+    ],
+    "%lld 条": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:192"
+    ],
+    "%lld 步": [
+      "Sources/Causality/Views/SynopsisPane.swift:146",
+      "Sources/Causality/Views/SynopsisPane.swift:149"
+    ],
+    "))。可以重新生成，或手动合并。": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:96"
+    ],
+    "))：![caption)](assets/asset.fileName))": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/OutlineMarkdown.swift:173"
+    ],
+    "))：characterNames.joined(separator:": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/OutlineMarkdown.swift:160"
+    ],
+    "))：condition)）": [
+      "Packages/CausalityCore/Sources/CausalityCore/Outline/Outline.swift:28"
+    ],
+    "))：node.annotation)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/OutlineMarkdown.swift:176"
+    ],
+    "))：placeNames.joined(separator:": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/OutlineMarkdown.swift:164"
+    ],
+    "))：settingTitles.joined(separator:": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/OutlineMarkdown.swift:168"
+    ],
+    "+exits.count - 3) 条跨章": [
+      "Sources/Causality/Views/StoryboardPane.swift:206"
+    ],
+    ",，\\n": [
+      "Sources/Causality/App/AISettingsStore.swift:339"
+    ],
+    "- %@｜%@｜%@｜id=%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:86"
+    ],
+    "- role)：point.chapterTitle) · point.node.title)text)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/OutlineMarkdown.swift:87"
+    ],
+    "- 人物：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:40"
+    ],
+    "- 卡数 %lld · 字数 %lld · 选择点 %lld · 独占卡 %lld": [
+      "Sources/Causality/App/ProjectSession+Synopsis.swift:138"
+    ],
+    "- 地点：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:48"
+    ],
+    "- 最短 %lld 步 · 最长 %lld 步": [
+      "Sources/Causality/App/ProjectSession+Synopsis.swift:146"
+    ],
+    "500 节点 / 800 关系 / 固定种子": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:52"
+    ],
+    "> 选项：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/PlaythroughMarkdown.swift:15"
+    ],
+    "AI 提案": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:55"
+    ],
+    "AI 辅助": [
+      "Sources/Causality/App/ProjectSession.swift:15",
+      "Sources/Causality/RootView.swift:668",
+      "Sources/Causality/Views/AIPanel.swift:40"
+    ],
+    "API key（也可以稍后填）": [
+      "Sources/Causality/Views/AISettingsView.swift:364"
+    ],
+    "Base URL 要以 http:// 或 https:// 开头，并包含域名。": [
+      "Sources/Causality/App/AISettingsStore.swift:81"
+    ],
+    "Base URL（如 https://api.example.com/v1）": [
+      "Sources/Causality/Views/AISettingsView.swift:363"
+    ],
+    "ChatGPT 登录已过期。请点「网页登录」重新验证，验证完成后再回来。": [
+      "Sources/Causality/App/AISettingsStore.swift:504"
+    ],
+    "ChatGPT 登录已过期，请在 Agent 设置里重新网页登录": [
+      "Sources/Causality/App/ProjectSession+AI.swift:110"
+    ],
+    "Claude（桌面版）": [
+      "Sources/Causality/App/CLITool.swift:412"
+    ],
+    "DSH 这类没有固定配置位置的客户端": [
+      "Sources/Causality/Views/CLISettingsView.swift:294"
+    ],
+    "GPT（Codex）": [
+      "Sources/Causality/App/CLITool.swift:170"
+    ],
+    "MCP 没有回应握手": [
+      "Sources/Causality/App/CLITool.swift:391"
+    ],
+    "MCP 配置已复制": [
+      "Sources/Causality/App/CLITool.swift:142"
+    ],
+    "MiniMax（中国站）": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIProvider.swift:165"
+    ],
+    "TLS 握手失败。如果走的是本地代理，检查代理的证书。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIRetry.swift:67"
+    ],
+    "[export] 写出 path)（data.count) 字节）": [
+      "Sources/Causality/App/ProjectSession.swift:1045",
+      "Sources/Causality/App/ProjectSession.swift:1090"
+    ],
+    "[export] 失败：error)": [
+      "Sources/Causality/App/ProjectSession.swift:1047",
+      "Sources/Causality/App/ProjectSession.swift:1092"
+    ],
+    "[export] 没东西可导": [
+      "Sources/Causality/App/ProjectSession.swift:1040"
+    ],
+    "[export] 没有可导出的大纲": [
+      "Sources/Causality/App/ProjectSession.swift:1085"
+    ],
+    "addRelation 需要 kind": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationScript.swift:317"
+    ],
+    "asset.fileName)：error.localizedDescription)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Persistence/ProjectPackage.swift:284"
+    ],
+    "block.cardCount) 张 · blockWordCount(block)) 字": [
+      "Sources/Causality/Views/SynopsisPane.swift:182"
+    ],
+    "context.references.count) 项": [
+      "Sources/Causality/Views/AIPanel.swift:105"
+    ],
+    "count) 张 · WordCountText.text(session.wordCounts.count(of: chapter.id)))": [
+      "Sources/Causality/Views/StoryboardPane.swift:256"
+    ],
+    "counts.sceneCount) 场": [
+      "Sources/Causality/Views/SidebarPane.swift:41"
+    ],
+    "ending.title) · ending.steps) 步mainlineSuffix)": [
+      "Sources/Causality/Views/Components.swift:221"
+    ],
+    "graph.nodes.count) 人 · 同场 graph.coPresenceLinks.count) 条 · 因果 graph.links.count) 条": [
+      "Sources/Causality/Views/MindMapPane.swift:122"
+    ],
+    "group.adoptableItemIDs.count)/group.itemIDs.count) 可采纳": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:125"
+    ],
+    "group.cardCount) 张": [
+      "Sources/Causality/Views/SynopsisPane.swift:114"
+    ],
+    "group.itemIDs.count) 项建议": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:117"
+    ],
+    "groups.count) 个结局": [
+      "Sources/Causality/Views/SynopsisPane.swift:39"
+    ],
+    "head)（localize(": [
+      "Packages/CausalityCore/Sources/CausalityCore/Outline/Outline.swift:28"
+    ],
+    "kind 取值 event/choice/ending；edgeKind 取值 cause/choice/condition/plain；changes 里只填要改的字段，其余保持 null。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:251"
+    ],
+    "kindName)：label)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Outline/Outline.swift:26"
+    ],
+    "matrix.rows.count) 人 × matrix.chapters.count) 章": [
+      "Sources/Causality/Views/CharacterMatrixView.swift:44"
+    ],
+    "n1 或场景 UUID": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:242"
+    ],
+    "node.title)：caption)": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:185"
+    ],
+    "nodeKind 只能是 event、choice、ending；edgeKind 只能是 cause、choice、condition、plain。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:279"
+    ],
+    "play.stepCount) 步 · 累计 WordCountText.text(play.cumulativeWords))": [
+      "Sources/Causality/Views/PlaythroughPane.swift:38"
+    ],
+    "project.json 损坏，已回退到上一版本。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Persistence/ProjectPackage.swift:361"
+    ],
+    "project.json 损坏，已打开上一版本。": [
+      "Sources/Causality/App/ProjectSession.swift:328"
+    ],
+    "project.json 无法解析：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/Persistence/ProjectPackage.swift:18"
+    ],
+    "ref %@ 重复": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Additions.swift:22"
+    ],
+    "scene.chapterTitle) · 第 scene.sceneNumber) 场": [
+      "Sources/Causality/Views/WritingPane.swift:97"
+    ],
+    "session.threads.count) 条": [
+      "Sources/Causality/Views/ThreadPane.swift:46"
+    ],
+    "tag) 缺少 key.rawValue)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationScript.swift:195"
+    ],
+    "wan(count))tenThousand)字": [
+      "Sources/Causality/Views/Components.swift:240"
+    ],
+    "· 主线": [
+      "Sources/Causality/Views/Components.swift:220"
+    ],
+    "· 建议 %lld": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:60"
+    ],
+    "· 拒绝 %lld": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:59"
+    ],
+    "……（下面还有 %lld 场）": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/BranchSynopsis.swift:33"
+    ],
+    "、": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:104",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:108",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:41",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:49",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:123",
+      "Sources/Causality/Theme/InterfaceLanguage.swift:20",
+      "Sources/Causality/Views/InspectorPane+Threads.swift:62",
+      "Sources/Causality/Views/WritingPane.swift:264"
+    ],
+    "。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/BranchSynopsis.swift:414",
+      "Packages/CausalityCore/Sources/CausalityCore/Export/BranchSynopsis.swift:415",
+      "Packages/CausalityCore/Sources/CausalityCore/Export/BranchSynopsis.swift:417",
+      "Packages/CausalityCore/Sources/CausalityCore/Import/StoryboardMarkdown.swift:261"
+    ],
+    "。！？!?\\n": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/ProseMarkdown.swift:175"
+    ],
+    "「%@」": [
+      "Sources/Causality/App/ProjectSession+Synopsis.swift:62"
+    ],
+    "「%@」从入口走不到，读者永远见不到它。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:154"
+    ],
+    "「%@」只有一条去向，选项连不成选择。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:278"
+    ],
+    "「%@」在第 %lld 与第 %lld 章之间连续 %lld 章没出场。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:469"
+    ],
+    "「%@」所在的一圈互相可达，却没有一条线通往圈外。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:362"
+    ],
+    "「%@」挂到「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:226"
+    ],
+    "「%@」既没有摘要也没有正文。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:161"
+    ],
+    "「%@」是事件卡，却挂着选项连线。考虑改成选择点，或把连线改回因果。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:321"
+    ],
+    "「%@」是结局，却还挂着 %lld 条出边。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:147"
+    ],
+    "「%@」有 %lld 个埋点，还没有收点。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:499"
+    ],
+    "「%@」有 %lld 张同名卡。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:424"
+    ],
+    "「%@」有 %lld 条分支，都没有写条件。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:294"
+    ],
+    "「%@」有 %lld 条去向怎么走都到不了结局。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:174"
+    ],
+    "「%@」有 %lld 条已确认设定，正文不一致。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:443"
+    ],
+    "「%@」有人走到它，却没有去向。补一条线，或标成结局。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:133"
+    ],
+    "「%@」有分叉但没标主线去向，推导会按第一条出边兜底。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:301"
+    ],
+    "「%@」标成了结局，但没有任何一条线走到它。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:140"
+    ],
+    "「%@」标成选择点，却只有 %lld 条去向。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:314"
+    ],
+    "「%@」没有所属章节，moveCard 需要 chapter": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:107"
+    ],
+    "「%@」的几个选项都通向同一张卡，也没有条件差别。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:287"
+    ],
+    "「%@」的收点排在埋点之前。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:509"
+    ],
+    "「%@」离入口只有 %lld 步，全书最长路径 %lld 层。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:188"
+    ],
+    "「%@」离开「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:232"
+    ],
+    "「DraftStore.title(of: url))」还没有保存到正式位置。删除会把整个工程包移到废纸篓，之后可以从废纸篓恢复。": [
+      "Sources/Causality/RootView.swift:300"
+    ],
+    "「chapter.title)」和里面的 count) 张卡会一起删除，可以撤销。": [
+      "Sources/Causality/Views/StoryboardPane.swift:102"
+    ],
+    "「finding.rule) finding.title)」将不再出现在体检里；理由会随工程包保存。": [
+      "Sources/Causality/Views/AuditPane.swift:84"
+    ],
+    "「shared.map(\\.title).joined(separator: InterfaceLanguage.listSeparator))」覆盖全部结局，读者每次都会经过。": [
+      "Sources/Causality/Views/SynopsisPane.swift:97"
+    ],
+    "【人物与地点】": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:36"
+    ],
+    "【作者这一轮的要求】": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:311"
+    ],
+    "【发展线】": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:27"
+    ],
+    "【场景】": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:18"
+    ],
+    "【已确定的事实设定】": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:7"
+    ],
+    "【插入位置】%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:302"
+    ],
+    "【配图说明】": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:58"
+    ],
+    "【项目】%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:291"
+    ],
+    "一": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "一句摘要": [
+      "Sources/Causality/Views/InspectorPane.swift:189"
+    ],
+    "一圈场景": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:359"
+    ],
+    "一圈场景互相可达，却没有一条线通往圈外。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:76"
+    ],
+    "一念起，万象生。": [
+      "Sources/Causality/Views/SidebarPane.swift:65"
+    ],
+    "一盏河灯逆水漂来，灯底写着母亲的字。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:62"
+    ],
+    "一盏逆水漂来的河灯，灯底是母亲的字。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:36"
+    ],
+    "一键安装 MCP": [
+      "Sources/Causality/Views/CLISettingsView.swift:45"
+    ],
+    "七": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "万": [
+      "Sources/Causality/Views/Components.swift:253"
+    ],
+    "三": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "上一场": [
+      "Sources/Causality/CausalityApp.swift:125",
+      "Sources/Causality/Views/WritingPane.swift:84"
+    ],
+    "上移一位": [
+      "Sources/Causality/Views/StoryboardCardView.swift:197"
+    ],
+    "上面两栏之外的客户端（%@）才需要手工：在它自己的设置里找 MCP / Model Context Protocol 一项，把下面这段粘进去，保存，重启它，然后回到这一页看它有没有出现在列表里。": [
+      "Sources/Causality/Views/CLISettingsView.swift:300"
+    ],
+    "下一场": [
+      "Sources/Causality/CausalityApp.swift:128",
+      "Sources/Causality/Views/WritingPane.swift:91"
+    ],
+    "下移一位": [
+      "Sources/Causality/Views/StoryboardCardView.swift:201"
+    ],
+    "不允许自环": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Additions.swift:83"
+    ],
+    "不可达": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:153",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:71"
+    ],
+    "不是可读的项目包：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/Persistence/ProjectPackage.swift:16"
+    ],
+    "不要输出 JSON，也不要列出你“建议添加”的字段格式。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:266"
+    ],
+    "不认识的 op：tag)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationScript.swift:213"
+    ],
+    "不限": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:85"
+    ],
+    "专注模式": [
+      "Sources/Causality/CausalityApp.swift:154"
+    ],
+    "世界观": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:84"
+    ],
+    "两个选项指向同一张卡，也没有条件差别。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:74"
+    ],
+    "两张正式场景用了同一个标题，导出后不好分辨。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:81"
+    ],
+    "两条已确认设定同名，正文却不一致。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:85"
+    ],
+    "中性灰阶；石墨安静": [
+      "Sources/Causality/Theme/Theme.swift:84"
+    ],
+    "中文按字、英文按词，标点与空白不计。": [
+      "Sources/Causality/Views/InspectorPane.swift:250"
+    ],
+    "主线": [
+      "Sources/Causality/Views/CanvasPane.swift:385"
+    ],
+    "主线未标注": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:300",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:82"
+    ],
+    "主题": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Thread.swift:14"
+    ],
+    "之后可达的结局": [
+      "Sources/Causality/Views/Components.swift:214"
+    ],
+    "之后没有结局": [
+      "Sources/Causality/Views/Components.swift:216"
+    ],
+    "九": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "书页、羊皮纸；暖炭旧书封": [
+      "Sources/Causality/Theme/Theme.swift:83"
+    ],
+    "事件": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:12"
+    ],
+    "事实": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:84"
+    ],
+    "事实设定": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:186",
+      "Sources/Causality/App/OutlinePDFExport.swift:263",
+      "Sources/Causality/Views/InspectorPane+Detail.swift:10",
+      "Sources/Causality/Views/InspectorPane.swift:71",
+      "Sources/Causality/Views/SidebarPane.swift:181"
+    ],
+    "事实设定 setting.title) 已锁定但未确认": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:303"
+    ],
+    "事实设定 value.id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Library.swift:9"
+    ],
+    "事实设定「ref)」重名，请改用 UUID": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:423"
+    ],
+    "事实设定不存在": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:102",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:172"
+    ],
+    "事实设定内容": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:116"
+    ],
+    "事实设定已锁定，不能移除": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:176"
+    ],
+    "事实设定已锁定，只能作为讨论建议": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:106"
+    ],
+    "事实设定操作收到 self)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Library.swift:36"
+    ],
+    "事实设定标题": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:59"
+    ],
+    "二": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "五": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "亲属/亲友关系，来自人物详情里的选择": [
+      "Sources/Causality/Views/MindMapGraphView.swift:574"
+    ],
+    "亲属与亲友": [
+      "Sources/Causality/Views/CharacterEditor.swift:103"
+    ],
+    "人物": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:80",
+      "Sources/Causality/Views/CharacterMatrixView.swift:69",
+      "Sources/Causality/Views/MindMapPane.swift:119"
+    ],
+    "人物 value.id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Story.swift:90"
+    ],
+    "人物 × 章节": [
+      "Sources/Causality/Views/MindMapPane.swift:34"
+    ],
+    "人物「ref)」重名，请改用 UUID": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:399"
+    ],
+    "人物不存在：id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation.swift:21"
+    ],
+    "人物与地点": [
+      "Sources/Causality/Views/InspectorPane.swift:57"
+    ],
+    "人物在章序列中间连续两章不出场，前后都有出场。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:86"
+    ],
+    "人物坐标表包含不存在的人物 characterID)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:315"
+    ],
+    "人物弧线": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Thread.swift:15"
+    ],
+    "人物操作收到 self)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Story.swift:114"
+    ],
+    "人物断层": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:468",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:86"
+    ],
+    "人物脉络": [
+      "Sources/Causality/App/ProjectSession.swift:31"
+    ],
+    "人物视图": [
+      "Sources/Causality/Views/MindMapPane.swift:27"
+    ],
+    "仇敌": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:326"
+    ],
+    "从「source.title)」出发": [
+      "Sources/Causality/Views/InspectorPane.swift:388"
+    ],
+    "从任何入口都走不到这张卡。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:71"
+    ],
+    "从头开始": [
+      "Sources/Causality/Views/PlaythroughPane.swift:54"
+    ],
+    "从当前场分叉（⇧⌘D）": [
+      "Sources/Causality/Views/WritingPane.swift:115"
+    ],
+    "从本场分叉": [
+      "Sources/Causality/App/ProjectSession+Writing.swift:103",
+      "Sources/Causality/CausalityApp.swift:134"
+    ],
+    "从本轮材料里移除": [
+      "Sources/Causality/Views/AIPanel.swift:154"
+    ],
+    "从示例新建": [
+      "Sources/Causality/CausalityApp.swift:69"
+    ],
+    "从这条去向出发，怎么走都到不了任何结局。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:78"
+    ],
+    "任务": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Thread.swift:16"
+    ],
+    "伏笔": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Thread.swift:13"
+    ],
+    "伏笔未收": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:498",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:83"
+    ],
+    "会清空当前讨论的全部消息，讨论本身和引用材料保留；可以用 ⌘Z 撤销。": [
+      "Sources/Causality/Views/AIPanel.swift:29"
+    ],
+    "伪选择": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:286",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:74"
+    ],
+    "位置：%@": [
+      "Sources/Causality/App/CLITool.swift:126"
+    ],
+    "体检": [
+      "Sources/Causality/CausalityApp.swift:137",
+      "Sources/Causality/Views/AuditPane.swift:90",
+      "Sources/Causality/Views/SidebarPane.swift:264"
+    ],
+    "体检忽略列表已变化": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation.swift:139"
+    ],
+    "体检通过": [
+      "Sources/Causality/Views/AuditPane.swift:153"
+    ],
+    "体检：session.auditErrorCount) 个错误": [
+      "Sources/Causality/RootView.swift:644"
+    ],
+    "作者已经指着故事板上的一处缝隙。只新增一张卡，输出一份提案 JSON，不要输出 JSON 以外的任何文字。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:275"
+    ],
+    "你在帮编剧润色分支梗概。保持事实、顺序与人物不变；用四句以内的中文；不写正文细节，不新增原文没有的情节；只输出润色后的梗概。": [
+      "Sources/Causality/App/ProjectSession+Synopsis.swift:79"
+    ],
+    "你是「因果」的故事策划助手，服务一位独自写分支故事的作者。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:260"
+    ],
+    "使用网页验证登录 ChatGPT": [
+      "Sources/Causality/Views/AISettingsView.swift:160"
+    ],
+    "保存": [
+      "Sources/Causality/CausalityApp.swift:86",
+      "Sources/Causality/Views/InspectorPane+Detail.swift:71"
+    ],
+    "保存中…": [
+      "Sources/Causality/App/ProjectSession.swift:56"
+    ],
+    "保存失败：%@": [
+      "Sources/Causality/App/ProjectSession.swift:58"
+    ],
+    "保存时工程包的名字会跟着改。": [
+      "Sources/Causality/RootView.swift:432"
+    ],
+    "信送出去之后，她回到渡口": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:141"
+    ],
+    "修改事实设定": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:36"
+    ],
+    "修改事实设定状态": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:106"
+    ],
+    "修改事实设定锁": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:113"
+    ],
+    "修改人物": [
+      "Sources/Causality/App/ProjectSession+Storyboard.swift:90"
+    ],
+    "修改人物备注": [
+      "Sources/Causality/App/TextDrafts.swift:20"
+    ],
+    "修改人物简介": [
+      "Sources/Causality/App/TextDrafts.swift:19"
+    ],
+    "修改发展线": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:35"
+    ],
+    "修改场景": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:34",
+      "Sources/Causality/App/ProjectSession.swift:487"
+    ],
+    "修改正文": [
+      "Sources/Causality/App/TextDrafts.swift:17"
+    ],
+    "修改注释": [
+      "Sources/Causality/App/TextDrafts.swift:18"
+    ],
+    "修改线索注记": [
+      "Sources/Causality/App/ProjectSession+Threads.swift:71"
+    ],
+    "修改线索类型": [
+      "Sources/Causality/App/ProjectSession+Threads.swift:80"
+    ],
+    "修改连线文字": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:287",
+      "Sources/Causality/Views/WritingPane.swift:394"
+    ],
+    "修改连线条件": [
+      "Sources/Causality/Views/WritingPane.swift:408"
+    ],
+    "修改连线类型": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:317",
+      "Sources/Causality/Views/WritingPane.swift:304"
+    ],
+    "修改选中内容": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:17",
+      "Sources/Causality/Views/AIPanel.swift:225",
+      "Sources/Causality/Views/AIPanel.swift:245"
+    ],
+    "修改配图说明": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:188"
+    ],
+    "兄": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:314"
+    ],
+    "兄弟姐妹": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:318"
+    ],
+    "先写一句要 AI 做什么": [
+      "Sources/Causality/App/ProjectSession+AI.swift:93"
+    ],
+    "先在 AI 设置里给「%@」选一个服务和模型": [
+      "Sources/Causality/App/ProjectSession+AI.swift:104"
+    ],
+    "先在 AI 设置里给「策划 / 大纲」选一个模型。": [
+      "Sources/Causality/App/ProjectSession+Synopsis.swift:53"
+    ],
+    "先在上方设置提供商，才能给这一档选模型。": [
+      "Sources/Causality/Views/AISettingsView.swift:262"
+    ],
+    "先在故事板上点一处缝隙": [
+      "Sources/Causality/App/ProjectSession+AI.swift:97",
+      "Sources/Causality/Views/AIPanel+Messages.swift:88"
+    ],
+    "先在故事板里写一张卡，标成入口。": [
+      "Sources/Causality/Views/PlaythroughPane.swift:82"
+    ],
+    "先填 API key": [
+      "Sources/Causality/App/AISettingsStore.swift:280"
+    ],
+    "先建一条伏笔线索，再在脊柱上加减点。": [
+      "Sources/Causality/Views/ThreadPane.swift:38"
+    ],
+    "先选中一张卡": [
+      "Sources/Causality/Views/ThreadPane.swift:289"
+    ],
+    "入口": [
+      "Sources/Causality/App/CanvasImageExport.swift:185",
+      "Sources/Causality/Views/CanvasPane.swift:196",
+      "Sources/Causality/Views/InspectorPane+Sections.swift:154",
+      "Sources/Causality/Views/StoryboardCardView.swift:109"
+    ],
+    "全书": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:34",
+      "Sources/Causality/Views/AIPanel.swift:90"
+    ],
+    "全书 WordCountText.text(counts.total))": [
+      "Sources/Causality/Views/SidebarPane.swift:36"
+    ],
+    "全书字数只算正式场景；中文按字、英文按词，标点与空白不计。": [
+      "Sources/Causality/Views/SidebarPane.swift:54"
+    ],
+    "全书没有任何分叉，所有场景排成一条线。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:543",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:88"
+    ],
+    "全部": [
+      "Sources/Causality/Views/AuditPane.swift:24",
+      "Sources/Causality/Views/OutlinePane.swift:60"
+    ],
+    "全部卡片": [
+      "Sources/Causality/Views/CanvasPane.swift:111"
+    ],
+    "全部恢复": [
+      "Sources/Causality/Views/AIPanel.swift:111"
+    ],
+    "全部路径": [
+      "Sources/Causality/Views/OutlinePane.swift:95"
+    ],
+    "八": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "六": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "共 %lld 步，累计 %lld 字。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/PlaythroughMarkdown.swift:24"
+    ],
+    "关系": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:78",
+      "Sources/Causality/Views/MindMapPane.swift:29"
+    ],
+    "关联改动 %lld 项": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:411"
+    ],
+    "关闭": [
+      "Sources/Causality/RootView.swift:726",
+      "Sources/Causality/Views/AuditPane.swift:129",
+      "Sources/Causality/Views/PlaythroughPane.swift:65",
+      "Sources/Causality/Views/SynopsisPane.swift:66",
+      "Sources/Causality/Views/ThreadPane.swift:60"
+    ],
+    "关闭项目": [
+      "Sources/Causality/CausalityApp.swift:80",
+      "Sources/Causality/RootView.swift:706",
+      "Sources/Causality/RootView.swift:708"
+    ],
+    "其他": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:327"
+    ],
+    "其它分支、汇合点和结局保持原样；如果你认为它们也需要改，写进 notes 说明理由。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:272"
+    ],
+    "内置 JSON Schema 无法解析": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient+Request.swift:95"
+    ],
+    "再走一遍": [
+      "Sources/Causality/Views/PlaythroughPane.swift:153"
+    ],
+    "写一句念头，或先放一张图": [
+      "Sources/Causality/Views/StoryboardPane.swift:466"
+    ],
+    "写作": [
+      "Sources/Causality/App/AISettingsStore.swift:16"
+    ],
+    "写作模式": [
+      "Sources/Causality/CausalityApp.swift:122",
+      "Sources/Causality/RootView.swift:650",
+      "Sources/Causality/Views/WritingPane.swift:34"
+    ],
+    "写作模式（⌘⏎）": [
+      "Sources/Causality/RootView.swift:652"
+    ],
+    "写作状态": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:20",
+      "Sources/Causality/Views/InspectorPane+Sections.swift:93"
+    ],
+    "写入中…": [
+      "Sources/Causality/Views/CLISettingsView.swift:252"
+    ],
+    "写入失败：%@": [
+      "Sources/Causality/App/CLITool.swift:35"
+    ],
+    "写入并检查": [
+      "Sources/Causality/Views/CLISettingsView.swift:252"
+    ],
+    "写成正式场景": [
+      "Sources/Causality/Views/InspectorPane.swift:210",
+      "Sources/Causality/Views/StoryboardCardView.swift:180"
+    ],
+    "写正文": [
+      "Sources/Causality/Views/StoryboardCardView.swift:185"
+    ],
+    "写进 %@ 后回读对不上，请点「打开配置文件」确认。": [
+      "Sources/Causality/App/CLITool.swift:33"
+    ],
+    "冷雾北境；极夜冰蓝": [
+      "Sources/Causality/Theme/Theme.swift:85"
+    ],
+    "凭据无效：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIProvider.swift:21"
+    ],
+    "出场": [
+      "Sources/Causality/App/OutlinePDFExport.swift:257"
+    ],
+    "出场 %lld 人": [
+      "Sources/Causality/Views/InspectorPane.swift:183"
+    ],
+    "出场 node.sceneCount)": [
+      "Sources/Causality/Views/CharacterCardView.swift:32"
+    ],
+    "出场 node.sceneCount) 场 · 关系 node.linkCount) 条": [
+      "Sources/Causality/Views/MindMapPane.swift:158"
+    ],
+    "出场 node?.sceneCount ?? 0) 场 · 关系 node?.linkCount ?? 0) 条": [
+      "Sources/Causality/Views/CharacterEditor.swift:86"
+    ],
+    "出场人物": [
+      "Sources/Causality/Views/InspectorPane.swift:257"
+    ],
+    "出场场景": [
+      "Sources/Causality/Views/CharacterEditor.swift:217"
+    ],
+    "出场：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:104"
+    ],
+    "出错了": [
+      "Sources/Causality/RootView.swift:130"
+    ],
+    "分叉": [
+      "Sources/Causality/Views/WritingPane.swift:113"
+    ],
+    "分叉的两条线都没有写条件，玩家无法预期取舍。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:75"
+    ],
+    "分支": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/BranchSynopsis.swift:382",
+      "Packages/CausalityCore/Sources/CausalityCore/Export/BranchSynopsis.swift:385"
+    ],
+    "分支不落结局": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:173",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:78"
+    ],
+    "分支梗概": [
+      "Sources/Causality/CausalityApp.swift:140",
+      "Sources/Causality/Views/SynopsisPane.swift:37"
+    ],
+    "分支超过 24 条，按分叉分块": [
+      "Sources/Causality/Views/SynopsisPane.swift:126"
+    ],
+    "分段": [
+      "Sources/Causality/Views/SynopsisPane.swift:49"
+    ],
+    "创建": [
+      "Sources/Causality/Views/ThreadPane.swift:32"
+    ],
+    "初 %lld · 末 %lld · 空 %lld": [
+      "Sources/Causality/Views/CharacterMatrixView.swift:174"
+    ],
+    "删事实设定「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:241"
+    ],
+    "删人物「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:184"
+    ],
+    "删卡片「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:115"
+    ],
+    "删掉这条去向": [
+      "Sources/Causality/Views/WritingPane.swift:338"
+    ],
+    "删章节「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:90"
+    ],
+    "删连线「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:165"
+    ],
+    "删除": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:125",
+      "Sources/Causality/Views/StoryboardPane.swift:94"
+    ],
+    "删除事实设定": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:140"
+    ],
+    "删除人物": [
+      "Sources/Causality/App/ProjectSession+Storyboard.swift:126"
+    ],
+    "删除人物关系": [
+      "Sources/Causality/App/ProjectSession+Storyboard.swift:120"
+    ],
+    "删除卡片": [
+      "Sources/Causality/Views/StoryboardCardView.swift:239"
+    ],
+    "删除发展线": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:260",
+      "Sources/Causality/Views/InspectorPane+Detail.swift:332",
+      "Sources/Causality/Views/WritingPane.swift:332"
+    ],
+    "删除场景": [
+      "Sources/Causality/Views/CanvasPane.swift:238",
+      "Sources/Causality/Views/CanvasPane.swift:240",
+      "Sources/Causality/Views/InspectorPane+Detail.swift:407",
+      "Sources/Causality/Views/OutlinePane.swift:256",
+      "Sources/Causality/Views/OutlinePane.swift:258"
+    ],
+    "删除本章": [
+      "Sources/Causality/Views/StoryboardPane.swift:271"
+    ],
+    "删除本章？": [
+      "Sources/Causality/Views/StoryboardPane.swift:87"
+    ],
+    "删除章节": [
+      "Sources/Causality/Views/StoryboardPane.swift:97"
+    ],
+    "删除线索": [
+      "Sources/Causality/App/ProjectSession+Threads.swift:48"
+    ],
+    "删除草稿？": [
+      "Sources/Causality/RootView.swift:290"
+    ],
+    "删除这个人物": [
+      "Sources/Causality/Views/CharacterEditor.swift:69"
+    ],
+    "删除这份草稿（移到废纸篓）": [
+      "Sources/Causality/RootView.swift:235"
+    ],
+    "删除这张卡": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:367",
+      "Sources/Causality/Views/StoryboardCardView.swift:237"
+    ],
+    "删除这条线": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:330"
+    ],
+    "删除这条线索": [
+      "Sources/Causality/Views/ThreadPane.swift:168"
+    ],
+    "到结局的步数不到全书最长路径的一半。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:77"
+    ],
+    "到达结局「step.node.title)」": [
+      "Sources/Causality/Views/PlaythroughPane.swift:149"
+    ],
+    "前一场结尾": [
+      "Sources/Causality/Views/WritingPane.swift:57"
+    ],
+    "加深": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Thread.swift:32"
+    ],
+    "动手：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/StoryboardMarkdown.swift:228"
+    ],
+    "北境": [
+      "Sources/Causality/Theme/Theme.swift:60"
+    ],
+    "十": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201",
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:203",
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:206"
+    ],
+    "单去向的选择点": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:277",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:73"
+    ],
+    "卖纸老人认出纸张来自旧渡口。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:88"
+    ],
+    "卡数含灵感卡；字数只算正式场景。": [
+      "Sources/Causality/Views/StoryboardPane.swift:260"
+    ],
+    "卡片": [
+      "Sources/Causality/Theme/Theme.swift:337"
+    ],
+    "卡片「ref)」重名，请改用 UUID：matches.map(\\.id.rawValue.uuidString).joined(separator:": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:363"
+    ],
+    "卡片没有落下": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:291"
+    ],
+    "原文件备份为 %@。重启该客户端后生效。": [
+      "Sources/Causality/Views/CLISettingsView.swift:317"
+    ],
+    "去 %lld · 来 %lld": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:207"
+    ],
+    "去向": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:200",
+      "Sources/Causality/Views/InspectorPane.swift:85",
+      "Sources/Causality/Views/PlaythroughPane.swift:176",
+      "Sources/Causality/Views/WritingPane.swift:273"
+    ],
+    "参考": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:78"
+    ],
+    "反转": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Thread.swift:34"
+    ],
+    "发展 attempts)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:149"
+    ],
+    "发展线": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:164",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:165"
+    ],
+    "发展线 edge.id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Story.swift:40"
+    ],
+    "发展线 edge.id) 的终点 edge.to) 不存在": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:249"
+    ],
+    "发展线 edge.id) 的起点 edge.from) 不存在": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:246"
+    ],
+    "发展线不存在": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:154",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:71"
+    ],
+    "发展线不存在：id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation.swift:19"
+    ],
+    "发展线操作收到 self)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Story.swift:57"
+    ],
+    "取消": [
+      "Sources/Causality/RootView.swift:298",
+      "Sources/Causality/RootView.swift:430",
+      "Sources/Causality/RootView.swift:438",
+      "Sources/Causality/Views/AIPanel.swift:27",
+      "Sources/Causality/Views/AIPanel.swift:279",
+      "Sources/Causality/Views/AISettingsView.swift:376",
+      "Sources/Causality/Views/AuditPane.swift:82",
+      "Sources/Causality/Views/InspectorPane+Detail.swift:73",
+      "Sources/Causality/Views/InspectorPane.swift:413",
+      "Sources/Causality/Views/StoryboardPane.swift:478",
+      "Sources/Causality/Views/StoryboardPane.swift:99",
+      "Sources/Causality/Views/ThreadPane.swift:36"
+    ],
+    "取消主线": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:242"
+    ],
+    "取消故事入口": [
+      "Sources/Causality/Views/StoryboardCardView.swift:226"
+    ],
+    "取消确认": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:102"
+    ],
+    "另一条路": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:111",
+      "Sources/Causality/App/ProjectSession+Writing.swift:86"
+    ],
+    "另一章": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/OutlineMarkdown.swift:142",
+      "Sources/Causality/Views/StoryboardPane.swift:236"
+    ],
+    "另存为…": [
+      "Sources/Causality/CausalityApp.swift:89",
+      "Sources/Causality/RootView.swift:276",
+      "Sources/Causality/RootView.swift:435"
+    ],
+    "另存为失败：%@": [
+      "Sources/Causality/RootView.swift:360"
+    ],
+    "另存为的位置不能是原工程或它里面的目录。": [
+      "Sources/Causality/RootView.swift:340"
+    ],
+    "只亮这条线索上的卡": [
+      "Sources/Causality/Views/CanvasPane.swift:133"
+    ],
+    "只剩半截石阶。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:51"
+    ],
+    "只含通往「%@」的路径。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/OutlineMarkdown.swift:50",
+      "Sources/Causality/App/OutlinePDFExport.swift:129"
+    ],
+    "只改动与选中项相关的最小范围，输出一份提案 JSON，不要输出 JSON 以外的任何文字。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:271"
+    ],
+    "只新增或补全作者已经表达过的内容；还没决定的事情写进 notes，不要编造成既定事实。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:269"
+    ],
+    "只看通往某个结局的路径": [
+      "Sources/Causality/Views/OutlinePane.swift:75"
+    ],
+    "只聊，不改动项目，也不产出提案": [
+      "Sources/Causality/Views/AIPanel.swift:276"
+    ],
+    "只能作为建议 %lld 项": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:426"
+    ],
+    "只被提及": [
+      "Packages/CausalityCore/Sources/CausalityCore/Outline/CharacterMatrix.swift:13"
+    ],
+    "只讨论": [
+      "Sources/Causality/Views/AIPanel.swift:272"
+    ],
+    "只输出一个 JSON 对象，字段名必须与下面完全一致，不要加别的键：": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:315"
+    ],
+    "可采纳 %lld 项": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:58"
+    ],
+    "右栏": [
+      "Sources/Causality/RootView.swift:463",
+      "Sources/Causality/RootView.swift:699"
+    ],
+    "同一线索的收点早于埋点（线索落地后启用）。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:84"
+    ],
+    "同名场景": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:423",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:81"
+    ],
+    "同场共现实线 · 因果虚线": [
+      "Sources/Causality/Views/MindMapPane.swift:34"
+    ],
+    "名字": [
+      "Sources/Causality/Views/CharacterEditor.swift:36",
+      "Sources/Causality/Views/CharacterEditor.swift:37"
+    ],
+    "名称": [
+      "Sources/Causality/Views/AISettingsView.swift:362"
+    ],
+    "后一场开头": [
+      "Sources/Causality/Views/WritingPane.swift:60"
+    ],
+    "命令行工具已装好": [
+      "Sources/Causality/App/CLITool.swift:125"
+    ],
+    "哪些场景走到这个场景": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:218"
+    ],
+    "四": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "回到 100%": [
+      "Sources/Causality/Views/CanvasPane.swift:688"
+    ],
+    "回到上文「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/OutlineMarkdown.swift:139"
+    ],
+    "回到原来的视图": [
+      "Sources/Causality/Views/AuditPane.swift:132"
+    ],
+    "回复撞到 %lld tokens 的输出上限，后面的内容没写完。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient.swift:209"
+    ],
+    "回复格式不符合约定：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIProvider.swift:26"
+    ],
+    "回复被截断（输出预算 %lld tokens": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalService.swift:256"
+    ],
+    "回复里没有 JSON 对象": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalService.swift:62"
+    ],
+    "回访旧地": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:121"
+    ],
+    "回退": [
+      "Sources/Causality/Views/PlaythroughPane.swift:46"
+    ],
+    "因": [
+      "Sources/Causality/Views/BrandWordmark.swift:12"
+    ],
+    "因为": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:193",
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:203",
+      "Sources/Causality/Theme/Theme.swift:369"
+    ],
+    "因果": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:78",
+      "Sources/Causality/CausalityApp.swift:30",
+      "Sources/Causality/RootView.swift:34",
+      "Sources/Causality/RootView.swift:442",
+      "Sources/Causality/RootView.swift:525",
+      "Sources/Causality/Views/BrandWordmark.swift:8"
+    ],
+    "因果条目": [
+      "Sources/Causality/Views/CharacterEditor.swift:242"
+    ],
+    "在 Finder 中显示": [
+      "Sources/Causality/RootView.swift:274"
+    ],
+    "在写": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:66"
+    ],
+    "在右栏打开 AI 辅助": [
+      "Sources/Causality/RootView.swift:670"
+    ],
+    "在场": [
+      "Packages/CausalityCore/Sources/CausalityCore/Outline/CharacterMatrix.swift:12",
+      "Sources/Causality/Views/CharacterMatrixView.swift:144",
+      "Sources/Causality/Views/WritingPane.swift:221"
+    ],
+    "在当前场后面新建一场（⇧⌘⏎）": [
+      "Sources/Causality/Views/WritingPane.swift:108"
+    ],
+    "在故事板、大纲或故事图里选一张卡；也可以直接开新的": [
+      "Sources/Causality/Views/InspectorPane.swift:112"
+    ],
+    "在末尾插一张卡": [
+      "Sources/Causality/Views/StoryboardPane.swift:264"
+    ],
+    "在访达中显示": [
+      "Sources/Causality/Views/CLISettingsView.swift:256"
+    ],
+    "在这里插一张卡": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:18",
+      "Sources/Causality/Views/AIPanel.swift:228",
+      "Sources/Causality/Views/AIPanel.swift:244",
+      "Sources/Causality/Views/StoryboardPane.swift:602"
+    ],
+    "地点": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:82",
+      "Sources/Causality/App/OutlinePDFExport.swift:259",
+      "Sources/Causality/Views/InspectorPane.swift:287"
+    ],
+    "地点 value.id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Story.swift:122"
+    ],
+    "地点「ref)」重名，请改用 UUID": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:411"
+    ],
+    "地点不存在：id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation.swift:22"
+    ],
+    "地点操作收到 self)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Story.swift:142"
+    ],
+    "地点：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:108"
+    ],
+    "场所": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:82"
+    ],
+    "场景": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:147",
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:27"
+    ],
+    "场景 UUID": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:243"
+    ],
+    "场景 index + 1)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:74"
+    ],
+    "场景 outline.sceneCount)": [
+      "Sources/Causality/Views/OutlinePane.swift:141"
+    ],
+    "场景「%@」的修改与原稿相同，已忽略。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:52"
+    ],
+    "场景不存在": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:136",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:17"
+    ],
+    "场景工程": [
+      "Sources/Causality/Views/InspectorPane.swift:42"
+    ],
+    "场景标题": [
+      "Sources/Causality/Views/WritingPane.swift:134"
+    ],
+    "场景资料": [
+      "Sources/Causality/Views/WritingPane.swift:211"
+    ],
+    "埋": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Thread.swift:31"
+    ],
+    "基准样本": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:52"
+    ],
+    "基础": [
+      "Sources/Causality/Views/InspectorPane.swift:50"
+    ],
+    "备注": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:78",
+      "Sources/Causality/Views/CharacterEditor.swift:53"
+    ],
+    "复制 MCP 配置": [
+      "Sources/Causality/CausalityApp.swift:170"
+    ],
+    "复制失败：%@": [
+      "Sources/Causality/App/CLITool.swift:27"
+    ],
+    "复制路径": [
+      "Sources/Causality/RootView.swift:277"
+    ],
+    "复制这段配置": [
+      "Sources/Causality/Views/CLISettingsView.swift:92"
+    ],
+    "外观": [
+      "Sources/Causality/Theme/SettingsRootView.swift:30",
+      "Sources/Causality/Theme/Theme.swift:276"
+    ],
+    "夜河上漂来一盏河灯。阿禾伸手把它捞起，翻过来，灯底是母亲的字。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:63"
+    ],
+    "大纲": [
+      "Sources/Causality/App/ProjectSession.swift:30"
+    ],
+    "夫妻": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:320"
+    ],
+    "失败：%@": [
+      "Sources/Causality/App/ProjectSession.swift:1225"
+    ],
+    "她把灯推回水上，没有说再见。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:130"
+    ],
+    "她是怎么认出母亲笔迹的？": [
+      "Sources/Causality/Theme/Theme.swift:360"
+    ],
+    "她没有把信带走，交给了梁婆婆。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:99"
+    ],
+    "她说这灯是她扎的。": [
+      "Sources/Causality/Theme/Theme.swift:361"
+    ],
+    "好": [
+      "Sources/Causality/App/CLITool.swift:154",
+      "Sources/Causality/RootView.swift:145",
+      "Sources/Causality/Views/CLISettingsView.swift:111"
+    ],
+    "妹": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:317"
+    ],
+    "姐": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:316"
+    ],
+    "子女": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:313"
+    ],
+    "字数": [
+      "Sources/Causality/Views/WritingPane.swift:227"
+    ],
+    "字数 WordCountText.bare(session.wordCounts.count(of: outline.chapterID)))": [
+      "Sources/Causality/Views/OutlinePane.swift:142"
+    ],
+    "存进钥匙串": [
+      "Sources/Causality/Views/AISettingsView.swift:190"
+    ],
+    "学生": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:324"
+    ],
+    "安装命令行工具": [
+      "Sources/Causality/CausalityApp.swift:169"
+    ],
+    "官网 DMG 里的 App 自带命令行。开发和源码构建的版本不含它。": [
+      "Sources/Causality/App/CLITool.swift:118"
+    ],
+    "定稿": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:68"
+    ],
+    "定稿 counts.finalCount)/counts.sceneCount)": [
+      "Sources/Causality/Views/SidebarPane.swift:39"
+    ],
+    "实线是同场共现（越粗同场越多），虚线是因果与亲属/亲友；点线在左下角看说明，卡片可以拖动。": [
+      "Sources/Causality/Views/MindMapGraphView.swift:595"
+    ],
+    "密钥是空的": [
+      "Sources/Causality/App/AISettingsStore.swift:565"
+    ],
+    "对手": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:325"
+    ],
+    "对话": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:45"
+    ],
+    "对象": [
+      "Sources/Causality/Views/CharacterEditor.swift:150"
+    ],
+    "导入": [
+      "Sources/Causality/App/ProjectSession+Import.swift:17"
+    ],
+    "导入 Markdown…": [
+      "Sources/Causality/CausalityApp.swift:77"
+    ],
+    "导出 Markdown": [
+      "Sources/Causality/RootView.swift:682"
+    ],
+    "导出 Markdown…": [
+      "Sources/Causality/CausalityApp.swift:93",
+      "Sources/Causality/Views/SynopsisPane.swift:59"
+    ],
+    "导出 Markdown（⇧⌘E）": [
+      "Sources/Causality/RootView.swift:684"
+    ],
+    "导出大纲 PDF…": [
+      "Sources/Causality/CausalityApp.swift:99"
+    ],
+    "导出故事图 PNG…": [
+      "Sources/Causality/CausalityApp.swift:96"
+    ],
+    "导出试读稿…": [
+      "Sources/Causality/Views/PlaythroughPane.swift:58"
+    ],
+    "尚未写": [
+      "Packages/CausalityCore/Sources/CausalityCore/Outline/CharacterMatrix.swift:15"
+    ],
+    "尚未接入故事": [
+      "Sources/Causality/Views/OutlinePane.swift:223"
+    ],
+    "尚未检测到 ChatGPT 网页登录。先点「网页登录」，在浏览器完成验证后再回来。": [
+      "Sources/Causality/App/AISettingsStore.swift:500"
+    ],
+    "展开": [
+      "Sources/Causality/Views/StoryboardPane.swift:379"
+    ],
+    "展开「title)」": [
+      "Sources/Causality/Views/InspectorSection.swift:51"
+    ],
+    "山岚": [
+      "Sources/Causality/Theme/Theme.swift:76"
+    ],
+    "岩灰天光；山影石墨蓝": [
+      "Sources/Causality/Theme/Theme.swift:101"
+    ],
+    "工具": [
+      "Sources/Causality/CausalityApp.swift:168"
+    ],
+    "工程包已被其它程序改动": [
+      "Sources/Causality/RootView.swift:434"
+    ],
+    "工程包已被其它程序改动（%@）。先重新打开，或另存为。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Persistence/ProjectPackage.swift:27"
+    ],
+    "工程包是 vfound) 版本，已按 vcurrent) 读取并升级。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/ProjectMigration.swift:20"
+    ],
+    "工程包版本 %lld 比当前 App 支持的 %lld 新，请先更新 App 再打开。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Persistence/ProjectPackage.swift:21"
+    ],
+    "工程提示 %lld 条": [
+      "Sources/Causality/Views/AuditPane.swift:214"
+    ],
+    "工程里还没有章节，先 addChapter": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:257"
+    ],
+    "左边还没有线索，或者还没有选中。": [
+      "Sources/Causality/Views/ThreadPane.swift:128"
+    ],
+    "已保存": [
+      "Sources/Causality/App/ProjectSession.swift:57"
+    ],
+    "已写入 %@：%@": [
+      "Sources/Causality/Views/CLISettingsView.swift:313"
+    ],
+    "已发出，等待首个字…": [
+      "Sources/Causality/Views/AIPanel+Messages.swift:30"
+    ],
+    "已复制到剪贴板：": [
+      "Sources/Causality/App/CLITool.swift:143"
+    ],
+    "已忽略": [
+      "Sources/Causality/Views/AuditPane.swift:248"
+    ],
+    "已忽略 session.auditWaivedFindings.count) 条": [
+      "Sources/Causality/Views/AuditPane.swift:112"
+    ],
+    "已打开 ChatGPT 网页登录；完成后回到这里点「重新检测」。": [
+      "Sources/Causality/App/AISettingsStore.swift:477"
+    ],
+    "已打开网页登录；在浏览器完成验证后回到这里点「重新检测」。": [
+      "Sources/Causality/App/AISettingsStore.swift:487"
+    ],
+    "已把「%@」切回默认模型 %@，重试即可。": [
+      "Sources/Causality/App/ProjectSession+AI.swift:272"
+    ],
+    "已接入，%lld 个工具可用": [
+      "Sources/Causality/Views/CLISettingsView.swift:163"
+    ],
+    "已接入，配置文件里指向现在这份命令行": [
+      "Sources/Causality/Views/CLISettingsView.swift:281"
+    ],
+    "已登录": [
+      "Sources/Causality/App/AISettingsStore.swift:452"
+    ],
+    "已装到 %@，%lld 个客户端接入并连通。重启对应客户端或让它重新加载 MCP 即可使用。": [
+      "Sources/Causality/Views/CLISettingsView.swift:195"
+    ],
+    "已装到 %@，但还没有客户端连通。看下面每行的原因。": [
+      "Sources/Causality/Views/CLISettingsView.swift:199"
+    ],
+    "已设置 API 密钥": [
+      "Sources/Causality/Views/AISettingsView.swift:95"
+    ],
+    "已连接本机 ChatGPT 登录，策划/大纲已切到 ChatGPT。": [
+      "Sources/Causality/App/AISettingsStore.swift:522"
+    ],
+    "已通过网页验证登录": [
+      "Sources/Causality/Views/AISettingsView.swift:160"
+    ],
+    "已采纳": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:121"
+    ],
+    "已采纳 %lld 项改动。": [
+      "Sources/Causality/App/ProjectSession+AI.swift:294"
+    ],
+    "师长": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:323"
+    ],
+    "并列组在这里汇合": [
+      "Sources/Causality/Views/StoryboardPane.swift:325"
+    ],
+    "并列组：一张卡分出多条支线、在同一章里又汇合。关掉之后这些支线各走各的列。": [
+      "Sources/Causality/Views/StoryboardCardView.swift:222"
+    ],
+    "并列组：点一下折叠 / 展开": [
+      "Sources/Causality/Views/StoryboardPane.swift:346"
+    ],
+    "底板": [
+      "Sources/Causality/Theme/Theme.swift:335"
+    ],
+    "开场": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/ProseMarkdown.swift:116",
+      "Packages/CausalityCore/Sources/CausalityCore/Import/ProseMarkdown.swift:60"
+    ],
+    "开始": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/BranchSynopsis.swift:359"
+    ],
+    "弟": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:315"
+    ],
+    "张力": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:16",
+      "Sources/Causality/Views/InspectorPane+Sections.swift:74",
+      "Sources/Causality/Views/WritingPane.swift:217"
+    ],
+    "张力 %lld/5": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:169"
+    ],
+    "张力：%lld/5": [
+      "Sources/Causality/App/ProjectSession+Synopsis.swift:71"
+    ],
+    "弧线": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:78"
+    ],
+    "强调": [
+      "Sources/Causality/Theme/Theme.swift:338"
+    ],
+    "当前服务或模型不支持：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIProvider.swift:28"
+    ],
+    "当前范围不允许新增发展线": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Additions.swift:70"
+    ],
+    "当前范围不允许新增场景": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Additions.swift:14"
+    ],
+    "当前范围不允许移除": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:140",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:158"
+    ],
+    "待写": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:65"
+    ],
+    "待改": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:67"
+    ],
+    "念头": [
+      "Sources/Causality/Theme/Theme.swift:388",
+      "Sources/Causality/Views/StoryboardCardView.swift:100"
+    ],
+    "忽略": [
+      "Sources/Causality/Views/AuditPane.swift:195",
+      "Sources/Causality/Views/AuditPane.swift:78"
+    ],
+    "忽略体检项": [
+      "Sources/Causality/App/ProjectSession+Audit.swift:68"
+    ],
+    "忽略这条体检？": [
+      "Sources/Causality/Views/AuditPane.swift:70"
+    ],
+    "恋人": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:321"
+    ],
+    "恢复": [
+      "Sources/Causality/Views/AuditPane.swift:270"
+    ],
+    "恢复体检项": [
+      "Sources/Causality/App/ProjectSession+Audit.swift:74"
+    ],
+    "恢复成按分叉自动并排": [
+      "Sources/Causality/Views/StoryboardCardView.swift:217"
+    ],
+    "恢复自动并列组": [
+      "Sources/Causality/App/ProjectSession+Storyboard.swift:152",
+      "Sources/Causality/Views/StoryboardCardView.swift:214"
+    ],
+    "成组采纳": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:109"
+    ],
+    "我": [
+      "Sources/Causality/Views/AIPanel+Messages.swift:136"
+    ],
+    "我是对方的": [
+      "Sources/Causality/Views/CharacterEditor.swift:136",
+      "Sources/Causality/Views/CharacterEditor.swift:139"
+    ],
+    "战斗": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:49"
+    ],
+    "打不开 Codex 登录：%@": [
+      "Sources/Causality/App/AISettingsStore.swift:489"
+    ],
+    "打开": [
+      "Sources/Causality/App/ProjectSession.swift:367"
+    ],
+    "打开体检": [
+      "Sources/Causality/Views/PlaythroughPane.swift:166",
+      "Sources/Causality/Views/SidebarPane.swift:271"
+    ],
+    "打开命令行所在文件夹": [
+      "Sources/Causality/Views/CLISettingsView.swift:94"
+    ],
+    "打开线索账本": [
+      "Sources/Causality/Views/SidebarPane.swift:215"
+    ],
+    "打开详情": [
+      "Sources/Causality/Views/CanvasPane.swift:235"
+    ],
+    "打开项目…": [
+      "Sources/Causality/CausalityApp.swift:72",
+      "Sources/Causality/RootView.swift:199"
+    ],
+    "找不到事实设定「ref)」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:422"
+    ],
+    "找不到人物「ref)」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:398"
+    ],
+    "找不到卡片「ref)」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:362"
+    ],
+    "找不到地点「ref)」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:410"
+    ],
+    "找不到章节「ref)」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:374"
+    ],
+    "找不到连线「ref)」，请用 UUID 或连线文字": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:386"
+    ],
+    "把已有共识整理成场景与连线，输出一份提案 JSON，不要输出 JSON 以外的任何文字。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:268"
+    ],
+    "把当前场景记为…": [
+      "Sources/Causality/Views/ThreadPane.swift:283"
+    ],
+    "把当前场景记到这条线索上": [
+      "Sources/Causality/Views/ThreadPane.swift:289"
+    ],
+    "把本场记为…": [
+      "Sources/Causality/Views/InspectorPane+Threads.swift:22"
+    ],
+    "把范围收到本章的几张卡，或先用「讨论」把思路理清，再让它整理成大纲。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalService.swift:265"
+    ],
+    "把这一点移出线索": [
+      "Sources/Causality/Views/ThreadPane.swift:268"
+    ],
+    "把这个选择点的主线去向指到这条线": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:249"
+    ],
+    "挂了选项连线，却只有一个去向，选无可选。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:73"
+    ],
+    "按普通 Markdown 导入：project.chapters.count) 章 scenes) 场。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownImport.swift:49"
+    ],
+    "按线索着色": [
+      "Sources/Causality/Views/CanvasPane.swift:121"
+    ],
+    "换来源场景": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:322"
+    ],
+    "探索": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:47"
+    ],
+    "接下来": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:99",
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:196",
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:206"
+    ],
+    "接下来在任意支持 MCP 的 AI 客户端里，用菜单「工具 › 复制 MCP 配置」拿到一段 JSON，贴进它的 MCP 配置即可。": [
+      "Sources/Causality/App/CLITool.swift:128"
+    ],
+    "接到…": [
+      "Sources/Causality/Views/WritingPane.swift:353"
+    ],
+    "提供商": [
+      "Sources/Causality/Views/AISettingsView.swift:267"
+    ],
+    "提及": [
+      "Sources/Causality/Views/CharacterMatrixView.swift:145"
+    ],
+    "提案基于版本 %@，项目已经到 %@。请重新生成，避免覆盖新写的部分。": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:86"
+    ],
+    "提案基于版本 %lld，项目已到 %lld，请重新生成": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:121"
+    ],
+    "提案字段不完整：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalService.swift:67"
+    ],
+    "提案：%@（可采纳 %lld 项）": [
+      "Sources/Causality/App/ProjectSession+AI.swift:232"
+    ],
+    "提示": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:25",
+      "Sources/Causality/Views/AuditPane.swift:27"
+    ],
+    "提示 %lld": [
+      "Sources/Causality/Views/AuditPane.swift:94"
+    ],
+    "提示 session.auditInfoCount)": [
+      "Sources/Causality/Views/SidebarPane.swift:285"
+    ],
+    "插一张卡": [
+      "Sources/Causality/Views/StoryboardPane.swift:520"
+    ],
+    "插入": [
+      "Sources/Causality/Views/StoryboardPane.swift:471"
+    ],
+    "插入位置：insertionLabel)": [
+      "Sources/Causality/Views/AIPanel.swift:51"
+    ],
+    "插入卡片": [
+      "Sources/Causality/App/ProjectSession+Storyboard.swift:56"
+    ],
+    "插到当前锚点后": [
+      "Sources/Causality/Views/AIPanel+Messages.swift:88"
+    ],
+    "插到此处": [
+      "Sources/Causality/Views/AIPanel+Messages.swift:85"
+    ],
+    "插到锚点后": [
+      "Sources/Causality/App/ProjectSession+Capture.swift:54"
+    ],
+    "搜索人名、地点、事件": [
+      "Sources/Causality/RootView.swift:589"
+    ],
+    "搜索结果 results.count)": [
+      "Sources/Causality/Views/Components.swift:123"
+    ],
+    "摘要": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/Proposal.swift:229",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Additions.swift:44",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:41"
+    ],
+    "摘要：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:97"
+    ],
+    "撤销": [
+      "Sources/Causality/CausalityApp.swift:105"
+    ],
+    "操作非法：reason)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation.swift:27"
+    ],
+    "支线": [
+      "Sources/Causality/Views/OutlinePane.swift:202"
+    ],
+    "收": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Thread.swift:33"
+    ],
+    "收为灵感": [
+      "Sources/Causality/Views/AIPanel+Messages.swift:78"
+    ],
+    "收为灵感卡": [
+      "Sources/Causality/App/ProjectSession+Capture.swift:22"
+    ],
+    "收回详情": [
+      "Sources/Causality/Views/CharacterEditor.swift:97"
+    ],
+    "收在埋之前": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:508",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:84"
+    ],
+    "收起": [
+      "Sources/Causality/Views/SynopsisPane.swift:131"
+    ],
+    "收起「title)」": [
+      "Sources/Causality/Views/InspectorSection.swift:51"
+    ],
+    "改事实设定「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:220"
+    ],
+    "改人物「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:179"
+    ],
+    "改动尽量少：只改这一个场景和与它直接相关的连线。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:318"
+    ],
+    "改卡片「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:330"
+    ],
+    "改地点「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:204"
+    ],
+    "改章节「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:85"
+    ],
+    "改连线「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:160"
+    ],
+    "改选中内容、在故事板缝隙插卡": [
+      "Sources/Causality/App/AISettingsStore.swift:23"
+    ],
+    "改项目名": [
+      "Sources/Causality/App/ProjectSession.swift:892",
+      "Sources/Causality/RootView.swift:554"
+    ],
+    "放一张图…": [
+      "Sources/Causality/Views/StoryboardPane.swift:475"
+    ],
+    "放弃": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:218"
+    ],
+    "故事": [
+      "Sources/Causality/CausalityApp.swift:113"
+    ],
+    "故事入口": [
+      "Sources/Causality/Views/InspectorPane.swift:206"
+    ],
+    "故事入口 关：「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:120"
+    ],
+    "故事入口 开：「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:120"
+    ],
+    "故事图": [
+      "Sources/Causality/App/ProjectSession.swift:32"
+    ],
+    "故事图尺寸较大，已按 %.2f 倍导出（长边上限 8000 像素）。": [
+      "Sources/Causality/App/ProjectSession.swift:1022"
+    ],
+    "故事图里还没有卡片": [
+      "Sources/Causality/App/ProjectSession.swift:1015"
+    ],
+    "故事板": [
+      "Sources/Causality/App/ProjectSession.swift:29"
+    ],
+    "故事结构、分支与人物出场都没有报出问题。": [
+      "Sources/Causality/Views/AuditPane.swift:156"
+    ],
+    "整理成大纲": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:16",
+      "Sources/Causality/Views/AIPanel.swift:230",
+      "Sources/Causality/Views/AIPanel.swift:246"
+    ],
+    "整部作品没有标出任何结局。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:79"
+    ],
+    "整部作品还没有标出任何结局。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:535"
+    ],
+    "文字": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/Proposal.swift:231",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Additions.swift:101",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:81"
+    ],
+    "断头": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:132",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:68"
+    ],
+    "新人物": [
+      "Sources/Causality/App/ProjectSession+Storyboard.swift:79",
+      "Sources/Causality/Views/InspectorPane.swift:275"
+    ],
+    "新卡插在「%@」之后。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:304"
+    ],
+    "新卡插在这一章的开头。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:306"
+    ],
+    "新场景": [
+      "Sources/Causality/App/ProjectSession+Writing.swift:67",
+      "Sources/Causality/App/ProjectSession.swift:490"
+    ],
+    "新增人物": [
+      "Sources/Causality/Views/MindMapGraphView.swift:43"
+    ],
+    "新增发展线": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:33"
+    ],
+    "新增场景": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:32"
+    ],
+    "新增节点用 ref 标识（例如 n_ferry），新增连线用 ref 或已有节点 UUID 作为端点。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:281"
+    ],
+    "新建下一场": [
+      "Sources/Causality/App/ProjectSession+Writing.swift:75",
+      "Sources/Causality/CausalityApp.swift:131",
+      "Sources/Causality/Views/WritingPane.swift:106"
+    ],
+    "新建事实设定": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:441"
+    ],
+    "新建事实设定「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:211"
+    ],
+    "新建事实设定并挂到此场景": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:145"
+    ],
+    "新建人物": [
+      "Sources/Causality/App/ProjectSession+Storyboard.swift:82",
+      "Sources/Causality/Views/InspectorPane+Detail.swift:428"
+    ],
+    "新建人物「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:170"
+    ],
+    "新建卡片「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:301"
+    ],
+    "新建地点「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:195"
+    ],
+    "新建场景": [
+      "Sources/Causality/App/ProjectSession.swift:502",
+      "Sources/Causality/CausalityApp.swift:114",
+      "Sources/Causality/RootView.swift:675",
+      "Sources/Causality/Views/WritingPane.swift:41"
+    ],
+    "新建场景（⌥⌘N）": [
+      "Sources/Causality/RootView.swift:677"
+    ],
+    "新建灵感": [
+      "Sources/Causality/Views/InspectorPane.swift:127"
+    ],
+    "新建灵感卡": [
+      "Sources/Causality/App/ProjectSession.swift:516",
+      "Sources/Causality/CausalityApp.swift:119"
+    ],
+    "新建章节": [
+      "Sources/Causality/App/ProjectSession.swift:509",
+      "Sources/Causality/CausalityApp.swift:117",
+      "Sources/Causality/Views/InspectorPane.swift:122",
+      "Sources/Causality/Views/SidebarPane.swift:88",
+      "Sources/Causality/Views/StoryboardPane.swift:269",
+      "Sources/Causality/Views/StoryboardPane.swift:555"
+    ],
+    "新建章节「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:76"
+    ],
+    "新建线索": [
+      "Sources/Causality/App/ProjectSession+Threads.swift:41",
+      "Sources/Causality/Views/ThreadPane.swift:30",
+      "Sources/Causality/Views/ThreadPane.swift:54"
+    ],
+    "新建讨论": [
+      "Sources/Causality/App/ProjectSession+AI.swift:339"
+    ],
+    "新建项目": [
+      "Sources/Causality/CausalityApp.swift:65",
+      "Sources/Causality/RootView.swift:197"
+    ],
+    "新建项目不应有校验问题：issues)": [
+      "Sources/Causality/App/ProjectSession.swift:267"
+    ],
+    "新建项目的内置操作失败：error)": [
+      "Sources/Causality/App/ProjectSession.swift:262"
+    ],
+    "新建项目草稿写入失败：error)": [
+      "Sources/Causality/App/ProjectSession.swift:273"
+    ],
+    "新线索": [
+      "Sources/Causality/App/ProjectSession+Threads.swift:38"
+    ],
+    "新讨论": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:535"
+    ],
+    "新选项文案": [
+      "Sources/Causality/Views/WritingPane.swift:344"
+    ],
+    "无条件分叉": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:293",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:75"
+    ],
+    "无法把草稿移到废纸篓：%@": [
+      "Sources/Causality/RootView.swift:308"
+    ],
+    "无法解析时间：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/Persistence/ProjectPackage.swift:116"
+    ],
+    "日本語": [
+      "Sources/Causality/Theme/InterfaceLanguage.swift:32"
+    ],
+    "日蚀": [
+      "Sources/Causality/Theme/Theme.swift:64"
+    ],
+    "旧时光": [
+      "Sources/Causality/Theme/Theme.swift:61"
+    ],
+    "旧渡口": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:50"
+    ],
+    "旧渡口只剩半截石阶。阿禾把两半信对起来，母亲的字终于读得通。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:97"
+    ],
+    "旧渡口只有梁婆婆替人捎过家书": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:24",
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:32"
+    ],
+    "旧渡口只有梁婆婆替人捎过家书。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:72"
+    ],
+    "旧渡口最后一位船娘。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:47"
+    ],
+    "旧渡口的信": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:94"
+    ],
+    "时间": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:12",
+      "Sources/Causality/Views/WritingPane.swift:216"
+    ],
+    "时间：%@": [
+      "Sources/Causality/App/ProjectSession+Synopsis.swift:68"
+    ],
+    "显示右栏": [
+      "Sources/Causality/CausalityApp.swift:152"
+    ],
+    "显示或收起右栏（⌥⌘I）；专注模式 ⌥⌘R": [
+      "Sources/Causality/RootView.swift:701"
+    ],
+    "智谱 GLM": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIProvider.swift:201"
+    ],
+    "暖纸": [
+      "Sources/Causality/Theme/Theme.swift:58"
+    ],
+    "更多": [
+      "Sources/Causality/Views/SynopsisPane.swift:131"
+    ],
+    "更换来源场景": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:358"
+    ],
+    "更新项目头": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:66"
+    ],
+    "替人捎信的姑娘。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:43"
+    ],
+    "最短": [
+      "Sources/Causality/Views/SynopsisPane.swift:146"
+    ],
+    "最近打开": [
+      "Sources/Causality/RootView.swift:250"
+    ],
+    "最近错误": [
+      "Sources/Causality/RootView.swift:721"
+    ],
+    "最近错误…": [
+      "Sources/Causality/RootView.swift:140"
+    ],
+    "最长": [
+      "Sources/Causality/Views/SynopsisPane.swift:149"
+    ],
+    "月白": [
+      "Sources/Causality/Theme/Theme.swift:75"
+    ],
+    "月白冷灰；月夜银灰": [
+      "Sources/Causality/Theme/Theme.swift:100"
+    ],
+    "有分叉但没有标主线去向，推导会按第一条出边兜底。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:82"
+    ],
+    "朋友": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:322"
+    ],
+    "服务在流里报错：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient.swift:175"
+    ],
+    "服务在流里报错：%@。下面是已经收到的部分。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient.swift:172"
+    ],
+    "服务地址": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIRetry.swift:65"
+    ],
+    "服务把这条回复标成未完成（可能触发了内容过滤，或到了输出上限）。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient.swift:211"
+    ],
+    "服务没有发出收尾帧，下面是已经收到的部分。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient.swift:81"
+    ],
+    "服务没有给出原因": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient+Parsing.swift:60"
+    ],
+    "服务没有返回目录（%@），先列内置清单，也可以手动改。": [
+      "Sources/Causality/App/AISettingsStore.swift:312"
+    ],
+    "服务返回 %lld：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIProvider.swift:24"
+    ],
+    "服务返回了无法解析的响应，通常是网关拦截或代理改写。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIRetry.swift:69"
+    ],
+    "服务返回了空回复：既没有正文也没有收尾帧。重发一次；连着出现就换个服务或模型。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient.swift:84"
+    ],
+    "服务返回了错误但没有说明": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient+Parsing.swift:73"
+    ],
+    "服务返回状态 %lld": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient+Parsing.swift:85"
+    ],
+    "未保存": [
+      "Sources/Causality/App/ProjectSession.swift:55",
+      "Sources/Causality/RootView.swift:218"
+    ],
+    "未保存的草稿": [
+      "Sources/Causality/RootView.swift:206"
+    ],
+    "未写": [
+      "Sources/Causality/Views/CharacterMatrixView.swift:147"
+    ],
+    "未出场": [
+      "Sources/Causality/Views/CharacterCardView.swift:32"
+    ],
+    "未分章": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/PlaythroughMarkdown.swift:12",
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Playthrough.swift:108",
+      "Packages/CausalityCore/Sources/CausalityCore/Outline/ThreadSpine.swift:51",
+      "Packages/CausalityCore/Sources/CausalityCore/Outline/WritingOrder.swift:69",
+      "Sources/Causality/App/ProjectSession.swift:1133",
+      "Sources/Causality/App/ProjectSession.swift:1134",
+      "Sources/Causality/Views/InspectorPane.swift:198"
+    ],
+    "未命名": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/ProseMarkdown.swift:134",
+      "Packages/CausalityCore/Sources/CausalityCore/Import/StoryboardMarkdown.swift:179",
+      "Sources/Causality/App/DraftStore.swift:40",
+      "Sources/Causality/Views/InspectorPane+Detail.swift:324",
+      "Sources/Causality/Views/StoryboardCardView.swift:127",
+      "Sources/Causality/Views/StoryboardCardView.swift:131"
+    ],
+    "未命名人物": [
+      "Sources/Causality/Views/CharacterCardView.swift:15",
+      "Sources/Causality/Views/CharacterEditor.swift:153",
+      "Sources/Causality/Views/CharacterEditor.swift:212",
+      "Sources/Causality/Views/CharacterEditor.swift:83",
+      "Sources/Causality/Views/CharacterMatrixView.swift:107",
+      "Sources/Causality/Views/MindMapPane.swift:154"
+    ],
+    "未命名场景": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/Proposal.swift:97",
+      "Sources/Causality/Views/CanvasPane.swift:209",
+      "Sources/Causality/Views/InspectorPane.swift:360"
+    ],
+    "未命名灵感": [
+      "Sources/Causality/Views/SidebarPane.swift:144"
+    ],
+    "未命名线索": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Thread.swift:98"
+    ],
+    "未命名项目": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:110",
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:43",
+      "Sources/Causality/App/ProjectSession.swift:246",
+      "Sources/Causality/Views/MindMapPane.swift:52"
+    ],
+    "未填": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:175",
+      "Sources/Causality/Views/InspectorPane+Sections.swift:186",
+      "Sources/Causality/Views/WritingPane.swift:216",
+      "Sources/Causality/Views/WritingPane.swift:217",
+      "Sources/Causality/Views/WritingPane.swift:264"
+    ],
+    "未定": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:41",
+      "Sources/Causality/Views/InspectorPane+Sections.swift:64",
+      "Sources/Causality/Views/InspectorPane+Sections.swift:75",
+      "Sources/Causality/Views/InspectorPane+Sections.swift:94",
+      "Sources/Causality/Views/WritingPane.swift:256"
+    ],
+    "未建": [
+      "Sources/Causality/Views/WritingPane.swift:222"
+    ],
+    "未找到事实设定「%@」，场景「%@」没有引用它。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:342"
+    ],
+    "未找到人物「%@」，场景「%@」没有挂上它。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:318"
+    ],
+    "未找到地点「%@」，场景「%@」没有挂上它。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:330"
+    ],
+    "未挂线索": [
+      "Sources/Causality/Views/InspectorPane+Threads.swift:62"
+    ],
+    "未挂设定": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:191"
+    ],
+    "未接线": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:206"
+    ],
+    "未接线 outline.detachedCount)": [
+      "Sources/Causality/Views/OutlinePane.swift:150"
+    ],
+    "未收": [
+      "Sources/Causality/Views/SidebarPane.swift:237",
+      "Sources/Causality/Views/ThreadPane.swift:153",
+      "Sources/Causality/Views/ThreadPane.swift:97"
+    ],
+    "未登录": [
+      "Sources/Causality/App/AISettingsStore.swift:450"
+    ],
+    "未知": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:277",
+      "Sources/Causality/Views/InspectorPane+Detail.swift:303",
+      "Sources/Causality/Views/WritingPane.swift:383"
+    ],
+    "未设": [
+      "Sources/Causality/Views/WritingPane.swift:226"
+    ],
+    "未设置": [
+      "Sources/Causality/Views/AISettingsView.swift:95"
+    ],
+    "未选中场景": [
+      "Sources/Causality/Views/AIPanel.swift:91",
+      "Sources/Causality/Views/InspectorPane.swift:109"
+    ],
+    "未选图": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:197"
+    ],
+    "本场 WordCountText.text(words))": [
+      "Sources/Causality/Views/WritingPane.swift:190"
+    ],
+    "本机改动已存成草稿：%@": [
+      "Sources/Causality/App/ProjectSession.swift:836"
+    ],
+    "本章": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:33"
+    ],
+    "本轮引用": [
+      "Sources/Causality/Views/AIPanel.swift:101"
+    ],
+    "杏笺": [
+      "Sources/Causality/Theme/Theme.swift:68"
+    ],
+    "杏纸暖灰；栗壳柔金": [
+      "Sources/Causality/Theme/Theme.swift:93"
+    ],
+    "条件": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/Proposal.swift:232",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Additions.swift:102",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:84",
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:195",
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:205"
+    ],
+    "条件（可空）": [
+      "Sources/Causality/Views/WritingPane.swift:320",
+      "Sources/Causality/Views/WritingPane.swift:348"
+    ],
+    "来源": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:217"
+    ],
+    "来自讨论的一条": [
+      "Sources/Causality/App/ProjectSession+Capture.swift:11"
+    ],
+    "来自：%@%@": [
+      "Sources/Causality/Views/MindMapGraphView.swift:588"
+    ],
+    "松雾青灰；雾杉深青": [
+      "Sources/Causality/Theme/Theme.swift:96"
+    ],
+    "果": [
+      "Sources/Causality/Views/BrandWordmark.swift:13"
+    ],
+    "柔和彩色；紫灰夜色": [
+      "Sources/Causality/Theme/Theme.swift:88"
+    ],
+    "柔墨": [
+      "Sources/Causality/Theme/Theme.swift:62"
+    ],
+    "柔灰": [
+      "Sources/Causality/Theme/Theme.swift:59"
+    ],
+    "查询失败": [
+      "Sources/Causality/App/CLITool.swift:284"
+    ],
+    "标一张卡为结局之后，这里会按结局列出分支梗概。": [
+      "Sources/Causality/Views/SynopsisPane.swift:83"
+    ],
+    "标成结局却还挂着出边，读者走完结局又回到故事里。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:70"
+    ],
+    "标成结局，但没有任何一条线走到它。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:69"
+    ],
+    "标着「灵感卡」的节点还躺在故事板上，没进大纲；除非作者明确要求，不要把灵感卡当成定稿场景改。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:280"
+    ],
+    "标识重复：what)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation.swift:26"
+    ],
+    "标题": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/Proposal.swift:230",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:119",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:37",
+      "Sources/Causality/Views/InspectorPane.swift:349"
+    ],
+    "标题不能为空": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:56"
+    ],
+    "标题为空": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Additions.swift:10"
+    ],
+    "桌面类客户端（App 直接改它的配置文件）": [
+      "Sources/Causality/Views/CLISettingsView.swift:73"
+    ],
+    "梁婆婆": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:46"
+    ],
+    "梁婆婆交出半封旧信": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:80"
+    ],
+    "梁婆婆交出半封旧信，阿禾独自去渡口": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:115"
+    ],
+    "梁婆婆从船篷底下摸出一封信，撕掉的那半在她自己手里。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:82"
+    ],
+    "梁婆婆把灯推回水上。灯顺流走了，她在岸上站了很久。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:131"
+    ],
+    "梁婆婆把灯放回河里": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:129"
+    ],
+    "梁婆婆接过灯，指腹在灯骨上摩了一下。她说这灯是她扎的。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:73"
+    ],
+    "梁婆婆认出河灯": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:71",
+      "Sources/Causality/Theme/Theme.swift:361"
+    ],
+    "梗概：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:293"
+    ],
+    "检查中…": [
+      "Sources/Causality/Views/CLISettingsView.swift:128"
+    ],
+    "模型": [
+      "Sources/Causality/Views/AISettingsView.swift:289"
+    ],
+    "模型 ID，用逗号分隔": [
+      "Sources/Causality/Views/AISettingsView.swift:365"
+    ],
+    "模型不可用（message)）。多半是这个 ID 已下线或未对当前账号开放，换一个模型再试。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient+Request.swift:107"
+    ],
+    "模型分工": [
+      "Sources/Causality/Views/AISettingsView.swift:31"
+    ],
+    "模式": [
+      "Sources/Causality/Views/SynopsisPane.swift:45"
+    ],
+    "正在安装…": [
+      "Sources/Causality/Views/CLISettingsView.swift:45"
+    ],
+    "正式场景既没有摘要也没有正文。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:80"
+    ],
+    "正式场景有人走到它，却没有一条去向，也没标成结局。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:68"
+    ],
+    "正文": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/Proposal.swift:228",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Additions.swift:45",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:45",
+      "Sources/Causality/Views/InspectorPane.swift:222"
+    ],
+    "正文 %@": [
+      "Sources/Causality/Views/InspectorPane.swift:178"
+    ],
+    "正文：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:100"
+    ],
+    "母亲": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:312"
+    ],
+    "母亲当年替人捎信，欠了人情才离镇。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:55"
+    ],
+    "母亲离镇是因为欠信": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:54"
+    ],
+    "每个故事都有起因，每个选择都有回响。": [
+      "Sources/Causality/RootView.swift:186"
+    ],
+    "汇合": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/BranchSynopsis.swift:368"
+    ],
+    "汇合跳转 outline.revisitCount)": [
+      "Sources/Causality/Views/OutlinePane.swift:144"
+    ],
+    "没有任何卡标成故事入口，只能靠「第一章第一张」兜底。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:526",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:72"
+    ],
+    "没有任何要改的字段": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:309"
+    ],
+    "没有可导出的大纲": [
+      "Sources/Causality/App/ProjectSession.swift:1058"
+    ],
+    "没有可试玩的正式场景": [
+      "Sources/Causality/Views/PlaythroughPane.swift:79"
+    ],
+    "没有可采纳的改动": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:125"
+    ],
+    "没有待审提案": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:44"
+    ],
+    "没有找到 %@ 的命令行，无法自动写入。可以用下面的配置手工粘贴。": [
+      "Sources/Causality/App/CLITool.swift:29"
+    ],
+    "没有找到可导入的章节或表格": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/StoryboardMarkdown.swift:17"
+    ],
+    "没有找到它的命令行": [
+      "Sources/Causality/App/CLITool.swift:270"
+    ],
+    "没有拿到 HTTP 响应": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient.swift:135"
+    ],
+    "没有拿到可用的提案": [
+      "Sources/Causality/App/ProjectSession+AI.swift:241"
+    ],
+    "没有显式入口": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:525",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:72"
+    ],
+    "没有结局": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:534",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:79"
+    ],
+    "没有装命令行的话，先点「工具 › 安装命令行工具」。": [
+      "Sources/Causality/App/CLITool.swift:145"
+    ],
+    "没检测到 Claude 桌面版、Cursor、Windsurf、Kiro、VS Code、OpenCode。装了其中之一再回到这一页，它就会出现在这里。": [
+      "Sources/Causality/Views/CLISettingsView.swift:75"
+    ],
+    "没检测到这三个。它们有命令行，装好后回到这一页点「一键安装 MCP」，App 会让它们自己写入。": [
+      "Sources/Causality/Views/CLISettingsView.swift:63"
+    ],
+    "没装成": [
+      "Sources/Causality/App/CLITool.swift:131"
+    ],
+    "没连通：%@": [
+      "Sources/Causality/Views/CLISettingsView.swift:164"
+    ],
+    "河灯里的字": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:35"
+    ],
+    "注释": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:376",
+      "Sources/Causality/Views/InspectorPane.swift:92"
+    ],
+    "浅色": [
+      "Sources/Causality/Theme/Theme.swift:16"
+    ],
+    "浅色不用纯白，深色不用纯黑；关系线与边框保持低对比。20 套方案各带浅深两版。": [
+      "Sources/Causality/Theme/Theme.swift:304"
+    ],
+    "海盐": [
+      "Sources/Causality/Theme/Theme.swift:69"
+    ],
+    "海盐白浅青；深湾玻璃蓝": [
+      "Sources/Causality/Theme/Theme.swift:94"
+    ],
+    "润色": [
+      "Sources/Causality/Views/SynopsisPane.swift:190"
+    ],
+    "润色 · 只在这个面板里": [
+      "Sources/Causality/Views/SynopsisPane.swift:206"
+    ],
+    "淡墨留白；墨室微光": [
+      "Sources/Causality/Theme/Theme.swift:87"
+    ],
+    "深色": [
+      "Sources/Causality/Theme/Theme.swift:17"
+    ],
+    "添加": [
+      "Sources/Causality/Views/AISettingsView.swift:380",
+      "Sources/Causality/Views/CharacterEditor.swift:160",
+      "Sources/Causality/Views/InspectorPane+Detail.swift:147",
+      "Sources/Causality/Views/InspectorPane.swift:282"
+    ],
+    "添加一个还没出场的人物": [
+      "Sources/Causality/Views/MindMapPane.swift:133"
+    ],
+    "添加人物关系": [
+      "Sources/Causality/App/ProjectSession+Storyboard.swift:112"
+    ],
+    "添加自定义提供商": [
+      "Sources/Causality/Views/AISettingsView.swift:358"
+    ],
+    "添加自定义提供商…": [
+      "Sources/Causality/Views/AISettingsView.swift:80"
+    ],
+    "添加配图": [
+      "Sources/Causality/App/ProjectSession.swift:566"
+    ],
+    "清空": [
+      "Sources/Causality/RootView.swift:724",
+      "Sources/Causality/Views/AIPanel.swift:24",
+      "Sources/Causality/Views/AIPanel.swift:287",
+      "Sources/Causality/Views/AuditPane.swift:218"
+    ],
+    "清空当前讨论的过去消息": [
+      "Sources/Causality/Views/AIPanel.swift:291"
+    ],
+    "清空讨论记录": [
+      "Sources/Causality/App/ProjectSession+AI.swift:357"
+    ],
+    "清空讨论记录？": [
+      "Sources/Causality/Views/AIPanel.swift:23"
+    ],
+    "清除": [
+      "Sources/Causality/Views/AISettingsView.swift:180"
+    ],
+    "滚轮平移 · ⌘滚轮缩放": [
+      "Sources/Causality/Views/Components.swift:324"
+    ],
+    "灯底的笔画歪了一下。": [
+      "Sources/Causality/Theme/Theme.swift:360"
+    ],
+    "灵感": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:78",
+      "Sources/Causality/App/ProjectSession.swift:515"
+    ],
+    "灵感卡": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:28",
+      "Sources/Causality/App/OutlinePDFExport.swift:234",
+      "Sources/Causality/Views/InspectorPane+Sections.swift:155",
+      "Sources/Causality/Views/InspectorPane.swift:175",
+      "Sources/Causality/Views/SidebarPane.swift:128",
+      "Sources/Causality/Views/SidebarPane.swift:160"
+    ],
+    "点一下改标题": [
+      "Sources/Causality/Views/InspectorPane.swift:367"
+    ],
+    "点左上角的 + 添加人物，或在场景详情里给场景加人": [
+      "Sources/Causality/Views/MindMapGraphView.swift:96"
+    ],
+    "点按执行「primaryTitle)」，也可以从下拉里换一种提案范围": [
+      "Sources/Causality/Views/AIPanel.swift:240"
+    ],
+    "父亲": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:311"
+    ],
+    "父亲这条线一直没落地，先留一张卡。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:145"
+    ],
+    "版本一致，可以逐组采纳。": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:78"
+    ],
+    "独占卡": [
+      "Sources/Causality/Views/SynopsisPane.swift:144"
+    ],
+    "独占卡只有 group.stats.exclusiveCount) 张：这个结局和别的结局走得太近。": [
+      "Sources/Causality/Views/SynopsisPane.swift:123"
+    ],
+    "猫奶油": [
+      "Sources/Causality/Theme/Theme.swift:63"
+    ],
+    "环无出口": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:361",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:76"
+    ],
+    "现在重启": [
+      "Sources/Causality/Theme/Theme.swift:272"
+    ],
+    "理由（可空）": [
+      "Sources/Causality/Views/AuditPane.swift:77"
+    ],
+    "用「复制这段配置」按钮复制，别手动选中文字——那样会带出 \\\\n、&#x20; 之类的转义。": [
+      "Sources/Causality/Views/CLISettingsView.swift:302"
+    ],
+    "画布坐标表包含不存在的节点 nodeID)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:311"
+    ],
+    "留下：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/StoryboardMarkdown.swift:229"
+    ],
+    "登录过期": [
+      "Sources/Causality/App/AISettingsStore.swift:451"
+    ],
+    "目录里没有模型": [
+      "Sources/Causality/App/AISettingsStore.swift:293"
+    ],
+    "目录里没有默认模型，请自己选一个。部分模型有地区限制，请求失败时换一个即可。": [
+      "Sources/Causality/App/AISettingsStore.swift:323"
+    ],
+    "目标": [
+      "Sources/Causality/Views/WritingPane.swift:226"
+    ],
+    "目标 %lld 字": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:172"
+    ],
+    "目标 WordCountText.text(target))": [
+      "Sources/Causality/Views/InspectorPane.swift:244",
+      "Sources/Causality/Views/WritingPane.swift:196"
+    ],
+    "目标场景": [
+      "Sources/Causality/Views/InspectorPane.swift:391"
+    ],
+    "目标字数": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:19"
+    ],
+    "真相": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Thread.swift:17"
+    ],
+    "眼前：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/StoryboardMarkdown.swift:227"
+    ],
+    "知道了": [
+      "Sources/Causality/Views/AuditPane.swift:235"
+    ],
+    "矩阵": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:78",
+      "Sources/Causality/Views/MindMapPane.swift:28"
+    ],
+    "石英": [
+      "Sources/Causality/Theme/Theme.swift:72"
+    ],
+    "确定": [
+      "Sources/Causality/RootView.swift:429"
+    ],
+    "确认": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:102"
+    ],
+    "磁盘上的 project.json 不见了": [
+      "Packages/CausalityCore/Sources/CausalityCore/Persistence/ProjectPackage.swift:49"
+    ],
+    "磁盘上的 project.json 已被改写": [
+      "Packages/CausalityCore/Sources/CausalityCore/Persistence/ProjectPackage.swift:53"
+    ],
+    "磁盘上的工程包已经变了。另存为可以保住两边的改动。": [
+      "Sources/Causality/RootView.swift:440"
+    ],
+    "祖辈": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:319"
+    ],
+    "移出线索": [
+      "Sources/Causality/App/ProjectSession+Threads.swift:88"
+    ],
+    "移到废纸篓": [
+      "Sources/Causality/RootView.swift:240",
+      "Sources/Causality/RootView.swift:297"
+    ],
+    "移动人物": [
+      "Sources/Causality/App/ProjectSession+Storyboard.swift:103"
+    ],
+    "移动卡片": [
+      "Sources/Causality/App/ProjectSession+Storyboard.swift:66",
+      "Sources/Causality/App/ProjectSession+Storyboard.swift:74",
+      "Sources/Causality/App/ProjectSession.swift:539"
+    ],
+    "移动卡片「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:110"
+    ],
+    "移动章节": [
+      "Sources/Causality/Views/Components.swift:41"
+    ],
+    "移除": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:169"
+    ],
+    "移除事实设定": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:39"
+    ],
+    "移除发展线": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:38"
+    ],
+    "移除场景": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:37"
+    ],
+    "移除失败": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:180"
+    ],
+    "空": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:212"
+    ],
+    "空场景": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:160",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:80"
+    ],
+    "章节": [
+      "Sources/Causality/Views/InspectorPane.swift:196",
+      "Sources/Causality/Views/InspectorPane.swift:197",
+      "Sources/Causality/Views/SidebarPane.swift:81"
+    ],
+    "章节 chapter.id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Story.swift:65"
+    ],
+    "章节 chapter.title) 的顺序表包含不存在的节点 nodeID)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:285"
+    ],
+    "章节 chapter.title) 的顺序表包含属于其它章的节点 node.title)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:289"
+    ],
+    "章节 chapter.title) 的顺序表重复包含 node.title)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:292"
+    ],
+    "章节「ref)」重名，请改用 UUID": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:375"
+    ],
+    "章节不存在：id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation.swift:20"
+    ],
+    "章节操作收到 self)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Story.swift:82"
+    ],
+    "端点不存在：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Additions.swift:77"
+    ],
+    "竹影": [
+      "Sources/Causality/Theme/Theme.swift:77"
+    ],
+    "竹纸青墨；竹影深绿": [
+      "Sources/Causality/Theme/Theme.swift:102"
+    ],
+    "第 index + 1) 个场景的一句摘要。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:76"
+    ],
+    "第 index + 1) 个场景的正文。两三句叙述，用来测量画布与大纲的渲染负担。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:77"
+    ],
+    "第 index + 1) 条 op) 失败：reason)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:31"
+    ],
+    "第 member.1 + 1) 条分支": [
+      "Sources/Causality/Views/StoryboardPane.swift:318"
+    ],
+    "第 step.stepNumber) 步 · 累计 WordCountText.text(step.cumulativeWords))": [
+      "Sources/Causality/Views/PlaythroughPane.swift:122"
+    ],
+    "第%lld章": [
+      "Sources/Causality/App/ProjectSession.swift:508"
+    ],
+    "第chineseNumeral(chapters.count + 1))章": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:58"
+    ],
+    "第一张卡": [
+      "Sources/Causality/App/ProjectSession.swift:248"
+    ],
+    "第一章": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:37",
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ProjectBuilder.swift:79",
+      "Packages/CausalityCore/Sources/CausalityCore/Import/ProseMarkdown.swift:115",
+      "Packages/CausalityCore/Sources/CausalityCore/Import/ProseMarkdown.swift:45",
+      "Sources/Causality/App/ProjectSession.swift:252",
+      "Sources/Causality/Theme/Theme.swift:310"
+    ],
+    "第二章": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:125"
+    ],
+    "等待回复期间作者改过这一场景": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:28"
+    ],
+    "等待首个字…": [
+      "Sources/Causality/App/ProjectSession.swift:1223"
+    ],
+    "策划 / 大纲": [
+      "Sources/Causality/App/AISettingsStore.swift:15"
+    ],
+    "筛选": [
+      "Sources/Causality/Views/AuditPane.swift:98"
+    ],
+    "简介": [
+      "Sources/Causality/Views/CharacterEditor.swift:41"
+    ],
+    "简体中文": [
+      "Sources/Causality/Theme/InterfaceLanguage.swift:30"
+    ],
+    "米金青灰；深海青灰": [
+      "Sources/Causality/Theme/Theme.swift:89"
+    ],
+    "类型": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Additions.swift:100",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Additions.swift:43",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:49",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:87",
+      "Sources/Causality/Views/InspectorPane+Sections.swift:15",
+      "Sources/Causality/Views/InspectorPane+Sections.swift:63",
+      "Sources/Causality/Views/InspectorPane.swift:153",
+      "Sources/Causality/Views/InspectorPane.swift:399",
+      "Sources/Causality/Views/ThreadPane.swift:141"
+    ],
+    "类型与结构脱节": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:313",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:320",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:87"
+    ],
+    "粉灰浅石；紫石深灰": [
+      "Sources/Causality/Theme/Theme.swift:97"
+    ],
+    "系统": [
+      "Sources/Causality/Views/AIPanel+Messages.swift:138"
+    ],
+    "系统当前：浅色": [
+      "Sources/Causality/Theme/Theme.swift:297"
+    ],
+    "系统当前：深色": [
+      "Sources/Causality/Theme/Theme.swift:297"
+    ],
+    "繁體中文": [
+      "Sources/Causality/Theme/InterfaceLanguage.swift:33"
+    ],
+    "线性结构": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:542",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:88"
+    ],
+    "线索": [
+      "Sources/Causality/App/OutlinePDFExport.swift:209",
+      "Sources/Causality/CausalityApp.swift:143",
+      "Sources/Causality/Views/InspectorPane.swift:64",
+      "Sources/Causality/Views/SidebarPane.swift:208",
+      "Sources/Causality/Views/ThreadPane.swift:44",
+      "Sources/Causality/Views/WritingPane.swift:222"
+    ],
+    "线索列表已变化": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation.swift:159"
+    ],
+    "线索名": [
+      "Sources/Causality/Views/ThreadPane.swift:31"
+    ],
+    "线索有埋点没有收点（线索落地后启用）。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:83"
+    ],
+    "结局": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/BranchSynopsis.swift:100",
+      "Packages/CausalityCore/Sources/CausalityCore/Export/BranchSynopsis.swift:367",
+      "Packages/CausalityCore/Sources/CausalityCore/Export/OutlineMarkdown.swift:34",
+      "Packages/CausalityCore/Sources/CausalityCore/Model/EndingReach.swift:51",
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:14"
+    ],
+    "结局 · group.endingTitle)": [
+      "Sources/Causality/Views/SynopsisPane.swift:111"
+    ],
+    "结局太近": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:187",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:77"
+    ],
+    "结局悬空": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:139",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:69"
+    ],
+    "结局薄": [
+      "Sources/Causality/Views/SynopsisPane.swift:117"
+    ],
+    "结局还有去向": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:146",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:70"
+    ],
+    "结构校验未通过：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:242"
+    ],
+    "编辑事实设定": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:90"
+    ],
+    "缺少 project.json：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/Persistence/ProjectPackage.swift:17"
+    ],
+    "缺少提案内引用名 ref": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Additions.swift:18"
+    ],
+    "缺席": [
+      "Packages/CausalityCore/Sources/CausalityCore/Outline/CharacterMatrix.swift:14"
+    ],
+    "网络错误：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIProvider.swift:27"
+    ],
+    "网页登录": [
+      "Sources/Causality/Views/AISettingsView.swift:164"
+    ],
+    "脉络": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:78"
+    ],
+    "自定义服务": [
+      "Sources/Causality/App/AISettingsStore.swift:349"
+    ],
+    "自身推进 node.selfAdvanceCount)": [
+      "Sources/Causality/Views/CharacterCardView.swift:35"
+    ],
+    "至少填一个模型 ID。": [
+      "Sources/Causality/App/AISettingsStore.swift:82"
+    ],
+    "节点 node.id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Story.swift:9"
+    ],
+    "节点 node.title) 引用不存在的事实设定 id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:269"
+    ],
+    "节点 node.title) 引用不存在的人物 id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:263"
+    ],
+    "节点 node.title) 引用不存在的地点 id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:266"
+    ],
+    "节点 node.title) 引用不存在的配图 assetID)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:272"
+    ],
+    "节点 node.title) 指向不存在的章节 chapterID)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:260"
+    ],
+    "节点不存在：id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation.swift:18"
+    ],
+    "节点与时机": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/StoryboardMarkdown.swift:236"
+    ],
+    "节点操作收到 self)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Story.swift:32"
+    ],
+    "苔庭": [
+      "Sources/Causality/Theme/Theme.swift:65"
+    ],
+    "苔绿自然；松影深林": [
+      "Sources/Causality/Theme/Theme.swift:90"
+    ],
+    "若%@，": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/BranchSynopsis.swift:304"
+    ],
+    "范围": [
+      "Sources/Causality/Views/AIPanel.swift:62"
+    ],
+    "菜单栏与「关于」会在重启后换语言。": [
+      "Sources/Causality/Theme/Theme.swift:269"
+    ],
+    "萬": [
+      "Sources/Causality/Views/Components.swift:253"
+    ],
+    "蒙太奇": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:51"
+    ],
+    "蓝白纸感；靛青墨夜": [
+      "Sources/Causality/Theme/Theme.swift:98"
+    ],
+    "藕烟": [
+      "Sources/Causality/Theme/Theme.swift:67"
+    ],
+    "藕白淡紫；烟紫夜雾": [
+      "Sources/Causality/Theme/Theme.swift:92"
+    ],
+    "蜂蜜": [
+      "Sources/Causality/Theme/Theme.swift:74"
+    ],
+    "蜜蜡暖纸；蜂蜜棕深夜": [
+      "Sources/Causality/Theme/Theme.swift:99"
+    ],
+    "装好命令行，并把它写进这台机器上已经安装的 AI 客户端；写完逐个自检能不能连上。": [
+      "Sources/Causality/Views/CLISettingsView.swift:50"
+    ],
+    "要不要写她父亲？": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:144"
+    ],
+    "覆盖磁盘": [
+      "Sources/Causality/RootView.swift:436"
+    ],
+    "视图": [
+      "Sources/Causality/CausalityApp.swift:157",
+      "Sources/Causality/RootView.swift:612"
+    ],
+    "视角": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:11",
+      "Sources/Causality/Views/InspectorPane+Sections.swift:40",
+      "Sources/Causality/Views/WritingPane.swift:215"
+    ],
+    "视角：%@": [
+      "Sources/Causality/App/ProjectSession+Synopsis.swift:65"
+    ],
+    "角色": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:80"
+    ],
+    "解谜": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:48"
+    ],
+    "解锁": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:109"
+    ],
+    "解除事实设定挂载": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:121"
+    ],
+    "解除挂载": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:117"
+    ],
+    "警告": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:24",
+      "Sources/Causality/Views/AuditPane.swift:26"
+    ],
+    "警告 %lld": [
+      "Sources/Causality/Views/AuditPane.swift:93"
+    ],
+    "警告 session.auditWarningCount)": [
+      "Sources/Causality/Views/SidebarPane.swift:284"
+    ],
+    "讨论": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:15"
+    ],
+    "讨论 value.id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Library.swift:72"
+    ],
+    "讨论、整理大纲、分支梗概润色": [
+      "Sources/Causality/App/AISettingsStore.swift:22"
+    ],
+    "讨论不存在：id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation.swift:25"
+    ],
+    "讨论使用作者提问的语言。创作或改写正文时沿用作品语言，除非作者明确指定其他语言。具体、可写、少形容词。你已经看到作者的项目材料，直接用它，不要反问已知信息。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:261"
+    ],
+    "讨论操作收到 self)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Library.swift:89"
+    ],
+    "记为事实设定": [
+      "Sources/Causality/App/ProjectSession+Capture.swift:43"
+    ],
+    "记为设定": [
+      "Sources/Causality/Views/AIPanel+Messages.swift:81"
+    ],
+    "记在线索上": [
+      "Sources/Causality/App/ProjectSession+Threads.swift:59"
+    ],
+    "记录讨论": [
+      "Sources/Causality/App/ProjectSession+AI.swift:348"
+    ],
+    "设为主线": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:242"
+    ],
+    "设为故事入口": [
+      "Sources/Causality/Views/StoryboardCardView.swift:226"
+    ],
+    "设定": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:84"
+    ],
+    "设定不存在：id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation.swift:23"
+    ],
+    "设定冲突": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:442",
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:85"
+    ],
+    "设定已锁定，不能改动：id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation.swift:28"
+    ],
+    "设置入口": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:395",
+      "Sources/Causality/Views/StoryboardCardView.swift:230"
+    ],
+    "设置提供商": [
+      "Sources/Causality/Views/AISettingsView.swift:27"
+    ],
+    "试玩": [
+      "Sources/Causality/CausalityApp.swift:146",
+      "Sources/Causality/Views/PlaythroughPane.swift:35"
+    ],
+    "详情": [
+      "Sources/Causality/App/ProjectSession.swift:14"
+    ],
+    "说明与讨论建议": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:29"
+    ],
+    "请使用你现有已订阅中的大模型": [
+      "Sources/Causality/Views/AISettingsView.swift:62"
+    ],
+    "请求已取消": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIProvider.swift:19"
+    ],
+    "请求超时": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIProvider.swift:20"
+    ],
+    "读取图片失败：%@": [
+      "Sources/Causality/App/ProjectSession.swift:549"
+    ],
+    "调整并列组": [
+      "Sources/Causality/App/ProjectSession+Storyboard.swift:152"
+    ],
+    "豆包（火山方舟）": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIProvider.swift:231"
+    ],
+    "赤陶": [
+      "Sources/Causality/Theme/Theme.swift:70"
+    ],
+    "赶集的人围着河灯看。卖纸的老人伸手摸了摸，说这纸他送过。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:89"
+    ],
+    "赶集的人认出纸张": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:87"
+    ],
+    "赶集的人认出纸张来自旧渡口，众人一同前往": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:121"
+    ],
+    "超出本次范围": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:110",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:21",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:75"
+    ],
+    "跟随系统": [
+      "Sources/Causality/Theme/InterfaceLanguage.swift:29",
+      "Sources/Causality/Theme/Theme.swift:15",
+      "Sources/Causality/Theme/Theme.swift:260"
+    ],
+    "跨章 outline.crossChapterCount)": [
+      "Sources/Causality/Views/OutlinePane.swift:147"
+    ],
+    "跨章 → session.chapterTitle(row.targetChapterID))": [
+      "Sources/Causality/Views/OutlinePane.swift:209"
+    ],
+    "跨章出口：exit.from.title) → exit.to.title)": [
+      "Sources/Causality/Views/StoryboardPane.swift:203"
+    ],
+    "路上 route.nodeIDs.count) 张 · WordCountText.text(session.wordCounts.count(of: route)))": [
+      "Sources/Causality/Views/OutlinePane.swift:78"
+    ],
+    "路径 %lld": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/BranchSynopsis.swift:286"
+    ],
+    "跳到": [
+      "Sources/Causality/Views/AuditPane.swift:192"
+    ],
+    "跳到这一场": [
+      "Sources/Causality/Views/WritingPane.swift:174"
+    ],
+    "跳到这个来源场景": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:309"
+    ],
+    "转入 %@「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/OutlineMarkdown.swift:143"
+    ],
+    "转到下一章": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:131"
+    ],
+    "输入 API key": [
+      "Sources/Causality/Views/AISettingsView.swift:187"
+    ],
+    "输入事件日期": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:53"
+    ],
+    "输入内容，并选择修改选中内容、整理大纲或只讨论": [
+      "Sources/Causality/Views/AIPanel.swift:195"
+    ],
+    "输出预算 %lld tokens 在写出正文之前就用完了%@——思考过程也算在这里面。已自动加重预算重试仍不够，这一轮要处理的卡太多了。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient.swift:205"
+    ],
+    "过场": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:46"
+    ],
+    "还没出场": [
+      "Sources/Causality/Views/CharacterEditor.swift:86",
+      "Sources/Causality/Views/CharacterMatrixView.swift:171",
+      "Sources/Causality/Views/MindMapPane.swift:158"
+    ],
+    "还没出场，点开写点介绍": [
+      "Sources/Causality/Views/CharacterCardView.swift:26"
+    ],
+    "还没在任何场景里出场，先不连因果线。": [
+      "Sources/Causality/Views/CharacterEditor.swift:233"
+    ],
+    "还没安装命令行": [
+      "Sources/Causality/Views/CLISettingsView.swift:161",
+      "Sources/Causality/Views/CLISettingsView.swift:279"
+    ],
+    "还没接入": [
+      "Sources/Causality/Views/CLISettingsView.swift:165",
+      "Sources/Causality/Views/CLISettingsView.swift:286"
+    ],
+    "还没有人物": [
+      "Sources/Causality/Views/MindMapGraphView.swift:94"
+    ],
+    "还没有人物。先在场景详情里加人物。": [
+      "Sources/Causality/Views/CharacterMatrixView.swift:25"
+    ],
+    "还没有人物。点右上角的 + 添加，或在场景详情里加人物。": [
+      "Sources/Causality/Views/MindMapPane.swift:97"
+    ],
+    "还没有别人可以连。先添加人物。": [
+      "Sources/Causality/Views/CharacterEditor.swift:130"
+    ],
+    "还没有去向。选一个场景，把这一场接下去。": [
+      "Sources/Causality/Views/WritingPane.swift:283"
+    ],
+    "还没有忽略任何问题。": [
+      "Sources/Causality/Views/AuditPane.swift:253"
+    ],
+    "还没有灵感卡": [
+      "Sources/Causality/Views/SidebarPane.swift:168"
+    ],
+    "还没有章节。用工具栏的 + 新建场景，或在侧栏新建章节。": [
+      "Sources/Causality/Views/OutlinePane.swift:32"
+    ],
+    "还没有线索": [
+      "Sources/Causality/Views/CanvasPane.swift:133",
+      "Sources/Causality/Views/SidebarPane.swift:219"
+    ],
+    "还没有线索。": [
+      "Sources/Causality/Views/ThreadPane.swift:73"
+    ],
+    "还没有线索。打开「线索」面板（⇧⌘L）新建一条。": [
+      "Sources/Causality/Views/InspectorPane+Threads.swift:8"
+    ],
+    "还没有结局": [
+      "Sources/Causality/Views/SynopsisPane.swift:80"
+    ],
+    "还没有结局卡": [
+      "Sources/Causality/Views/OutlinePane.swift:75"
+    ],
+    "还没有跨人物的因果线。": [
+      "Sources/Causality/Views/CharacterEditor.swift:245"
+    ],
+    "还没有配置 %@ 的 API key": [
+      "Sources/Causality/App/ProjectSession+AI.swift:112"
+    ],
+    "还没有配置 %@ 的 API key，先在 AI 设置里填。": [
+      "Sources/Causality/App/ProjectSession+Synopsis.swift:57"
+    ],
+    "还没有配置 API key": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIProvider.swift:18"
+    ],
+    "还没检查": [
+      "Sources/Causality/Views/CLISettingsView.swift:166",
+      "Sources/Causality/Views/CLISettingsView.swift:287"
+    ],
+    "还需要的才手动处理": [
+      "Sources/Causality/Views/CLISettingsView.swift:85"
+    ],
+    "这一场发生在故事里的什么时候。自由文字，比如「第三日黄昏」。": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:59"
+    ],
+    "这一场计划写多少字。只收数字，留空表示不限。": [
+      "Sources/Causality/Views/InspectorPane+Sections.swift:89"
+    ],
+    "这一笔写什么": [
+      "Sources/Causality/Views/InspectorPane+Threads.swift:42",
+      "Sources/Causality/Views/ThreadPane.swift:252"
+    ],
+    "这一类里没有问题": [
+      "Sources/Causality/Views/AuditPane.swift:153"
+    ],
+    "这一组一起落地，与其他组互不影响": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:133"
+    ],
+    "这一轮只讨论，不改动项目。给出判断、取舍和下一步建议，必要时指出还没决定的问题。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:265"
+    ],
+    "这个 App 里没有自带命令行（开发版常见）。请用官网 DMG 安装的版本。": [
+      "Sources/Causality/App/CLITool.swift:25"
+    ],
+    "这个场景之后走到哪里": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:201"
+    ],
+    "这个工程还没有正式场景。先在故事板里写一张卡。": [
+      "Sources/Causality/Views/WritingPane.swift:37"
+    ],
+    "这个提供商还没有配置 API key。": [
+      "Sources/Causality/Views/AISettingsView.swift:315"
+    ],
+    "这个模型思考很费 token：换一个思考少的模型，或把范围收到几张卡再跑。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalService.swift:264"
+    ],
+    "这个版本没有自带命令行": [
+      "Sources/Causality/App/CLITool.swift:117"
+    ],
+    "这个版本没有自带命令行。官网 DMG 里的 App 自带它；开发和源码构建的版本不含。": [
+      "Sources/Causality/Views/CLISettingsView.swift:55"
+    ],
+    "这些场景在等待期间被改过：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:123"
+    ],
+    "这些场景在等待期间被改过：titles.joined(separator:": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:96"
+    ],
+    "这些配图没能一起导出，Markdown 里的引用会是空白：": [
+      "Sources/Causality/App/ProjectSession.swift:1000"
+    ],
+    "这些配图没能写进草稿：%@": [
+      "Sources/Causality/App/ProjectSession.swift:841"
+    ],
+    "这份提案已经采纳过": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator.swift:124"
+    ],
+    "这份配置不是标准 JSON，我没敢改；可以用下面的「打开配置文件」自己看一眼": [
+      "Sources/Causality/App/CLITool.swift:497"
+    ],
+    "这台机器现在没有可用网络，或者流量被系统限制。检查 Wi-Fi / 代理后再发。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIRetry.swift:63"
+    ],
+    "这处分叉不并组": [
+      "Sources/Causality/Views/StoryboardCardView.swift:219"
+    ],
+    "这家服务不提供模型目录": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient.swift:91"
+    ],
+    "这张卡先是一句念头也可以：写清它此刻让人想到什么，不要替作者把后面几场戏一起写了。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:276"
+    ],
+    "这条是这个选择点的主线去向（点一下取消）": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:249"
+    ],
+    "这条线索还没有点。先选中一张卡，再从右上角把它记到线索上。": [
+      "Sources/Causality/Views/ThreadPane.swift:182"
+    ],
+    "这条结局还没有可枚举的路径。": [
+      "Sources/Causality/Views/SynopsisPane.swift:156"
+    ],
+    "这条路到这里断了：没有去向，也不是结局。": [
+      "Sources/Causality/Views/PlaythroughPane.swift:162"
+    ],
+    "这次没有拿到可用的文字，再试一次。%@": [
+      "Sources/Causality/App/ProjectSession+Synopsis.swift:102"
+    ],
+    "连不上 %@：域名解析或建立连接就失败了。多半要开代理，或者服务地址变了。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIRetry.swift:65"
+    ],
+    "连接": [
+      "Sources/Causality/Views/InspectorPane.swift:414"
+    ],
+    "连接中途断了（%@）。下面是已经收到的部分。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient.swift:160"
+    ],
+    "连接你的 AI 提供商": [
+      "Sources/Causality/Views/AISettingsView.swift:59"
+    ],
+    "连接被中途断开（对方或中间网关关了这条流）。重发一次；反复出现就换一个模型或服务。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIRetry.swift:61"
+    ],
+    "连线": [
+      "Sources/Causality/App/ProjectSession.swift:531"
+    ],
+    "连线「%@」→「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:143"
+    ],
+    "连线文字": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:267",
+      "Sources/Causality/Views/InspectorPane+Detail.swift:342"
+    ],
+    "连线文字「ref)」有多条，请改用 UUID": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:387"
+    ],
+    "连线没有落下": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:135"
+    ],
+    "退出写作": [
+      "Sources/Causality/Views/WritingPane.swift:120",
+      "Sources/Causality/Views/WritingPane.swift:42"
+    ],
+    "退出写作模式（⌘⏎）": [
+      "Sources/Causality/Views/WritingPane.swift:122"
+    ],
+    "退出码 %lld": [
+      "Sources/Causality/App/CLITool.swift:247"
+    ],
+    "退回成念头": [
+      "Sources/Causality/Views/InspectorPane.swift:213",
+      "Sources/Causality/Views/StoryboardCardView.swift:189"
+    ],
+    "适应窗口": [
+      "Sources/Causality/Views/CanvasPane.swift:697",
+      "Sources/Causality/Views/MindMapGraphView.swift:194"
+    ],
+    "选一个 .causal 工程包": [
+      "Sources/Causality/App/ProjectSession.swift:366"
+    ],
+    "选一个 Markdown（故事板表格，或普通 # 章 / ## 场 / 段落）": [
+      "Sources/Causality/App/ProjectSession+Import.swift:16"
+    ],
+    "选一条线索": [
+      "Sources/Causality/Views/ThreadPane.swift:125"
+    ],
+    "选中": [
+      "Sources/Causality/Views/OutlinePane.swift:254"
+    ],
+    "选中一个场景，问一个问题；或者直接让它整理成大纲。": [
+      "Sources/Causality/Views/AIPanel+Messages.swift:16"
+    ],
+    "选中项与相邻": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:32"
+    ],
+    "选中：%@": [
+      "Sources/Causality/Views/AIPanel.swift:93"
+    ],
+    "选人物": [
+      "Sources/Causality/Views/CharacterEditor.swift:151"
+    ],
+    "选择…": [
+      "Sources/Causality/Views/InspectorPane.swift:392"
+    ],
+    "选择图片…": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:166"
+    ],
+    "选择提供商": [
+      "Sources/Causality/Views/AISettingsView.swift:284"
+    ],
+    "选择模型": [
+      "Sources/Causality/Views/AISettingsView.swift:306"
+    ],
+    "选择点": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:13",
+      "Sources/Causality/Views/SynopsisPane.swift:143"
+    ],
+    "选择点没有分叉，或事件卡靠选项连线分叉。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:87"
+    ],
+    "选择配图…": [
+      "Sources/Causality/Views/StoryboardCardView.swift:233"
+    ],
+    "选项": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/Proposal.swift:231",
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:194",
+      "Packages/CausalityCore/Sources/CausalityCore/Model/Entities.swift:204"
+    ],
+    "选项 group.branchCount) · titles)": [
+      "Sources/Causality/Views/StoryboardPane.swift:376"
+    ],
+    "选项写在正文旁边，按回车继续": [
+      "Sources/Causality/Views/WritingPane.swift:276"
+    ],
+    "选项原文 / 原因": [
+      "Sources/Causality/Views/InspectorPane.swift:406"
+    ],
+    "选项原文与原因保留在连线上，场景正文只写这个场景本身。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:273"
+    ],
+    "选项文案": [
+      "Sources/Causality/Views/WritingPane.swift:316"
+    ],
+    "逐条": [
+      "Sources/Causality/Views/SynopsisPane.swift:50"
+    ],
+    "通义千问": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIProvider.swift:184"
+    ],
+    "通向「%@」": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/BranchSynopsis.swift:386"
+    ],
+    "通往「%@」": [
+      "Sources/Causality/Views/OutlinePane.swift:96"
+    ],
+    "配图": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:157",
+      "Sources/Causality/Views/InspectorPane.swift:78"
+    ],
+    "配图 value.id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Library.swift:44"
+    ],
+    "配图不存在：id)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation.swift:24"
+    ],
+    "配图写入失败：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/Persistence/ProjectPackage.swift:24"
+    ],
+    "配图操作收到 self)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/EditOperation+Library.swift:64"
+    ],
+    "配图文件名重复：asset.fileName)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift:307"
+    ],
+    "配图文件缺失：asset.fileName)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Persistence/ProjectPackage.swift:384"
+    ],
+    "配图未落盘：%@": [
+      "Sources/Causality/App/ProjectSession.swift:811"
+    ],
+    "配图说明": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:161"
+    ],
+    "配置已复制（纯文本，不带转义）。": [
+      "Sources/Causality/Views/CLISettingsView.swift:346"
+    ],
+    "配色": [
+      "Sources/Causality/Theme/Theme.swift:302"
+    ],
+    "配色方案": [
+      "Sources/Causality/Theme/Theme.swift:284"
+    ],
+    "配过，但指向的是 %@（换过位置？点「写入并检查」）": [
+      "Sources/Causality/Views/CLISettingsView.swift:284"
+    ],
+    "配过，但没写命令行路径": [
+      "Sources/Causality/Views/CLISettingsView.swift:283"
+    ],
+    "采纳": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:233"
+    ],
+    "采纳 %lld 项（可撤销）": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:235"
+    ],
+    "采纳 AI 提案": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/StoryEditor.swift:145"
+    ],
+    "采纳 AI 提案（chosen.count) 项）": [
+      "Packages/CausalityCore/Sources/CausalityCore/Edits/StoryEditor.swift:145"
+    ],
+    "采纳本组": [
+      "Sources/Causality/Views/ProposalReviewSheet.swift:128"
+    ],
+    "重做": [
+      "Sources/Causality/CausalityApp.swift:108"
+    ],
+    "重启该客户端后生效。": [
+      "Sources/Causality/Views/CLISettingsView.swift:321"
+    ],
+    "重命名项目": [
+      "Sources/Causality/RootView.swift:427"
+    ],
+    "重命名项目…": [
+      "Sources/Causality/CausalityApp.swift:74"
+    ],
+    "重排 %lld 张卡": [
+      "Packages/CausalityCore/Sources/CausalityCore/Operations/OperationRunner.swift:71"
+    ],
+    "重排故事图": [
+      "Sources/Causality/App/ProjectSession+Canvas.swift:9",
+      "Sources/Causality/CausalityApp.swift:150"
+    ],
+    "重新体检": [
+      "Sources/Causality/Views/AuditPane.swift:124"
+    ],
+    "重新加入本轮材料": [
+      "Sources/Causality/Views/AIPanel.swift:154"
+    ],
+    "重新检查": [
+      "Sources/Causality/Views/CLISettingsView.swift:128"
+    ],
+    "重新检测": [
+      "Sources/Causality/Views/AISettingsView.swift:164"
+    ],
+    "重新润色": [
+      "Sources/Causality/Views/SynopsisPane.swift:190"
+    ],
+    "重新生成": [
+      "Sources/Causality/Views/SynopsisPane.swift:56"
+    ],
+    "重新载入磁盘": [
+      "Sources/Causality/RootView.swift:437"
+    ],
+    "重试": [
+      "Sources/Causality/Views/AIPanel.swift:211"
+    ],
+    "重试保存": [
+      "Sources/Causality/RootView.swift:137"
+    ],
+    "钥匙串写入失败（OSStatus status)）": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/KeychainStore.swift:61"
+    ],
+    "锁定": [
+      "Sources/Causality/Views/InspectorPane+Detail.swift:109"
+    ],
+    "错误": [
+      "Packages/CausalityCore/Sources/CausalityCore/Audit/NarrativeAudit.swift:23",
+      "Sources/Causality/Views/AuditPane.swift:25"
+    ],
+    "错误 %lld": [
+      "Sources/Causality/Views/AuditPane.swift:92"
+    ],
+    "错误 session.auditErrorCount)": [
+      "Sources/Causality/Views/SidebarPane.swift:282"
+    ],
+    "阿禾": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:42"
+    ],
+    "阿禾拿河灯去问镇民": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:23",
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:31"
+    ],
+    "阿禾捞起河灯": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:61"
+    ],
+    "阿禾答应守密，梁婆婆交出半封旧信。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:81"
+    ],
+    "阿禾答应替寄信人守密": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:22",
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:30"
+    ],
+    "阿禾读懂母亲当年离镇的缘由，把回信交给梁婆婆。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/ConvergenceDemo.swift:96"
+    ],
+    "附加条件（可留空）": [
+      "Sources/Causality/Views/InspectorPane.swift:408"
+    ],
+    "除非作者明确要求，否则不要改动已有卡片。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder.swift:277"
+    ],
+    "陶土亚麻；赤陶夜色": [
+      "Sources/Causality/Theme/Theme.swift:95"
+    ],
+    "雨幕青石；暮雨蓝灰": [
+      "Sources/Causality/Theme/Theme.swift:91"
+    ],
+    "雨青": [
+      "Sources/Causality/Theme/Theme.swift:66"
+    ],
+    "零": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "雾杉": [
+      "Sources/Causality/Theme/Theme.swift:71"
+    ],
+    "靛笺": [
+      "Sources/Causality/Theme/Theme.swift:73"
+    ],
+    "面板": [
+      "Sources/Causality/Theme/Theme.swift:336"
+    ],
+    "项目名": [
+      "Sources/Causality/RootView.swift:428",
+      "Sources/Causality/RootView.swift:511"
+    ],
+    "项目里还没有可落章的章节": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Additions.swift:28"
+    ],
+    "预览": [
+      "Sources/Causality/Theme/Theme.swift:309"
+    ],
+    "额度或速率受限：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIProvider.swift:23"
+    ],
+    "首 / 末 / 空档": [
+      "Sources/Causality/Views/CharacterMatrixView.swift:85"
+    ],
+    "麦纸复古；深褐暖墨": [
+      "Sources/Causality/Theme/Theme.swift:86"
+    ],
+    "（$0)）": [
+      "Sources/Causality/App/ProjectSession+Synopsis.swift:101"
+    ],
+    "（%@）": [
+      "Sources/Causality/App/ProjectSession+AI.swift:206"
+    ],
+    "（同因 %lld 处）": [
+      "Sources/Causality/Views/MindMapGraphView.swift:590"
+    ],
+    "（已取消这次请求）": [
+      "Sources/Causality/App/ProjectSession+AI.swift:84"
+    ],
+    "（已锁定，不可改动）": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:9"
+    ],
+    "（提案无法解析：%@）": [
+      "Sources/Causality/App/ProjectSession+AI.swift:244"
+    ],
+    "（无标题）": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Additions.swift:10"
+    ],
+    "（条件：%@）": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:72"
+    ],
+    "（条件：option.condition)）": [
+      "Sources/Causality/Views/PlaythroughPane.swift:193"
+    ],
+    "（没能发出：%@）": [
+      "Sources/Causality/App/ProjectSession+AI.swift:255"
+    ],
+    "（移除）": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:147",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:165",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalValidator+Apply.swift:186"
+    ],
+    "（空场）": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/PlaythroughMarkdown.swift:18"
+    ],
+    "（请求失败：%@）": [
+      "Sources/Causality/App/ProjectSession+AI.swift:263"
+    ],
+    "（还没有摘要）": [
+      "Sources/Causality/Views/CanvasPane.swift:214"
+    ],
+    "（还没有正文）": [
+      "Sources/Causality/Views/WritingPane.swift:184"
+    ],
+    "（这一场还没有正文）": [
+      "Sources/Causality/Views/PlaythroughPane.swift:131"
+    ],
+    "）：思考把额度吃光了，正文一个字也没写出来。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalService.swift:261"
+    ],
+    "）：提案写了一半。": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalService.swift:262"
+    ],
+    "，": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/StoryboardMarkdown.swift:217"
+    ],
+    "，服务报用掉 %lld": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/AIClient.swift:203",
+      "Packages/CausalityCore/Sources/CausalityCore/AI/ProposalService.swift:258"
+    ],
+    "：": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:131",
+      "Packages/CausalityCore/Sources/CausalityCore/Import/StoryboardMarkdown.swift:268",
+      "Sources/Causality/Theme/InterfaceLanguage.swift:19"
+    ],
+    "：%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:10"
+    ],
+    "：idea.summary)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/OutlineMarkdown.swift:98"
+    ],
+    "：point.entry.text)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/OutlineMarkdown.swift:86"
+    ],
+    "｜": [
+      "Sources/Causality/App/ProjectSession+Synopsis.swift:73"
+    ],
+    "｜id=%@": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:80"
+    ],
+    "｜本轮选中": [
+      "Packages/CausalityCore/Sources/CausalityCore/AI/PromptBuilder+Sections.swift:93"
+    ]
+  }
+}

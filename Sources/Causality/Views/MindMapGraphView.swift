@@ -20,6 +20,7 @@ struct MindMapGraphView: View {
     @State private var dragTranslation: CGSize = .zero
     /// 按下那一刻卡片的位置。拖动期间卡片会跟着手指偏移，不能拿偏移后的位置再算一遍。
     @State private var dragBase: CGPoint?
+
     @State private var zoom: CGFloat = 1
     @State private var zoomStart: CGFloat = 1
     @State private var pan: CGSize = .zero
@@ -45,7 +46,6 @@ struct MindMapGraphView: View {
 
                 ZStack(alignment: .topLeading) {
                     Canvas { context, _ in
-                        drawCoPresence(links: graph.coPresenceLinks, rects: rects, in: &context)
                         drawKinships(rects: rects, in: &context)
                         drawCausal(links: graph.links, rects: rects, in: &context)
                     }
@@ -73,19 +73,26 @@ struct MindMapGraphView: View {
 
                     ForEach(graph.nodes) { node in
                         if let rect = rects[node.id] {
-                            CharacterCardView(
-                                node: node,
-                                isFocused: focused == nil || focused == node.id,
-                                isSelected: focused == node.id,
-                                width: cardWidth,
-                                onMeasure: { height in
-                                    if abs((cardHeights[node.id] ?? 0) - height) > 0.5 {
-                                        cardHeights[node.id] = height
+                            Button {
+                                // 点选与拖动分开：Button 负责点击，拖拽手势负责移动。
+                                focused = focused == node.id ? nil : node.id
+                            } label: {
+                                CharacterCardView(
+                                    node: node,
+                                    isFocused: focused == nil || focused == node.id,
+                                    isSelected: focused == node.id,
+                                    width: cardWidth,
+                                    onMeasure: { height in
+                                        if abs((cardHeights[node.id] ?? 0) - height) > 0.5 {
+                                            cardHeights[node.id] = height
+                                        }
                                     }
-                                }
-                            )
+                                )
+                            }
+                            .buttonStyle(.plain)
+                            .contentShape(Rectangle())
                             .position(x: rect.midX, y: rect.midY)
-                            .gesture(dragGesture(for: node, base: rect.origin))
+                            .simultaneousGesture(dragGesture(for: node, base: rect.origin))
                         }
                     }
 
@@ -184,19 +191,14 @@ struct MindMapGraphView: View {
                 zoom = min(3, zoom * 1.25)
                 zoomStart = zoom
             } label: { Image(systemName: "plus.magnifyingglass") }
-            .help("放大")
-            .accessibilityLabel("放大")
             Button {
                 zoom = max(0.2, zoom / 1.25)
                 zoomStart = zoom
             } label: { Image(systemName: "minus.magnifyingglass") }
-            .help("缩小")
-            .accessibilityLabel("缩小")
             Button {
                 fit(rects: rects, in: size)
             } label: { Image(systemName: "arrow.up.left.and.arrow.down.right") }
             .help("适应窗口")
-            .accessibilityLabel("适应窗口")
         }
         .buttonStyle(.bordered)
     }
@@ -225,7 +227,6 @@ struct MindMapGraphView: View {
                     dragging = node.id
                     dragBase = base
                     selectedLink = nil
-                    focused = node.id
                 }
                 dragTranslation = value.translation
             }
@@ -238,10 +239,10 @@ struct MindMapGraphView: View {
                 }
                 let distance = abs(value.translation.width) + abs(value.translation.height)
                 if distance < 4 {
-                    // 跟左侧列表一致：点已选中的那张卡再点一下收起编辑层。
-                    focused = focused == node.id ? nil : node.id
+                    // 没有位移就是点选，交给 Button；这里只处理拖动。
                     return
                 }
+                focused = node.id
                 // 起点取按下那一刻的位置：拖动时卡片已经跟着位移，再拿它当基准会多走一倍。
                 guard let start else { return }
                 let target = CanvasLayout.dragged(
@@ -354,29 +355,7 @@ struct MindMapGraphView: View {
 
     // MARK: 连线
 
-    /// 同场共现：实线，权重就是共现场数。
-    private func drawCoPresence(
-        links: [CharacterCoPresenceLink],
-        rects: [CharacterID: CGRect],
-        in context: inout GraphicsContext
-    ) {
-        for link in links {
-            guard let from = rects[link.from], let to = rects[link.to],
-                  let geometry = curve(from: from, to: to) else { continue }
-            let dimmed = focused != nil && focused != link.from && focused != link.to
-            let color = theme.textSecondary.opacity(dimmed ? 0.12 : 0.55)
-            var path = Path()
-            path.move(to: geometry.start)
-            path.addQuadCurve(to: geometry.end, control: geometry.control)
-            context.stroke(
-                path,
-                with: .color(color),
-                style: StrokeStyle(lineWidth: 1.0 + CGFloat(min(link.weight, 4)) * 0.55)
-            )
-        }
-    }
-
-    /// 因果层：虚线、40% 不透明度，和同场实线分开。
+    /// 事件因果：实线、带箭头；只有真的被故事发展线连起来的两个人才画。
     private func drawCausal(
         links: [CharacterGraphLink],
         rects: [CharacterID: CGRect],
@@ -390,7 +369,7 @@ struct MindMapGraphView: View {
             let isSelected = selectedLink == link.id
             let isHovered = hovered?.id == link.id && hovered?.isKin == false
             let color = theme.lineColor(for: link.kind)
-                .opacity(isSelected || isHovered ? 0.95 : (dimmed ? 0.08 : 0.4))
+                .opacity(isSelected || isHovered ? 0.95 : (dimmed ? 0.1 : 0.65))
 
             var path = Path()
             path.move(to: geometry.start)
@@ -399,8 +378,9 @@ struct MindMapGraphView: View {
                 path,
                 with: .color(color),
                 style: StrokeStyle(
-                    lineWidth: (isSelected || isHovered) ? 2.0 : 1.0,
-                    dash: [4, 4]
+                    lineWidth: (isSelected || isHovered)
+                        ? 2.4
+                        : 1.2 + CGFloat(min(link.weight, 4)) * 0.3
                 )
             )
 
@@ -418,7 +398,7 @@ struct MindMapGraphView: View {
         }
     }
 
-    /// 亲属/亲友线：虚线、不加箭头，和因果线区分开。
+    /// 人物关系线：虚线、不加箭头。亲属、朋友、同伙都走这一层。
     private func drawKinships(rects: [CharacterID: CGRect], in context: inout GraphicsContext) {
         for kin in graph.kinships {
             guard let from = rects[kin.from], let to = rects[kin.to],
@@ -597,7 +577,7 @@ struct MindMapGraphView: View {
                     .font(theme.fontMin)
                     .foregroundStyle(theme.textTertiary)
             } else {
-                Text("实线是同场共现（越粗同场越多），虚线是因果与亲属/亲友；点线在左下角看说明，卡片可以拖动。")
+                Text("实线是事件因果（有箭头），虚线是人物关系（亲属、朋友、同伙）；同场出场不连线。点线看说明，卡片可以拖动。")
                     .font(theme.fontMin)
                     .foregroundStyle(theme.textSecondary)
             }

@@ -6,6 +6,8 @@ struct AIPanel: View {
     @Environment(\.theme) private var theme
     @Bindable var session: ProjectSession
     @State private var showingClearDiscussion = false
+    /// 模型选择存在全局设置里；单独观察它，改完设置右栏会立刻更新。
+    @State private var aiSettings = AISettingsStore.shared
 
     var body: some View {
         VStack(spacing: 0) {
@@ -48,7 +50,7 @@ struct AIPanel: View {
 
             HStack(spacing: 6) {
                 if let insertionLabel {
-                    Text(String(format: InterfaceLanguage.label("插入位置：%@"), insertionLabel))
+                    Text("插入位置：\(insertionLabel)")
                         .font(theme.fontMin)
                         .foregroundStyle(theme.warning)
                         .lineLimit(2)
@@ -68,9 +70,48 @@ struct AIPanel: View {
                 .frame(width: 160)
                 .controlSize(.small)
             }
+
+            modelRow
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
+    }
+
+    /// 把实际会用的两个模型摆在面板上，选完设置不用猜有没有生效。
+    private var modelRow: some View {
+        HStack(alignment: .top, spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                modelLine(.planning)
+                modelLine(.writing)
+            }
+            Spacer(minLength: 0)
+            Button {
+                session.openAISettings()
+            } label: {
+                Image(systemName: "gearshape")
+                    .font(.system(size: 11))
+                    .foregroundStyle(theme.textTertiary)
+            }
+            .buttonStyle(.plain)
+            .help("打开 AI 设置更换模型")
+        }
+    }
+
+    private func modelLine(_ role: AIUsageRole) -> some View {
+        let choice = aiSettings.choice(for: role)
+        let provider = choice.flatMap { aiSettings.provider(id: $0.providerID) }
+        let summary = provider.map { "\($0.localizedDisplayName) · \(choice?.model.isEmpty == false ? choice!.model : $0.defaultModel)" }
+            ?? InterfaceLanguage.label("未选择")
+        let unset = summary == InterfaceLanguage.label("未选择")
+        return HStack(spacing: 5) {
+            Text(LocalizedStringKey(role.displayName))
+                .foregroundStyle(theme.textTertiary)
+            Text(verbatim: summary)
+                .foregroundStyle(unset ? theme.warning : theme.textSecondary)
+                .lineLimit(1)
+        }
+        .font(.system(size: 10))
+        .help(summary)
     }
 
     private var insertionLabel: String? {
@@ -102,7 +143,7 @@ struct AIPanel: View {
                     .font(theme.fontMin)
                     .foregroundStyle(theme.textSecondary)
                 if let context = session.liveContext {
-                    Text(String(format: InterfaceLanguage.label("%lld 项"), context.references.count))
+                    Text("\(context.references.count) 项")
                         .font(theme.fontMin)
                         .foregroundStyle(theme.textTertiary)
                 }
@@ -151,7 +192,7 @@ struct AIPanel: View {
             .foregroundStyle(excluded ? theme.textTertiary : theme.textPrimary)
         }
         .buttonStyle(.plain)
-        .help(LocalizedStringKey(excluded ? "重新加入本轮材料" : "从本轮材料里移除"))
+        .help(excluded ? "重新加入本轮材料" : "从本轮材料里移除")
     }
 
     private var allReferences: [AIContext.Reference] {
@@ -237,7 +278,7 @@ struct AIPanel: View {
         .buttonStyle(.borderedProminent)
         .controlSize(.large)
         .disabled(session.aiState.isBusy)
-        .help(String(format: InterfaceLanguage.label("点按执行「%@」，也可以从下拉里换一种提案范围"), primaryTitle))
+        .help("点按执行「\(primaryTitle)」，也可以从下拉里换一种提案范围")
     }
 
     private var primaryTitle: String {
@@ -287,8 +328,7 @@ struct AIPanel: View {
                     Label("清空", systemImage: "trash")
                 }
                 .controlSize(.regular)
-                .disabled(session.aiState.isBusy)
-                .help("清空当前讨论的过去消息")
+                .help("清空当前讨论的过去消息；正在生成时会先取消这次请求")
             }
         }
     }

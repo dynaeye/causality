@@ -12,10 +12,18 @@ struct CharacterCardView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text(verbatim: node.character.name.isEmpty ? InterfaceLanguage.label("未命名人物") : node.character.name)
-                .font(theme.fontCardTitle)
-                .foregroundStyle(theme.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 5) {
+                Text(verbatim: node.character.name.isEmpty ? InterfaceLanguage.label("未命名人物") : node.character.name)
+                    .font(theme.fontCardTitle)
+                    .foregroundStyle(theme.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                if node.character.isProtagonist {
+                    Image(systemName: "star.fill")
+                        .font(.system(size: 9))
+                        .foregroundStyle(theme.accent)
+                        .help("主人公")
+                }
+            }
 
             if !node.character.summary.isEmpty {
                 Text(node.character.summary)
@@ -29,10 +37,10 @@ struct CharacterCardView: View {
             }
 
             HStack(spacing: 8) {
-                Text(node.hasAppeared ? LocalizedStringKey(String(format: InterfaceLanguage.label("出场 %lld"), node.sceneCount)) : LocalizedStringKey("未出场"))
+                Text(node.hasAppeared ? LocalizedStringKey("出场 \(node.sceneCount)") : LocalizedStringKey("未出场"))
                     .foregroundStyle(node.hasAppeared ? theme.textTertiary : theme.warning)
                 if node.selfAdvanceCount > 0 {
-                    Text(String(format: InterfaceLanguage.label("自身推进 %lld"), node.selfAdvanceCount))
+                    Text("自身推进 \(node.selfAdvanceCount)")
                         .foregroundStyle(theme.textTertiary)
                 }
             }

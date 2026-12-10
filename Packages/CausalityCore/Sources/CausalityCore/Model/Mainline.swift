@@ -27,7 +27,10 @@ public struct Mainline: Sendable, Equatable {
 
     /// 推导主线。多入口时每个入口各走一遍，合并成一张主线网。
     public static func derive(in project: StoryProject) -> Mainline {
-        let index = project.makeIndex()
+        derive(in: project, index: project.makeIndex())
+    }
+
+    public static func derive(in project: StoryProject, index: ProjectIndex) -> Mainline {
         var starts = project.nodes.filter(\.isEntry).map(\.id)
         if starts.isEmpty, let firstChapter = project.chapters.first {
             starts = index.nodes(in: firstChapter.id).prefix(1).map(\.id)

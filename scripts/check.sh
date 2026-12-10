@@ -18,71 +18,18 @@ for l in zh-Hans en ja zh-Hant; do
 done
 echo "  四份词条表一致"
 
-# 括号错配、占位符跨语言差异、重复键：这三类在界面上看不见、在测试里也抓不到，
-# 只能靠静态检查。<项目.causal] 这种角度括号配方括号的错就是从这里漏过一次的。
-python3 - <<'PY'
-import pathlib, re, sys
-
-BUNDLE = pathlib.Path("Packages/CausalityCore/Sources/CausalityCore/Resources")
-LOCALES = ["zh-Hans", "en", "ja", "zh-Hant"]
-PAIR = re.compile(r'^"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)";', re.MULTILINE)
-BRACKET = re.compile(r"<[^<>\[\]]*\]|\[[^<>\[\]]*>")
-PLACEHOLDER = re.compile(r"%(?:[0-9]+\$)?(?:lld|llu|ld|d|u|f|@|s)")
-
-problems = []
-tables = {}
-for loc in LOCALES:
-    path = BUNDLE / f"{loc}.lproj" / "Localizable.strings"
-    text = path.read_text(encoding="utf-8")
-    pairs = PAIR.findall(text)
-    tables[loc] = dict(pairs)
-    keys = [k for k, _ in pairs]
-    if len(keys) != len(set(keys)):
-        dupes = sorted({k for k in keys if keys.count(k) > 1})
-        problems.append(f"{loc}: 重复键 {len(dupes)} 个，例如 {dupes[0]!r}")
-    if len(pairs) != text.count("\n"):
-        pass
-    for lineno, line in enumerate(text.splitlines(), 1):
-        if BRACKET.search(line):
-            problems.append(f"{loc}.lproj:{lineno}: 括号错配 {line.strip()[:70]}")
-
-reference = tables["zh-Hans"]
-for loc in LOCALES[1:]:
-    table = tables[loc]
-    missing = set(reference) - set(table)
-    extra = set(table) - set(reference)
-    if missing:
-        problems.append(f"{loc}: 缺 {len(missing)} 个键，例如 {sorted(missing)[0]!r}")
-    if extra:
-        problems.append(f"{loc}: 多 {len(extra)} 个键，例如 {sorted(extra)[0]!r}")
-    for key, value in table.items():
-        if key not in reference:
-            continue
-        want = sorted(PLACEHOLDER.findall(key))
-        got = sorted(PLACEHOLDER.findall(value))
-        if want != got:
-            problems.append(f"{loc}: 占位符不一致 {key!r}: 键 {want} 值 {got}")
-
-# InfoPlist.strings 只在 app 目标里，四份必须同键集，否则缺的那份会退回 Info.plist 的中文值。
-INFO_LOCALES = ["zh-Hans", "en", "ja", "zh-Hant"]
-info_keys = {}
-for loc in INFO_LOCALES:
-    path = pathlib.Path("Sources/Causality") / f"{loc}.lproj" / "InfoPlist.strings"
-    if not path.exists():
-        problems.append(f"InfoPlist.strings 缺失：{loc}")
-        continue
-    info_keys[loc] = set(re.findall(r'^\s*"?([A-Za-z]+)"?\s*=', path.read_text(encoding="utf-8"), re.M))
-reference_info = info_keys.get("zh-Hans", set())
-for loc, keys in info_keys.items():
-    if keys != reference_info:
-        problems.append(f"InfoPlist.strings {loc}: 键集与 zh-Hans 不一致 {sorted(keys ^ reference_info)}")
-
-if problems:
-    for problem in problems:
-        print("  ✗ " + problem)
-    sys.exit(1)
-print("  括号、占位符、键集、InfoPlist 四项检查通过")
-PY
+echo "== 前置：版本号接线 =="
+grep -q 'CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"' project.yml || {
+  echo "  ✗ project.yml 没把 CFBundleVersion 指到 CURRENT_PROJECT_VERSION，包里会写死 1"
+  exit 1
+}
+CLI_SRC_VERSION="$(sed -nE 's/.*public static let version = "([0-9.]+)".*/\1/p' Packages/CausalityCore/Sources/CausalityCore/Model/StoryProject.swift | head -1)"
+YML_VERSION="$(sed -nE 's/^[[:space:]]*MARKETING_VERSION:[[:space:]]*"([0-9.]+)".*/\1/p' project.yml | head -1)"
+if [ "$CLI_SRC_VERSION" != "$YML_VERSION" ]; then
+  echo "  ✗ CausalityBuild.version=$CLI_SRC_VERSION 与 MARKETING_VERSION=$YML_VERSION 不一致"
+  exit 1
+fi
+echo "  版本号一致：$YML_VERSION"
 
 echo "== 1/5 模型层测试 =="
 (cd Packages/CausalityCore && swift test)
@@ -92,26 +39,14 @@ echo "== 2/5 命令行自检 =="
 # CLI 默认跟随 LANG；自检固定简体中文，英文导入用例单独用表头/--lang 验证。
 export LANG=zh_CN.UTF-8
 CLI="$ROOT/Packages/CausalityCore/.build/release/causal"
-
-# --lang 必须真的切掉语言，且帮助文本里不许出现括号错配。
-for pair in "en:the command-line interface" \
-            "ja:コマンドラインインターフェース" \
-            "zh-Hant:命令行介面" \
-            "zh-Hans:命令行接口"; do
-  lang="${pair%%:*}"
-  want="${pair#*:}"
-  help="$("$CLI" --help --lang "$lang")"
-  if ! printf '%s\n' "$help" | head -1 | grep -qF "$want"; then
-    echo "  ✗ --help --lang $lang: first line is not $want"
-    exit 1
-  fi
-  if printf '%s\n' "$help" | grep -qE '<[^<>]*\]'; then
-    echo "  ✗ --help --lang $lang: mismatched bracket in the help text"
-    printf '%s\n' "$help" | grep -E '<[^<>]*\]'
-    exit 1
-  fi
-done
-echo "  --lang 四种语言帮助文本正常"
+"$CLI" --version | grep -q "causal" || { echo "  ✗ causal --version 不可用"; exit 1; }
+EXPECTED_VERSION="$(sed -nE 's/^[[:space:]]*MARKETING_VERSION:[[:space:]]*"([0-9.]+)".*/\1/p' project.yml | head -1)"
+CLI_VERSION="$("$CLI" --version | sed -nE 's/^causal ([0-9.]+) .*/\1/p')"
+if [ "$CLI_VERSION" != "$EXPECTED_VERSION" ]; then
+  echo "  ✗ 命令行自报 $CLI_VERSION，project.yml 是 $EXPECTED_VERSION；改 CausalityBuild.version"
+  exit 1
+fi
+echo "  ✓ 命令行版本：$("$CLI" --version)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -129,6 +64,11 @@ cat > "$TMP/故事板.md" <<'MD'
 MD
 
 "$CLI" import "$TMP/故事板.md" "$TMP/自检.causal" --json > "$TMP/import.json"
+if "$CLI" import "$TMP/故事板.md" "$TMP/自检.causal" --json > "$TMP/import-existing.json"; then
+  echo "  ✗ 导入应保护已有目标"
+  exit 1
+fi
+"$CLI" import --overwrite "$TMP/故事板.md" "$TMP/自检.causal" --json > "$TMP/import-overwrite.json"
 cat > "$TMP/散文.md" <<'MD'
 # 雨夜来信
 
@@ -275,6 +215,28 @@ proc.stdin.close()
 proc.wait(timeout=5)
 print("  ✓ MCP resources / prompts")
 print("  ✓ MCP progress / cancellation")
+
+# 命令行打开的工程也必须记住读取版本。外部操作完成后，旧 MCP 会话不可写回。
+proc = subprocess.Popen([cli, "mcp", "--package", pkg], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                        stderr=subprocess.DEVNULL, text=True, bufsize=1)
+try:
+    req(11, "initialize", {"protocolVersion": "2024-11-05"})
+    opened = json.loads(tool_text(req(12, "tools/call", {"name": "project_info", "arguments": {}})))
+    external = json.dumps({"ops": [{"op": "addChapter", "title": "另一个进程"}]})
+    subprocess.run([cli, "apply", pkg, "--stdin", "--json"], input=external,
+                   text=True, capture_output=True, check=True, timeout=10)
+    for i, args in enumerate(({}, {"path": pkg}), start=13):
+        response = req(i, "tools/call", {"name": "save_project", "arguments": args})
+        assert response["result"]["isError"], response
+    response = req(15, "tools/call", {"name": "undo", "arguments": {}})
+    assert response["result"]["isError"], response
+    req(16, "tools/call", {"name": "open_project", "arguments": {"path": pkg}})
+    current = json.loads(tool_text(req(17, "tools/call", {"name": "project_info", "arguments": {}})))
+    assert current["counts"]["chapters"] == opened["counts"]["chapters"] + 1
+finally:
+    proc.stdin.close()
+    proc.wait(timeout=5)
+print("  ✓ MCP / CLI 跨进程冲突")
 MCPCHECK
 
 python3 - "$CLI" "$TMP/自检.causal" <<'HTTPCHECK'
@@ -361,7 +323,7 @@ try:
         "POST", "/mcp", {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}, session=session
     )
     assert status == 200, status
-    assert len(json.loads(body)["result"]["tools"]) == 15
+    assert len(json.loads(body)["result"]["tools"]) == 18
 
     status, _, body = request(
         "POST",

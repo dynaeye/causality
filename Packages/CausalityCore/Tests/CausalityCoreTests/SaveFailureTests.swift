@@ -64,6 +64,32 @@ struct SaveFailureTests {
         #expect(before == after, "配图失败时元数据不该被改写")
     }
 
+    @Test("打开回退版本后仍检查备份内容，修复时保留健康备份")
+    func savesRecoveredProjectOnlyWhenBackupHasNotChanged() throws {
+        let url = try packageURL("恢复")
+        let original = StoryProject.empty(title: "健康备份")
+        try ProjectPackage.save(original, to: url)
+        var damaged = original
+        damaged.title = "损坏版本"
+        try ProjectPackage.save(damaged, to: url)
+        try Data("invalid json".utf8).write(to: ProjectPackage.metadataURL(in: url), options: .atomic)
+
+        let oldRecovery = try ProjectPackage.load(from: url)
+        #expect(oldRecovery.recoveredFromPreviousVersion)
+        var updatedBackup = original
+        updatedBackup.title = "别处恢复后更新的备份"
+        let backupURL = ProjectPackage.previousMetadataURL(in: url)
+        try ProjectCoding.encode(updatedBackup).write(to: backupURL, options: .atomic)
+        #expect(throws: PackageError.self) {
+            try ProjectPackage.save(original, to: url, expecting: oldRecovery.stamp)
+        }
+
+        let newRecovery = try ProjectPackage.load(from: url)
+        try ProjectPackage.save(newRecovery.project, to: url, expecting: newRecovery.stamp)
+        #expect(try ProjectPackage.load(from: url).project.title == updatedBackup.title)
+        #expect(try ProjectCoding.decode(Data(contentsOf: backupURL)).title == updatedBackup.title)
+    }
+
     @Test("缺配图数据时只记在报告里，元数据照常提交")
     func missingAssetDataIsReported() throws {
         let url = try packageURL("缺图")

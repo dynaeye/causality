@@ -23,9 +23,9 @@ public struct OutlineIncomingEdge: Sendable, Hashable {
 
     public func displayText(localize: (String) -> String) -> String {
         let kindName = localize(kind.displayName)
-        let head = label.isEmpty ? kindName : kindName + localize("：") + label
+        let head = label.isEmpty ? kindName : "\(kindName)：\(label)"
         guard !condition.isEmpty else { return head }
-        return head + String(format: localize("（%@）"), localize("条件") + localize("：") + condition)
+        return "\(head)（\(localize("条件"))：\(condition)）"
     }
 }
 
@@ -38,6 +38,8 @@ public struct OutlineRow: Identifiable, Sendable, Hashable {
         case revisit
         /// 指向另一章的节点，本章只显示跳转。
         case crossChapter
+        /// 念头或场景设定：留在章内整理，不参与因果推导。
+        case reference
     }
 
     public enum Origin: String, Sendable, Hashable {
@@ -47,12 +49,15 @@ public struct OutlineRow: Identifiable, Sendable, Hashable {
         case edge
         /// 遍历完入口后补上的未接线节点。
         case detached
+        /// 念头与场景设定，按章内顺序垫在正文之后。
+        case reference
     }
 
     public let id: Int
     public let nodeID: NodeID
     public let nodeTitle: String
     public let nodeKind: NodeKind
+    public let nodeStatus: NodeStatus
     public let role: Role
     public let indent: Int
     public let origin: Origin
@@ -60,6 +65,7 @@ public struct OutlineRow: Identifiable, Sendable, Hashable {
     public let targetChapterID: ChapterID?
 
     public var isScene: Bool { role == .scene }
+    public var isReference: Bool { role == .reference }
 }
 
 public struct ChapterOutline: Identifiable, Sendable, Hashable {
@@ -83,6 +89,7 @@ public struct ChapterOutline: Identifiable, Sendable, Hashable {
     public var revisitCount: Int { rows.count { $0.role == .revisit } }
     public var crossChapterCount: Int { rows.count { $0.role == .crossChapter } }
     public var detachedCount: Int { rows.count { $0.role == .scene && $0.origin == .detached } }
+    public var referenceCount: Int { rows.count { $0.role == .reference } }
 }
 
 /// 大纲推导。界面与 Markdown 导出共用同一套规则。
@@ -140,19 +147,27 @@ private struct ChapterWalk {
     }
 
     mutating func run() -> ChapterOutline {
-        // 故事板上的念头先留在板上，写成正式场景后才进大纲。
         let chapterNodes = index.nodes(in: chapter.id).filter { node in
-            node.status == .draft && (filter?.contains(node.id) ?? true)
+            filter?.contains(node.id) ?? true
         }
-        let entries = chapterNodes.filter(\.isEntry)
-        let starts = entries.isEmpty ? Array(chapterNodes.prefix(1)) : entries
+        let narrative = chapterNodes.filter { $0.status == .draft }
+        let entries = narrative.filter(\.isEntry)
+        let starts = entries.isEmpty ? Array(narrative.prefix(1)) : entries
 
         for entry in starts {
             walk(nodeID: entry.id, indent: 0, incoming: nil, origin: .entry)
         }
 
-        for node in chapterNodes where !visited.contains(node.id) {
+        for node in narrative where !visited.contains(node.id) {
             walk(nodeID: node.id, indent: 0, incoming: nil, origin: .detached)
+        }
+
+        // 念头与场景设定也留在大纲里，跟在自己前面那张正文之后；
+        // 看单条路线时它们不在路上，省略。
+        if filter == nil {
+            var mergedRows = rows
+            mergeReferences(into: &mergedRows, chapterNodes: chapterNodes)
+            rows = mergedRows
         }
 
         return ChapterOutline(
@@ -169,7 +184,7 @@ private struct ChapterWalk {
         incoming: OutlineIncomingEdge?,
         origin: OutlineRow.Origin
     ) {
-        guard let node = index.nodeByID[nodeID] else { return }
+        guard let node = index.nodeByID[nodeID], node.status == .draft else { return }
 
         if node.chapterID != chapter.id {
             appendRow(node, role: .crossChapter, indent: indent, origin: origin, incoming: incoming)
@@ -204,20 +219,71 @@ private struct ChapterWalk {
         origin: OutlineRow.Origin,
         incoming: OutlineIncomingEdge?
     ) {
-        rows.append(
-            OutlineRow(
-                id: nextRowID,
-                nodeID: node.id,
-                nodeTitle: node.title,
-                nodeKind: node.kind,
-                role: role,
-                indent: indent,
-                origin: origin,
-                incoming: incoming,
-                targetChapterID: role == .crossChapter ? node.chapterID : nil
-            )
+        rows.append(makeRow(node, role: role, indent: indent, origin: origin, incoming: incoming))
+    }
+
+    private mutating func makeRow(
+        _ node: StoryNode,
+        role: OutlineRow.Role,
+        indent: Int = 0,
+        origin: OutlineRow.Origin,
+        incoming: OutlineIncomingEdge? = nil
+    ) -> OutlineRow {
+        defer { nextRowID += 1 }
+        return OutlineRow(
+            id: nextRowID,
+            nodeID: node.id,
+            nodeTitle: node.title,
+            nodeKind: node.kind,
+            nodeStatus: node.status,
+            role: role,
+            indent: indent,
+            origin: origin,
+            incoming: incoming,
+            targetChapterID: role == .crossChapter ? node.chapterID : nil
         )
-        nextRowID += 1
+    }
+
+    /// 把念头/设定挂到章内前一张正文之后；没有前一张的就放章首。
+    private mutating func mergeReferences(into rows: inout [OutlineRow], chapterNodes: [StoryNode]) {
+        var leading: [StoryNode] = []
+        var afterScene: [NodeID: [StoryNode]] = [:]
+        var lastDraft: NodeID?
+        for nodeID in chapter.order {
+            guard let node = index.nodeByID[nodeID], node.chapterID == chapter.id else { continue }
+            switch node.status {
+            case .draft:
+                lastDraft = node.id
+            case .idea, .setting:
+                if let lastDraft {
+                    afterScene[lastDraft, default: []].append(node)
+                } else {
+                    leading.append(node)
+                }
+            }
+        }
+
+        var placed = Set(leading.map(\.id))
+        for nodes in afterScene.values { placed.formUnion(nodes.map(\.id)) }
+        let leftovers = chapterNodes.filter {
+            ($0.status == .idea || $0.status == .setting) && !placed.contains($0.id)
+        }
+
+        var merged: [OutlineRow] = leading.map {
+            makeRow($0, role: .reference, origin: .reference)
+        }
+        for row in rows {
+            merged.append(row)
+            if row.role == .scene, let nodes = afterScene[row.nodeID] {
+                for node in nodes {
+                    merged.append(makeRow(node, role: .reference, origin: .reference))
+                }
+            }
+        }
+        for node in leftovers {
+            merged.append(makeRow(node, role: .reference, origin: .reference))
+        }
+        rows = merged
     }
 
     /// 并列分支按章内顺序表排列，保证每次推导结果一致。

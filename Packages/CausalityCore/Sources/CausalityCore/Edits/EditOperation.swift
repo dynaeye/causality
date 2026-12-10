@@ -15,17 +15,17 @@ public enum EditError: Error, CustomStringConvertible, Equatable {
 
     public var description: String {
         switch self {
-        case let .nodeNotFound(id): CoreText.format("节点不存在：%@", String(describing: id))
-        case let .edgeNotFound(id): CoreText.format("发展线不存在：%@", String(describing: id))
-        case let .chapterNotFound(id): CoreText.format("章节不存在：%@", String(describing: id))
-        case let .characterNotFound(id): CoreText.format("人物不存在：%@", String(describing: id))
-        case let .placeNotFound(id): CoreText.format("地点不存在：%@", String(describing: id))
-        case let .settingNotFound(id): CoreText.format("设定不存在：%@", String(describing: id))
-        case let .assetNotFound(id): CoreText.format("配图不存在：%@", String(describing: id))
-        case let .discussionNotFound(id): CoreText.format("讨论不存在：%@", String(describing: id))
-        case let .duplicateID(what): CoreText.format("标识重复：%@", what)
-        case let .invalidOperation(reason): CoreText.format("操作非法：%@", reason)
-        case let .lockedSetting(id): CoreText.format("设定已锁定，不能改动：%@", String(describing: id))
+        case let .nodeNotFound(id): "节点不存在：\(id)"
+        case let .edgeNotFound(id): "发展线不存在：\(id)"
+        case let .chapterNotFound(id): "章节不存在：\(id)"
+        case let .characterNotFound(id): "人物不存在：\(id)"
+        case let .placeNotFound(id): "地点不存在：\(id)"
+        case let .settingNotFound(id): "设定不存在：\(id)"
+        case let .assetNotFound(id): "配图不存在：\(id)"
+        case let .discussionNotFound(id): "讨论不存在：\(id)"
+        case let .duplicateID(what): "标识重复：\(what)"
+        case let .invalidOperation(reason): "操作非法：\(reason)"
+        case let .lockedSetting(id): "设定已锁定，不能改动：\(id)"
         }
     }
 }
@@ -63,6 +63,22 @@ public enum EditOperation: Sendable, Equatable {
     case insertDiscussion(Discussion, index: Int)
     case deleteDiscussion(Discussion, index: Int)
     case replaceDiscussion(before: Discussion, after: Discussion)
+
+    case insertLibraryEntry(LibraryEntry, index: Int)
+    case deleteLibraryEntry(LibraryEntry, index: Int)
+    case replaceLibraryEntry(before: LibraryEntry, after: LibraryEntry)
+
+    case insertAmbientLine(AmbientLine, index: Int)
+    case deleteAmbientLine(AmbientLine, index: Int)
+    case replaceAmbientLine(before: AmbientLine, after: AmbientLine)
+
+    case insertCategory(LibraryCategory, index: Int)
+    case deleteCategory(LibraryCategory, index: Int)
+    case replaceCategory(before: LibraryCategory, after: LibraryCategory)
+
+    case insertRecipe(LibraryRecipe, index: Int)
+    case deleteRecipe(LibraryRecipe, index: Int)
+    case replaceRecipe(before: LibraryRecipe, after: LibraryRecipe)
 
     case replaceAuditWaivers(before: [AuditWaiver], after: [AuditWaiver])
     case replaceThreads(before: [StoryThread], after: [StoryThread])
@@ -106,6 +122,22 @@ public enum EditOperation: Sendable, Equatable {
         case let .deleteDiscussion(value, index): .insertDiscussion(value, index: index)
         case let .replaceDiscussion(before, after): .replaceDiscussion(before: after, after: before)
 
+        case let .insertLibraryEntry(value, index): .deleteLibraryEntry(value, index: index)
+        case let .deleteLibraryEntry(value, index): .insertLibraryEntry(value, index: index)
+        case let .replaceLibraryEntry(before, after): .replaceLibraryEntry(before: after, after: before)
+
+        case let .insertAmbientLine(value, index): .deleteAmbientLine(value, index: index)
+        case let .deleteAmbientLine(value, index): .insertAmbientLine(value, index: index)
+        case let .replaceAmbientLine(before, after): .replaceAmbientLine(before: after, after: before)
+
+        case let .insertCategory(value, index): .deleteCategory(value, index: index)
+        case let .deleteCategory(value, index): .insertCategory(value, index: index)
+        case let .replaceCategory(before, after): .replaceCategory(before: after, after: before)
+
+        case let .insertRecipe(value, index): .deleteRecipe(value, index: index)
+        case let .deleteRecipe(value, index): .insertRecipe(value, index: index)
+        case let .replaceRecipe(before, after): .replaceRecipe(before: after, after: before)
+
         case let .replaceAuditWaivers(before, after): .replaceAuditWaivers(before: after, after: before)
         case let .replaceThreads(before, after): .replaceThreads(before: after, after: before)
 
@@ -116,6 +148,7 @@ public enum EditOperation: Sendable, Equatable {
         }
     }
 
+    // swiftlint:disable:next cyclomatic_complexity
     public func apply(to project: inout StoryProject) throws {
         switch self {
         case .insertNode, .deleteNode, .replaceNode:
@@ -134,9 +167,17 @@ public enum EditOperation: Sendable, Equatable {
             try applyAssetChange(to: &project)
         case .insertDiscussion, .deleteDiscussion, .replaceDiscussion:
             try applyDiscussionChange(to: &project)
+        case .insertLibraryEntry, .deleteLibraryEntry, .replaceLibraryEntry:
+            try applyLibraryEntryChange(to: &project)
+        case .insertAmbientLine, .deleteAmbientLine, .replaceAmbientLine:
+            try applyAmbientLineChange(to: &project)
+        case .insertCategory, .deleteCategory, .replaceCategory:
+            try applyCategoryChange(to: &project)
+        case .insertRecipe, .deleteRecipe, .replaceRecipe:
+            try applyRecipeChange(to: &project)
         case let .replaceAuditWaivers(before, after):
             guard project.auditWaivers == before else {
-                throw EditError.invalidOperation(CoreText.text("体检忽略列表已变化"))
+                throw EditError.invalidOperation("体检忽略列表已变化")
             }
             project.auditWaivers = after
         case let .setCanvasPoint(nodeID, _, after):
@@ -156,7 +197,7 @@ public enum EditOperation: Sendable, Equatable {
             project.logline = after.logline
         case let .replaceThreads(before, after):
             guard project.threads == before else {
-                throw EditError.invalidOperation(CoreText.text("线索列表已变化"))
+                throw EditError.invalidOperation("线索列表已变化")
             }
             project.threads = after
         case let .setCardGroupOverride(id, _, after):

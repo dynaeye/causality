@@ -2,7 +2,7 @@ import Foundation
 
 /// 写作模式里的一场：章内顺序表上的一个位置。
 public struct WritingScene: Identifiable, Sendable, Hashable {
-    public let node: StoryNode
+    public var node: StoryNode
     public let chapterID: ChapterID?
     public let chapterTitle: String
     /// 1-based 章号；「未分章」为 0。

@@ -6,8 +6,10 @@ public struct CharacterGraphNode: Identifiable, Sendable, Hashable {
     public var character: StoryCharacter
     /// 出场场景。
     public var sceneIDs: [NodeID]
-    /// 与其它人物之间的因果线条数。
+    /// 与其它人物之间的事件因果线条数。
     public var linkCount: Int
+    /// 与其它人物之间的亲属、朋友、同伙等关系条数。
+    public var relationCount: Int
     /// 同一人物跨两条因果线的次数（他自己的推进）。
     public var selfAdvanceCount: Int
 
@@ -59,9 +61,9 @@ public struct CharacterKinLink: Identifiable, Sendable, Hashable {
 
 public struct CharacterGraph: Sendable {
     public var nodes: [CharacterGraphNode]
-    /// 因果层：由故事发展线推出来，虚线画。
+    /// 事件因果层：由故事发展线推出来，实线画。
     public var links: [CharacterGraphLink]
-    /// 同场共现：实线画，权重是共现场数。
+    /// 同场共现：只做统计与信息展示，不画关系线。
     public var coPresenceLinks: [CharacterCoPresenceLink]
     public var kinships: [CharacterKinLink]
 
@@ -84,7 +86,7 @@ public struct CharacterGraph: Sendable {
         for character in project.characters {
             scenesByCharacter[character.id] = []
         }
-        for node in project.nodes where node.status != .idea {
+        for node in project.nodes where node.status == .draft {
             for characterID in node.characterIDs where scenesByCharacter[characterID] != nil {
                 scenesByCharacter[characterID, default: []].append(node.id)
             }
@@ -96,8 +98,8 @@ public struct CharacterGraph: Sendable {
         for edge in project.edges {
             guard let fromNode = index.nodeByID[edge.from],
                   let toNode = index.nodeByID[edge.to],
-                  fromNode.status != .idea,
-                  toNode.status != .idea else { continue }
+                  fromNode.status == .draft,
+                  toNode.status == .draft else { continue }
 
             let label = edge.label.isEmpty ? edge.kind.displayName : edge.label
 
@@ -131,7 +133,7 @@ public struct CharacterGraph: Sendable {
         }
 
         var coPresence: [String: CharacterCoPresenceLink] = [:]
-        for node in project.nodes where node.status != .idea {
+        for node in project.nodes where node.status == .draft {
             let ids = Array(Set(node.characterIDs))
                 .filter { index.characterByID[$0] != nil }
                 .sorted { $0.rawValue.uuidString < $1.rawValue.uuidString }
@@ -171,10 +173,20 @@ public struct CharacterGraph: Sendable {
             return $0.id < $1.id
         }
 
-        var linkCounts: [CharacterID: Int] = [:]
-        for link in coPresenceLinks {
-            linkCounts[link.from, default: 0] += 1
-            linkCounts[link.to, default: 0] += 1
+        var causalNeighbors: [CharacterID: Set<CharacterID>] = [:]
+        for link in links {
+            causalNeighbors[link.from, default: []].insert(link.to)
+            causalNeighbors[link.to, default: []].insert(link.from)
+        }
+
+        var kinNeighbors: [CharacterID: Set<CharacterID>] = [:]
+        // 关系线在下面才建；先把成对的人记下来，人数按「牵扯到几个人」算。
+        for character in project.characters {
+            for relation in character.relations
+            where index.characterByID[relation.target] != nil && relation.target != character.id {
+                kinNeighbors[character.id, default: []].insert(relation.target)
+                kinNeighbors[relation.target, default: []].insert(character.id)
+            }
         }
 
         let nodes = project.characters.map { character in
@@ -182,7 +194,8 @@ public struct CharacterGraph: Sendable {
                 id: character.id,
                 character: character,
                 sceneIDs: scenesByCharacter[character.id] ?? [],
-                linkCount: linkCounts[character.id] ?? 0,
+                linkCount: causalNeighbors[character.id]?.count ?? 0,
+                relationCount: kinNeighbors[character.id]?.count ?? 0,
                 selfAdvanceCount: selfAdvances[character.id] ?? 0
             )
         }

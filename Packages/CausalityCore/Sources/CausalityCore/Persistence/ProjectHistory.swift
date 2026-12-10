@@ -34,51 +34,48 @@ public enum ProjectHistory {
     /// 内容与最新一份快照相同时不重复存。
     @discardableResult
     public static func snapshotCurrent(in packageURL: URL) throws -> SnapshotEntry? {
-        try writeSnapshot(in: packageURL, clearingRedo: true)
+        guard FileManager.default.fileExists(atPath: ProjectPackage.metadataURL(in: packageURL).path) else { return nil }
+        return try PackageLock.withExclusiveLock(at: packageURL) {
+            guard let data = try? Data(contentsOf: ProjectPackage.metadataURL(in: packageURL)) else { return nil }
+            let project = try ProjectCoding.decode(data)
+            let staged = try stageSnapshot(data, revision: project.revision, in: directory(in: packageURL))
+            if staged != nil { finishSave(in: packageURL) }
+            return try latest(in: packageURL)
+        }
     }
 
-    /// 新的改动落盘时清掉 redo 栈；redo 自己回放时要保留。
-    @discardableResult
-    private static func writeSnapshot(in packageURL: URL, clearingRedo: Bool) throws -> SnapshotEntry? {
-        let metadataURL = ProjectPackage.metadataURL(in: packageURL)
-        guard let data = try? Data(contentsOf: metadataURL), !data.isEmpty else { return nil }
-        let project = try ProjectCoding.decode(data)
-
-        let dir = directory(in: packageURL)
+    /// 在持有包锁时调用。写主文件失败时可以收回本次新增的快照。
+    static func stageSnapshot(_ data: Data, revision: Int, in dir: URL) throws -> URL? {
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-
-        if let newest = try list(in: packageURL).first,
-           let newestData = try? Data(contentsOf: dir.appendingPathComponent(newest.id + ".json")),
-           newestData == data {
-            return newest
-        }
-
-        let stamp = stampFormatter.string(from: Date())
-        let name = "\(stamp)-r\(project.revision)"
+        let latest = snapshotURLs(in: dir).first
+        if let latest, (try? Data(contentsOf: latest)) == data { return nil }
+        // 即使连续写在同一毫秒内，新快照也必须排在栈顶。
+        let previousTime = latest.flatMap { stampFormatter.date(from: String($0.lastPathComponent.prefix(19))) }
+        let time = max(Date(), previousTime?.addingTimeInterval(0.001) ?? .distantPast)
+        let name = "\(stampFormatter.string(from: time))-r\(revision)"
         let url = dir.appendingPathComponent(name + ".json")
-        guard (try? data.write(to: url, options: .atomic)) != nil else { return nil }
+        try data.write(to: url, options: .atomic)
+        return url
+    }
 
-        prune(in: packageURL)
-        if clearingRedo {
-            clearRedo(in: packageURL)
-        }
-        return SnapshotEntry(
-            id: name,
-            title: project.title,
-            revision: project.revision,
-            savedAt: Date(),
-            byteCount: data.count
-        )
+    static func discardStagedSnapshot(_ snapshot: URL, in directory: URL) {
+        guard snapshot.deletingLastPathComponent().path == directory.path else { return }
+        try? FileManager.default.removeItem(at: snapshot)
+    }
+
+    static func finishSave(in packageURL: URL, pruningHistory: Bool = true) {
+        clearRedoUnlocked(in: packageURL)
+        if pruningHistory { pruneUnlocked(in: packageURL) }
     }
 
     /// 新的在前。
     public static func list(in packageURL: URL) throws -> [SnapshotEntry] {
-        try list(inDirectory: directory(in: packageURL))
+        list(inDirectory: directory(in: packageURL))
     }
 
     /// redo 栈，新的在前。
     public static func redoList(in packageURL: URL) throws -> [SnapshotEntry] {
-        try list(inDirectory: redoDirectory(in: packageURL))
+        list(inDirectory: redoDirectory(in: packageURL))
     }
 
     public static func redoDirectory(in packageURL: URL) -> URL {
@@ -86,37 +83,54 @@ public enum ProjectHistory {
     }
 
     public static func clearRedo(in packageURL: URL) {
+        guard FileManager.default.fileExists(atPath: redoDirectory(in: packageURL).path) else { return }
+        try? PackageLock.withExclusiveLock(at: packageURL) { clearRedoUnlocked(in: packageURL) }
+    }
+
+    private static func clearRedoUnlocked(in packageURL: URL) {
         try? FileManager.default.removeItem(at: redoDirectory(in: packageURL))
     }
 
-    private static func list(inDirectory dir: URL) throws -> [SnapshotEntry] {
-        guard let names = try? FileManager.default.contentsOfDirectory(atPath: dir.path) else { return [] }
-        let entries: [SnapshotEntry] = names
-            .filter { $0.hasSuffix(".json") }
-            .compactMap { name in
-                let url = dir.appendingPathComponent(name)
-                guard let data = try? Data(contentsOf: url),
-                      let project = try? ProjectCoding.decode(data) else { return nil }
-                return SnapshotEntry(
-                    id: String(name.dropLast(5)),
-                    title: project.title,
-                    revision: project.revision,
-                    savedAt: fileDate(url) ?? project.modifiedAt,
-                    byteCount: data.count
-                )
-            }
-        return entries.sorted { $0.id > $1.id }
+    private static func snapshotURLs(in dir: URL) -> [URL] {
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? []
+        return names.filter { $0.hasSuffix(".json") }.sorted(by: >).map { dir.appendingPathComponent($0) }
+    }
+
+    private static func list(inDirectory dir: URL) -> [SnapshotEntry] {
+        snapshotURLs(in: dir).compactMap(snapshotEntry)
+    }
+
+    private static func snapshotEntry(at url: URL) -> SnapshotEntry? {
+        guard let data = try? Data(contentsOf: url),
+              let project = try? ProjectCoding.decode(data) else { return nil }
+        return SnapshotEntry(
+            id: url.deletingPathExtension().lastPathComponent,
+            title: project.title,
+            revision: project.revision,
+            savedAt: fileDate(url) ?? project.modifiedAt,
+            byteCount: data.count
+        )
+    }
+
+    static func assetMetadataURLs(in packageURL: URL) -> [URL] {
+        [ProjectPackage.previousMetadataURL(in: packageURL)]
+            + snapshotURLs(in: directory(in: packageURL))
+            + snapshotURLs(in: redoDirectory(in: packageURL))
     }
 
     /// 把某一份快照写回 `project.json`，并删掉它和比它新的快照。
     @discardableResult
     public static func restore(_ id: String, in packageURL: URL) throws -> StoryProject {
+        try PackageLock.withExclusiveLock(at: packageURL) {
+            try restoreUnlocked(id, in: packageURL)
+        }
+    }
+
+    private static func restoreUnlocked(_ id: String, in packageURL: URL) throws -> StoryProject {
         let dir = directory(in: packageURL)
         let url = dir.appendingPathComponent(id + ".json")
         let data = try Data(contentsOf: url)
-        let project = try ProjectCoding.decode(data)
-
-        try data.write(to: ProjectPackage.metadataURL(in: packageURL), options: .atomic)
+        let project = try ProjectPackage.restoreMetadata(data, in: packageURL)
 
         for entry in try list(in: packageURL) where entry.id >= id {
             try? FileManager.default.removeItem(at: dir.appendingPathComponent(entry.id + ".json"))
@@ -126,69 +140,84 @@ public enum ProjectHistory {
 
     /// 最近一份快照，没有就返回 nil。
     public static func latest(in packageURL: URL) throws -> SnapshotEntry? {
-        try list(in: packageURL).first
+        snapshotURLs(in: directory(in: packageURL)).lazy.compactMap(snapshotEntry).first
     }
 
     /// 撤回最近 `steps` 步，返回每一份被写回的快照。撤回前把当前状态压进 redo 栈。
     @discardableResult
-    public static func undo(steps: Int, in packageURL: URL) throws -> [SnapshotEntry] {
-        var restored: [SnapshotEntry] = []
-        for _ in 0..<max(1, steps) {
-            guard let latest = try latest(in: packageURL) else { break }
-            _ = recordRedoPoint(in: packageURL)
-            _ = try restore(latest.id, in: packageURL)
-            restored.append(latest)
+    public static func undo(steps: Int, in packageURL: URL, expecting: PackageStamp? = nil) throws -> [SnapshotEntry] {
+        guard expecting != nil || FileManager.default.fileExists(atPath: packageURL.path) else { return [] }
+        return try PackageLock.withExclusiveLock(at: packageURL) {
+            try ProjectPackage.checkedMetadata(in: packageURL, expecting: expecting)
+            var restored: [SnapshotEntry] = []
+            let dir = redoDirectory(in: packageURL)
+            for _ in 0..<max(1, steps) {
+                guard let latest = try latest(in: packageURL) else { break }
+                let staged = try stageCurrent(in: packageURL, to: dir)
+                do {
+                    _ = try restoreUnlocked(latest.id, in: packageURL)
+                } catch {
+                    if let staged { discardStagedSnapshot(staged, in: dir) }
+                    throw error
+                }
+                restored.append(latest)
+            }
+            return restored
         }
-        return restored
     }
 
     /// 撤回前留一份前进状态。连续撤回时内容相同就不重复压栈。
     @discardableResult
     public static func recordRedoPoint(in packageURL: URL) -> SnapshotEntry? {
-        let metadataURL = ProjectPackage.metadataURL(in: packageURL)
-        guard let data = try? Data(contentsOf: metadataURL), !data.isEmpty,
-              let project = try? ProjectCoding.decode(data) else { return nil }
-        let dir = redoDirectory(in: packageURL)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-
-        if let newest = try? list(inDirectory: dir).first,
-           let newestData = try? Data(contentsOf: dir.appendingPathComponent(newest.id + ".json")),
-           newestData == data {
-            return newest
+        guard FileManager.default.fileExists(atPath: packageURL.path) else { return nil }
+        return try? PackageLock.withExclusiveLock(at: packageURL) {
+            let dir = redoDirectory(in: packageURL)
+            _ = try stageCurrent(in: packageURL, to: dir)
+            return snapshotURLs(in: dir).lazy.compactMap(snapshotEntry).first
         }
-        let name = "\(stampFormatter.string(from: Date()))-r\(project.revision)"
-        let url = dir.appendingPathComponent(name + ".json")
-        guard (try? data.write(to: url, options: .atomic)) != nil else { return nil }
-        return SnapshotEntry(
-            id: name,
-            title: project.title,
-            revision: project.revision,
-            savedAt: Date(),
-            byteCount: data.count
-        )
+    }
+
+    private static func stageCurrent(in packageURL: URL, to dir: URL) throws -> URL? {
+        guard let data = try? Data(contentsOf: ProjectPackage.metadataURL(in: packageURL)),
+              let project = try? ProjectCoding.decode(data) else { return nil }
+        return try stageSnapshot(data, revision: project.revision, in: dir)
     }
 
     /// 重做 `steps` 步：把当前状态压回普通历史，再把 redo 栈顶写回。
     @discardableResult
-    public static func redo(steps: Int, in packageURL: URL) throws -> [SnapshotEntry] {
-        var redone: [SnapshotEntry] = []
-        for _ in 0..<max(1, steps) {
-            guard let latest = try redoList(in: packageURL).first else { break }
-            let url = redoDirectory(in: packageURL).appendingPathComponent(latest.id + ".json")
-            guard let data = try? Data(contentsOf: url) else { break }
-            _ = try writeSnapshot(in: packageURL, clearingRedo: false)
-            try data.write(to: ProjectPackage.metadataURL(in: packageURL), options: .atomic)
-            try? FileManager.default.removeItem(at: url)
-            redone.append(latest)
+    public static func redo(steps: Int, in packageURL: URL, expecting: PackageStamp? = nil) throws -> [SnapshotEntry] {
+        guard expecting != nil || FileManager.default.fileExists(atPath: packageURL.path) else { return [] }
+        return try PackageLock.withExclusiveLock(at: packageURL) {
+            try ProjectPackage.checkedMetadata(in: packageURL, expecting: expecting)
+            var redone: [SnapshotEntry] = []
+            let dir = directory(in: packageURL)
+            for _ in 0..<max(1, steps) {
+                guard let latest = snapshotURLs(in: redoDirectory(in: packageURL)).lazy.compactMap(snapshotEntry).first else { break }
+                let url = redoDirectory(in: packageURL).appendingPathComponent(latest.id + ".json")
+                let data = try Data(contentsOf: url)
+                let staged = try stageCurrent(in: packageURL, to: dir)
+                do {
+                    _ = try ProjectPackage.restoreMetadata(data, in: packageURL)
+                } catch {
+                    if let staged { discardStagedSnapshot(staged, in: dir) }
+                    throw error
+                }
+                try? FileManager.default.removeItem(at: url)
+                pruneUnlocked(in: packageURL)
+                redone.append(latest)
+            }
+            return redone
         }
-        return redone
     }
 
     public static func prune(in packageURL: URL) {
-        let dir = directory(in: packageURL)
-        guard let entries = try? list(in: packageURL), entries.count > limit else { return }
-        for entry in entries.dropFirst(limit) {
-            try? FileManager.default.removeItem(at: dir.appendingPathComponent(entry.id + ".json"))
+        guard FileManager.default.fileExists(atPath: directory(in: packageURL).path) else { return }
+        try? PackageLock.withExclusiveLock(at: packageURL) { pruneUnlocked(in: packageURL) }
+    }
+
+    private static func pruneUnlocked(in packageURL: URL) {
+        for snapshot in snapshotURLs(in: directory(in: packageURL)).dropFirst(limit) {
+            try? FileManager.default.removeItem(at: snapshot)
         }
     }
 

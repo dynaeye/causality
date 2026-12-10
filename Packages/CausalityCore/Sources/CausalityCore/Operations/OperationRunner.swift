@@ -28,7 +28,7 @@ public struct ScriptError: Error, CustomStringConvertible, LocalizedError {
     }
 
     public var description: String {
-        CoreText.format("第 %lld 条 %@ 失败：%@", index + 1, op, reason)
+        "第 \(index + 1) 条 \(op) 失败：\(reason)"
     }
 
     public var errorDescription: String? { description }
@@ -83,6 +83,11 @@ public enum OperationRunner {
             }
             try apply(ops, to: &project)
             return ScriptResult(index: index, op: op.name, detail: CoreText.format("改章节「%@」", title ?? ref))
+
+        case let .moveChapter(ref, target):
+            let id = try chapterID(ref, in: project)
+            try apply(ProjectMutations.moveChapter(id, to: target, in: project), to: &project)
+            return ScriptResult(index: index, op: op.name, detail: CoreText.format("移动章节「%@」→ 第 %lld 位", ref, target + 1))
 
         case let .deleteChapter(ref):
             let id = try chapterID(ref, in: project)
@@ -239,6 +244,281 @@ public enum OperationRunner {
                 throw ScriptError(index: index, op: op.name, reason: error.description)
             }
             return ScriptResult(index: index, op: op.name, detail: CoreText.format("删事实设定「%@」", ref))
+
+        case let .addLibraryEntry(draft):
+            let owners = try draft.owners.map { try characterID($0, in: project) }
+            let categories = try draft.categories.map { try categoryID($0, kind: draft.kind, in: project) }
+            if draft.kind.requiresCharacter, owners.isEmpty {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.text("属性与技能需要 owners，至少一个人物"))
+            }
+            let scenes = try draft.scenes.map { try nodeID($0, in: project) }
+            if draft.kind.requiresCharacter, !scenes.isEmpty {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.text("属性与技能跟随人物，不能挂场景"))
+            }
+            let entry = LibraryEntry(
+                kind: draft.kind,
+                name: draft.name,
+                summary: draft.summary,
+                detail: draft.detail,
+                tags: draft.tags,
+                categoryIDs: categories,
+                ownerCharacterIDs: owners,
+                attachedNodeIDs: scenes,
+                value: draft.value,
+                maxValue: draft.maxValue
+            )
+            try apply(ProjectMutations.appendLibraryEntry(entry, to: project), to: &project)
+            return ScriptResult(
+                index: index,
+                op: op.name,
+                detail: CoreText.format("新建%@「%@」", CoreText.text(draft.kind.displayName), draft.name),
+                createdID: entry.id.rawValue.uuidString
+            )
+
+        case let .updateLibraryEntry(ref, patch):
+            guard !patch.isEmpty else {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.text("没有任何要改的字段"))
+            }
+            let id = try libraryID(ref, in: project)
+            guard let before = project.libraryEntry(id) else {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.format("找不到资料「%@」", ref))
+            }
+            let owners = try patch.owners?.map { try characterID($0, in: project) }
+            let categories = try patch.categories?.map { try categoryID($0, kind: before.kind, in: project) }
+            if let owners, before.kind.requiresCharacter, owners.isEmpty {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.text("属性与技能至少要有一个持有人"))
+            }
+            let scenes = try patch.scenes?.map { try nodeID($0, in: project) }
+            if let scenes, before.kind != .item, !scenes.isEmpty {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.text("属性与技能跟随人物，不能挂场景"))
+            }
+            let operations = ProjectMutations.updateLibraryEntry(id, in: project) { entry in
+                if let name = patch.name { entry.name = name }
+                if let summary = patch.summary { entry.summary = summary }
+                if let detail = patch.detail { entry.detail = detail }
+                if let tags = patch.tags { entry.tags = tags }
+                if let categories { entry.categoryIDs = categories }
+                if let owners { entry.ownerCharacterIDs = owners }
+                if let scenes { entry.attachedNodeIDs = scenes }
+                if let value = patch.value { entry.value = value }
+                if let maxValue = patch.maxValue { entry.maxValue = maxValue }
+            }
+            guard !operations.isEmpty else {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.text("没有可应用的改动；最后一个持有人不能摘掉"))
+            }
+            try apply(operations, to: &project)
+            return ScriptResult(index: index, op: op.name, detail: CoreText.format("改资料「%@」", ref))
+
+        case let .deleteLibraryEntry(ref):
+            let id = try libraryID(ref, in: project)
+            try apply(ProjectMutations.deleteLibraryEntry(id, in: project), to: &project)
+            return ScriptResult(index: index, op: op.name, detail: CoreText.format("删资料「%@」", ref))
+
+        case let .adjustLibraryValue(ref, delta):
+            let id = try libraryID(ref, in: project)
+            let operations = ProjectMutations.adjustLibraryValue(id, by: delta, in: project)
+            guard !operations.isEmpty else {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.text("数值没有变化"))
+            }
+            try apply(operations, to: &project)
+            let value = project.libraryEntry(id)?.valueDescription ?? ""
+            return ScriptResult(index: index, op: op.name, detail: CoreText.format("「%@」数值 → %@", ref, value))
+
+        case let .addAmbient(cardRef, draft):
+            let card = try nodeID(cardRef, in: project)
+            let speakerID: CharacterID?
+            if let ref = draft.speaker, !ref.isEmpty {
+                speakerID = try characterID(ref, in: project)
+            } else {
+                speakerID = nil
+            }
+            let line = AmbientLine(
+                nodeID: card,
+                kind: draft.kind,
+                speakerCharacterID: speakerID,
+                speakerName: speakerID == nil ? (draft.label ?? "") : "",
+                text: draft.text,
+                conditions: draft.conditions.map { AmbientCondition(dimension: $0.dimension, value: $0.value) },
+                weight: draft.weight,
+                isEnabled: draft.enabled
+            )
+            try apply(ProjectMutations.appendAmbientLine(line, to: project), to: &project)
+            return ScriptResult(
+                index: index,
+                op: op.name,
+                detail: CoreText.format("新建旁白「%@」", cardRef),
+                createdID: line.id.rawValue.uuidString
+            )
+
+        case let .updateAmbient(ref, patch):
+            guard !patch.isEmpty else {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.text("没有任何要改的字段"))
+            }
+            let id = try ambientID(ref, in: project)
+            guard let before = project.ambientLine(id) else {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.format("找不到旁白「%@」", ref))
+            }
+            var speakerID = before.speakerCharacterID
+            var speakerName = before.speakerName
+            if let raw = patch.speaker {
+                if raw.isEmpty {
+                    speakerID = nil
+                    speakerName = patch.label ?? ""
+                } else {
+                    speakerID = try characterID(raw, in: project)
+                    speakerName = ""
+                }
+            } else if let label = patch.label {
+                speakerID = nil
+                speakerName = label
+            }
+            let operations = ProjectMutations.updateAmbientLine(id, in: project) { line in
+                if let kind = patch.kind { line.kind = kind }
+                if let text = patch.text { line.text = text }
+                if let conditions = patch.conditions {
+                    line.conditions = conditions.map { AmbientCondition(dimension: $0.dimension, value: $0.value) }
+                }
+                if let weight = patch.weight { line.weight = weight }
+                if let enabled = patch.enabled { line.isEnabled = enabled }
+                line.speakerCharacterID = speakerID
+                line.speakerName = speakerName
+            }
+            guard !operations.isEmpty else {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.text("没有可应用的改动"))
+            }
+            try apply(operations, to: &project)
+            return ScriptResult(index: index, op: op.name, detail: CoreText.format("改旁白「%@」", ref))
+
+        case let .deleteAmbient(ref):
+            let id = try ambientID(ref, in: project)
+            try apply(ProjectMutations.deleteAmbientLine(id, in: project), to: &project)
+            return ScriptResult(index: index, op: op.name, detail: CoreText.format("删旁白「%@」", ref))
+
+        case let .addThread(name, kind, summary, notes):
+            let thread = StoryThread(name: name, kind: kind, summary: summary ?? "", notes: notes ?? "")
+            try apply(ProjectMutations.appendThread(thread, to: project), to: &project)
+            return ScriptResult(
+                index: index,
+                op: op.name,
+                detail: CoreText.format("新建线索「%@」", name),
+                createdID: thread.id.rawValue.uuidString
+            )
+
+        case let .updateThread(ref, name, kind, summary, notes):
+            let id = try threadID(ref, in: project)
+            let operations = ProjectMutations.updateThread(id, in: project) { thread in
+                if let name { thread.name = name }
+                if let kind { thread.kind = kind }
+                if let summary { thread.summary = summary }
+                if let notes { thread.notes = notes }
+            }
+            guard !operations.isEmpty else {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.text("没有可应用的改动"))
+            }
+            try apply(operations, to: &project)
+            return ScriptResult(index: index, op: op.name, detail: CoreText.format("改线索「%@」", ref))
+
+        case let .deleteThread(ref):
+            let id = try threadID(ref, in: project)
+            try apply(ProjectMutations.deleteThread(id, in: project), to: &project)
+            return ScriptResult(index: index, op: op.name, detail: CoreText.format("删线索「%@」", ref))
+
+        case let .addThreadEntry(threadRef, cardRef, role, text):
+            let thread = try threadID(threadRef, in: project)
+            let card = try nodeID(cardRef, in: project)
+            let entry = ThreadEntry(nodeID: card, role: role, text: text ?? "")
+            let operations = ProjectMutations.addThreadEntry(entry, threadID: thread, in: project)
+            guard !operations.isEmpty else {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.text("这一点已经在线索上了"))
+            }
+            try apply(operations, to: &project)
+            return ScriptResult(
+                index: index,
+                op: op.name,
+                detail: CoreText.format("「%@」记为%@", cardRef, CoreText.text(role.displayName)),
+                createdID: entry.id.uuidString
+            )
+
+        case let .removeThreadEntry(threadRef, cardRef, role):
+            let thread = try threadID(threadRef, in: project)
+            let card = try nodeID(cardRef, in: project)
+            guard let existing = project.threads.first(where: { $0.id == thread })?
+                .entries.first(where: { $0.nodeID == card && $0.role == role }) else {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.text("线索上没有这一点"))
+            }
+            try apply(ProjectMutations.removeThreadEntry(existing.id, threadID: thread, in: project), to: &project)
+            return ScriptResult(index: index, op: op.name, detail: CoreText.format("「%@」移出线索", cardRef))
+
+        case let .setProtagonist(ref):
+            let id = try characterID(ref, in: project)
+            try apply(ProjectMutations.setProtagonist(id, in: project), to: &project)
+            return ScriptResult(index: index, op: op.name, detail: CoreText.format("主人公 →「%@」", ref))
+
+        case let .addCategory(kind, name, summary):
+            let category = LibraryCategory(kind: kind, name: name, summary: summary ?? "")
+            try apply(ProjectMutations.appendCategory(category, to: project), to: &project)
+            return ScriptResult(
+                index: index,
+                op: op.name,
+                detail: CoreText.format("新建%@分类「%@」", CoreText.text(kind.displayName), name),
+                createdID: category.id.rawValue.uuidString
+            )
+
+        case let .updateCategory(ref, name, summary):
+            let id = try categoryID(ref, in: project)
+            let operations = ProjectMutations.updateCategory(id, in: project) { category in
+                if let name { category.name = name }
+                if let summary { category.summary = summary }
+            }
+            guard !operations.isEmpty else {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.text("没有可应用的改动"))
+            }
+            try apply(operations, to: &project)
+            return ScriptResult(index: index, op: op.name, detail: CoreText.format("改分类「%@」", ref))
+
+        case let .deleteCategory(ref):
+            let id = try categoryID(ref, in: project)
+            try apply(ProjectMutations.deleteCategory(id, in: project), to: &project)
+            return ScriptResult(index: index, op: op.name, detail: CoreText.format("删分类「%@」", ref))
+
+        case let .addRecipe(kind, inputDrafts, outputDraft, note):
+            guard kind != .attribute else {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.text("属性不建资料关系"))
+            }
+            let inputs = try recipeRefs(inputDrafts, kind: kind, in: project)
+            let output = try recipeRef(outputDraft, kind: kind, in: project)
+            let recipe = LibraryRecipe(kind: kind, inputs: inputs, output: output, note: note ?? "")
+            try apply(ProjectMutations.appendRecipe(recipe, to: project), to: &project)
+            return ScriptResult(
+                index: index,
+                op: op.name,
+                detail: CoreText.format("新建配方「%@ → %@」", inputDrafts.map(\.name).joined(separator: " + "), outputDraft.name),
+                createdID: recipe.id.rawValue.uuidString
+            )
+
+        case let .updateRecipe(ref, inputDrafts, outputDraft, note, enabled):
+            let id = try recipeID(ref, in: project)
+            guard let existing = project.recipe(id) else {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.format("找不到配方「%@」", ref))
+            }
+            let inputs = try inputDrafts.map { try recipeRefs($0, kind: existing.kind, in: project) }
+            let output = try outputDraft.map { try recipeRef($0, kind: existing.kind, in: project) }
+            let operations = ProjectMutations.updateRecipe(id, in: project) { recipe in
+                if let inputs { recipe.inputs = inputs }
+                if let output { recipe.output = output }
+                if let note { recipe.note = note }
+                if let enabled { recipe.isEnabled = enabled }
+            }
+            guard !operations.isEmpty else {
+                throw ScriptError(index: index, op: op.name, reason: CoreText.text("没有可应用的改动"))
+            }
+            try apply(operations, to: &project)
+            return ScriptResult(index: index, op: op.name, detail: CoreText.format("改配方「%@」", ref))
+
+        case let .deleteRecipe(ref):
+            let id = try recipeID(ref, in: project)
+            try apply(ProjectMutations.deleteRecipe(id, in: project), to: &project)
+            return ScriptResult(index: index, op: op.name, detail: CoreText.format("删配方「%@」", ref))
         }
     }
 
@@ -246,12 +526,13 @@ public enum OperationRunner {
 
     private static func addCard(_ draft: CardDraft, index: Int, on project: inout StoryProject) throws -> ScriptResult {
         let chapterID: ChapterID?
-        if draft.status == .idea {
-            chapterID = nil
-        } else if let ref = draft.chapter {
+        if let ref = draft.chapter {
             chapterID = try self.chapterID(ref, in: project)
-        } else {
+        } else if draft.status == .draft {
             chapterID = project.chapters.first?.id
+        } else {
+            // 念头与场景设定可以留在一章里，也可以先不归属任何章。
+            chapterID = nil
         }
         if draft.status == .draft, chapterID == nil {
             throw ScriptError(index: index, op: "addCard", reason: CoreText.text("工程里还没有章节，先 addChapter"))
@@ -359,8 +640,8 @@ public enum OperationRunner {
         let matches = project.nodes.filter { $0.title == ref }
         switch matches.count {
         case 1: return matches[0].id
-        case 0: throw ResolveFailure(message: CoreText.format("找不到卡片「%@」", ref))
-        default: throw ResolveFailure(message: CoreText.format("卡片「%@」重名，请改用 UUID：%@", ref, matches.map(\.id.rawValue.uuidString).joined(separator: ", ")))
+        case 0: throw ResolveFailure(message: "找不到卡片「\(ref)」")
+        default: throw ResolveFailure(message: "卡片「\(ref)」重名，请改用 UUID：\(matches.map(\.id.rawValue.uuidString).joined(separator: ", "))")
         }
     }
 
@@ -371,8 +652,8 @@ public enum OperationRunner {
         let matches = project.chapters.filter { $0.title == ref }
         switch matches.count {
         case 1: return matches[0].id
-        case 0: throw ResolveFailure(message: CoreText.format("找不到章节「%@」", ref))
-        default: throw ResolveFailure(message: CoreText.format("章节「%@」重名，请改用 UUID", ref))
+        case 0: throw ResolveFailure(message: "找不到章节「\(ref)」")
+        default: throw ResolveFailure(message: "章节「\(ref)」重名，请改用 UUID")
         }
     }
 
@@ -383,8 +664,8 @@ public enum OperationRunner {
         let matches = project.edges.filter { $0.label == ref }
         switch matches.count {
         case 1: return matches[0].id
-        case 0: throw ResolveFailure(message: CoreText.format("找不到连线「%@」，请用 UUID 或连线文字", ref))
-        default: throw ResolveFailure(message: CoreText.format("连线文字「%@」有多条，请改用 UUID", ref))
+        case 0: throw ResolveFailure(message: "找不到连线「\(ref)」，请用 UUID 或连线文字")
+        default: throw ResolveFailure(message: "连线文字「\(ref)」有多条，请改用 UUID")
         }
     }
 
@@ -395,8 +676,8 @@ public enum OperationRunner {
         let matches = project.characters.filter { $0.name == ref }
         switch matches.count {
         case 1: return matches[0].id
-        case 0: throw ResolveFailure(message: CoreText.format("找不到人物「%@」", ref))
-        default: throw ResolveFailure(message: CoreText.format("人物「%@」重名，请改用 UUID", ref))
+        case 0: throw ResolveFailure(message: "找不到人物「\(ref)」")
+        default: throw ResolveFailure(message: "人物「\(ref)」重名，请改用 UUID")
         }
     }
 
@@ -407,8 +688,122 @@ public enum OperationRunner {
         let matches = project.places.filter { $0.name == ref }
         switch matches.count {
         case 1: return matches[0].id
-        case 0: throw ResolveFailure(message: CoreText.format("找不到地点「%@」", ref))
-        default: throw ResolveFailure(message: CoreText.format("地点「%@」重名，请改用 UUID", ref))
+        case 0: throw ResolveFailure(message: "找不到地点「\(ref)」")
+        default: throw ResolveFailure(message: "地点「\(ref)」重名，请改用 UUID")
+        }
+    }
+
+    private static func libraryID(_ ref: String, in project: StoryProject) throws -> LibraryID {
+        if let id = UUID(uuidString: ref), project.libraryEntry(LibraryID(rawValue: id)) != nil {
+            return LibraryID(rawValue: id)
+        }
+        let matches = project.library.filter { $0.name == ref }
+        switch matches.count {
+        case 1: return matches[0].id
+        case 0: throw ResolveFailure(message: "找不到资料「\(ref)」")
+        default:
+            throw ResolveFailure(message: "资料「\(ref)」重名，请改用 UUID：\(matches.map(\.id.rawValue.uuidString).joined(separator: ", "))")
+        }
+    }
+
+    private static func ambientID(_ ref: String, in project: StoryProject) throws -> AmbientID {
+        if let id = UUID(uuidString: ref), project.ambientLine(AmbientID(rawValue: id)) != nil {
+            return AmbientID(rawValue: id)
+        }
+        let matches = project.ambientLines.filter { $0.text == ref }
+        switch matches.count {
+        case 1: return matches[0].id
+        case 0: throw ResolveFailure(message: "找不到旁白「\(ref)」")
+        default:
+            throw ResolveFailure(message: "旁白原文「\(ref)」有多条，请改用 UUID：\(matches.map(\.id.rawValue.uuidString).joined(separator: ", "))")
+        }
+    }
+
+    private static func threadID(_ ref: String, in project: StoryProject) throws -> ThreadID {
+        if let id = UUID(uuidString: ref), project.threads.contains(where: { $0.id == ThreadID(rawValue: id) }) {
+            return ThreadID(rawValue: id)
+        }
+        let matches = project.threads.filter { $0.name == ref }
+        switch matches.count {
+        case 1: return matches[0].id
+        case 0: throw ResolveFailure(message: "找不到线索「\(ref)」")
+        default:
+            throw ResolveFailure(message: "线索「\(ref)」重名，请改用 UUID：\(matches.map(\.id.rawValue.uuidString).joined(separator: ", "))")
+        }
+    }
+
+    private static func categoryID(_ ref: String, in project: StoryProject) throws -> CategoryID {
+        if let id = UUID(uuidString: ref), project.category(CategoryID(rawValue: id)) != nil {
+            return CategoryID(rawValue: id)
+        }
+        let matches = project.libraryCategories.filter { $0.name == ref }
+        switch matches.count {
+        case 1: return matches[0].id
+        case 0: throw ResolveFailure(message: "找不到分类「\(ref)」")
+        default:
+            throw ResolveFailure(message: "分类「\(ref)」重名，请改用 UUID：\(matches.map(\.id.rawValue.uuidString).joined(separator: ", "))")
+        }
+    }
+
+    private static func categoryID(_ ref: String, kind: LibraryKind, in project: StoryProject) throws -> CategoryID {
+        if let id = UUID(uuidString: ref),
+           let category = project.category(CategoryID(rawValue: id)),
+           category.kind == kind {
+            return category.id
+        }
+        let matches = project.libraryCategories.filter { $0.kind == kind && $0.name == ref }
+        switch matches.count {
+        case 1: return matches[0].id
+        case 0: throw ResolveFailure(message: "找不到分类「\(ref)」")
+        default: throw ResolveFailure(message: "分类「\(ref)」重名，请改用 UUID")
+        }
+    }
+
+    private static func recipeID(_ ref: String, in project: StoryProject) throws -> RecipeID {
+        guard let uuid = UUID(uuidString: ref), project.recipe(RecipeID(rawValue: uuid)) != nil else {
+            throw ResolveFailure(message: "找不到配方「\(ref)」，请用 UUID")
+        }
+        return RecipeID(rawValue: uuid)
+    }
+
+    private static func recipeRefs(
+        _ drafts: [RecipeRefDraft],
+        kind: LibraryKind,
+        in project: StoryProject
+    ) throws -> [RecipeRef] {
+        try drafts.map { try recipeRef($0, kind: kind, in: project) }
+    }
+
+    private static func recipeRef(
+        _ draft: RecipeRefDraft,
+        kind: LibraryKind,
+        in project: StoryProject
+    ) throws -> RecipeRef {
+        switch draft.refKind {
+        case .entry:
+            if let id = UUID(uuidString: draft.name),
+               let entry = project.libraryEntry(LibraryID(rawValue: id)),
+               entry.kind == kind {
+                return RecipeRef(entryID: entry.id, count: draft.count)
+            }
+            let matches = project.library.filter { $0.kind == kind && $0.name == draft.name }
+            switch matches.count {
+            case 1: return RecipeRef(entryID: matches[0].id, count: draft.count)
+            case 0: throw ResolveFailure(message: "找不到\(CoreText.text(kind.displayName))「\(draft.name)」")
+            default: throw ResolveFailure(message: "条目「\(draft.name)」重名，请改用 UUID")
+            }
+        case .category:
+            if let id = UUID(uuidString: draft.name),
+               let category = project.category(CategoryID(rawValue: id)),
+               category.kind == kind {
+                return RecipeRef(categoryID: category.id, count: draft.count)
+            }
+            let matches = project.libraryCategories.filter { $0.kind == kind && $0.name == draft.name }
+            switch matches.count {
+            case 1: return RecipeRef(categoryID: matches[0].id, count: draft.count)
+            case 0: throw ResolveFailure(message: "找不到分类「\(draft.name)」")
+            default: throw ResolveFailure(message: "分类「\(draft.name)」重名，请改用 UUID")
+            }
         }
     }
 
@@ -419,8 +814,8 @@ public enum OperationRunner {
         let matches = project.settings.filter { $0.title == ref }
         switch matches.count {
         case 1: return matches[0].id
-        case 0: throw ResolveFailure(message: CoreText.format("找不到事实设定「%@」", ref))
-        default: throw ResolveFailure(message: CoreText.format("事实设定「%@」重名，请改用 UUID", ref))
+        case 0: throw ResolveFailure(message: "找不到事实设定「\(ref)」")
+        default: throw ResolveFailure(message: "事实设定「\(ref)」重名，请改用 UUID")
         }
     }
 }

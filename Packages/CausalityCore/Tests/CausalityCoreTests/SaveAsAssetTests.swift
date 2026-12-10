@@ -172,4 +172,21 @@ struct PackageReplaceTests {
         #expect(try ProjectPackage.load(from: destination).project.title == "刚写的")
         #expect(!FileManager.default.fileExists(atPath: staged.path))
     }
+
+    @Test("导入默认保护同名工程，显式覆盖才换入完整工程")
+    func installGuardsExistingPackage() throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("causal-install-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let target = root.appendingPathComponent("导入.causal", isDirectory: true)
+        let original = StoryProject.empty(title: "原工程")
+        let replacement = StoryProject.empty(title: "新工程")
+        try ProjectPackage.save(original, to: target)
+        #expect(throws: PackageError.self) { try ProjectPackage.install(replacement, at: target) }
+        #expect(try ProjectPackage.load(from: target).project.title == original.title)
+        let installed = try ProjectPackage.install(replacement, at: target, allowingReplacement: true)
+        let loaded = try ProjectPackage.load(from: target)
+        #expect(loaded.project.title == replacement.title)
+        #expect(loaded.stamp == installed.stamp)
+    }
 }

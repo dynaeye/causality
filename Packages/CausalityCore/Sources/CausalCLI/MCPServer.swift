@@ -30,8 +30,10 @@ final class MCPServer: @unchecked Sendable {
         if let packagePath {
             let url = URL(fileURLWithPath: packagePath)
             do {
-                state.project = try ProjectPackage.load(from: url).project
+                let loaded = try ProjectPackage.load(from: url)
+                state.project = loaded.project
                 state.url = url
+                state.stamp = loaded.stamp
             } catch {
                 log(CoreText.format("打不开 %@：%@", url.path, "\(error)"))
             }
@@ -209,13 +211,24 @@ final class MCPServer: @unchecked Sendable {
             tool("get_card", CoreText.text("读一张卡的全文与引用"), [
                 "card": .init(type: "string", description: CoreText.text("卡片标题或 UUID")),
             ], required: ["card"]),
-            tool("list_entities", CoreText.text("列出人物、地点或设定"), [
+            tool("list_entities", CoreText.text("列出人物、地点、设定或资料"), [
                 "kind": .init(
                     type: "string",
                     description: CoreText.text("类别"),
-                    enumValues: ["character", "place", "setting"]
+                    enumValues: ["character", "place", "setting", "library"]
                 ),
             ], required: ["kind"]),
+            tool("list_ambient", CoreText.text("列出旁白卡；可按卡片过滤"), [
+                "card": .init(type: "string", description: CoreText.text("卡片标题或 UUID，可省")),
+            ], required: []),
+            tool("list_threads", CoreText.text("列出线索与脊柱上的点"), [:], required: []),
+            tool("list_recipes", CoreText.text("列出合成关系；可按 item / skill 过滤"), [
+                "kind": .init(
+                    type: "string",
+                    description: CoreText.text("类别，可省"),
+                    enumValues: ["item", "skill"]
+                ),
+            ], required: []),
             tool(
                 "apply_ops",
                 CoreText.format(
@@ -318,9 +331,21 @@ final class MCPServer: @unchecked Sendable {
                 "uri": "causal://outline",
                 "name": CoreText.text("大纲"),
                 "mimeType": "text/markdown",
-                "description": OutlineMarkdown.render(project: project, label: CoreText.text).count > 0
+                "description": OutlineMarkdown.render(project: project).count > 0
                     ? CoreText.text("与导出同一份推导")
                     : CoreText.text("空大纲"),
+            ],
+            [
+                "uri": "causal://library",
+                "name": CoreText.text("资料库"),
+                "mimeType": "text/markdown",
+                "description": CoreText.text("物品、技能、属性与持有人"),
+            ],
+            [
+                "uri": "causal://threads",
+                "name": CoreText.text("线索"),
+                "mimeType": "text/markdown",
+                "description": CoreText.text("跨场线索与脊柱上的点"),
             ],
         ]
         for node in project.nodes {
@@ -358,7 +383,13 @@ final class MCPServer: @unchecked Sendable {
             return ResourceContent(mimeType: "application/json", text: String(decoding: data, as: UTF8.self))
         }
         if uri == "causal://outline" {
-            return ResourceContent(mimeType: "text/markdown", text: OutlineMarkdown.render(project: project, label: CoreText.text))
+            return ResourceContent(mimeType: "text/markdown", text: OutlineMarkdown.render(project: project))
+        }
+        if uri == "causal://library" {
+            return ResourceContent(mimeType: "text/markdown", text: libraryMarkdown(project: project))
+        }
+        if uri == "causal://threads" {
+            return ResourceContent(mimeType: "text/markdown", text: threadsMarkdown(project: project))
         }
         if uri.hasPrefix("causal://card/"),
            let id = UUID(uuidString: String(uri.dropFirst("causal://card/".count))),
@@ -388,6 +419,50 @@ final class MCPServer: @unchecked Sendable {
         return nil
     }
 
+    private func libraryMarkdown(project: StoryProject) -> String {
+        var lines = ["# " + CoreText.text("资料库")]
+        for group in ReferenceDigest.libraryGroups(project: project, label: CoreText.text) where !group.rows.isEmpty {
+            lines += ["", "## " + CoreText.text(group.kind.displayName)]
+            for row in group.rows {
+                let value = row.valueDescription.map { "（\($0)）" } ?? ""
+                lines += ["", "- **\(row.name)**\(value)"]
+                if !row.summary.isEmpty { lines.append("  \(row.summary)") }
+                if !row.categoryNames.isEmpty {
+                    lines.append("  - " + CoreText.text("分类：") + row.categoryNames.joined(separator: CoreText.text("、")))
+                }
+                if !row.ownerNames.isEmpty {
+                    lines.append("  - " + CoreText.text("持有：") + row.ownerNames.joined(separator: CoreText.text("、")))
+                }
+                if !row.sceneNames.isEmpty {
+                    lines.append("  - " + CoreText.text("出现：") + row.sceneNames.joined(separator: CoreText.text("、")))
+                }
+            }
+            let recipes = ReferenceDigest.recipeRows(project: project, label: CoreText.text)
+                .filter { $0.kind == group.kind }
+            if !recipes.isEmpty {
+                lines += ["", "### " + CoreText.text("资料关系")]
+                for recipe in recipes {
+                    let note = recipe.note.isEmpty ? "" : "：\(recipe.note)"
+                    lines.append("- \(recipe.inputs.joined(separator: " + ")) → \(recipe.output)\(note)")
+                }
+            }
+        }
+        return lines.joined(separator: "\n")
+    }
+
+    private func threadsMarkdown(project: StoryProject) -> String {
+        var lines = ["# " + CoreText.text("线索")]
+        for thread in project.threads {
+            lines += ["", "## \(CoreText.text(thread.kind.displayName)) · \(thread.name)"]
+            if !thread.summary.isEmpty { lines += ["", thread.summary] }
+            for point in ThreadSpine.points(for: thread, in: project) {
+                let text = point.entry.text.isEmpty ? "" : "：\(point.entry.text)"
+                lines.append("- \(CoreText.text(point.entry.role.displayName))：\(point.chapterTitle) · \(point.node.title)\(text)")
+            }
+        }
+        return lines.joined(separator: "\n")
+    }
+
     private func cardMarkdown(_ node: StoryNode, project: StoryProject, index: ProjectIndex) -> String {
         var lines = [
             "# \(node.title)",
@@ -412,6 +487,24 @@ final class MCPServer: @unchecked Sendable {
         if !settings.isEmpty {
             lines.append(CoreText.text("事实设定：") + settings.joined(separator: separator))
         }
+        let library = project.library
+            .filter { $0.attachedNodeIDs.contains(node.id) }
+            .map { CoreText.format("%@ · %@", CoreText.text($0.kind.displayName), $0.name) }
+        if !library.isEmpty {
+            lines.append(CoreText.text("资料：") + library.joined(separator: separator))
+        }
+        let ambient = ReferenceDigest.ambientRows(at: node.id, in: project, index: index, separator: separator)
+        if !ambient.isEmpty {
+            lines += ["", CoreText.text("旁白：")]
+            for row in ambient {
+                var head = CoreText.text(row.kind.displayName)
+                if !row.speaker.isEmpty { head += " · \(row.speaker)" }
+                let conditions = row.conditionText.isEmpty ? CoreText.text("总是") : row.conditionText
+                head += "（\(conditions)）"
+                if !row.isEnabled { head += " [\(CoreText.text("已停用"))]" }
+                lines.append("- \(head)：\(row.text)")
+            }
+        }
         let outgoing = index.outgoingEdges(of: node.id)
         if !outgoing.isEmpty {
             lines += ["", CoreText.text("去向：")]
@@ -429,7 +522,8 @@ final class MCPServer: @unchecked Sendable {
         project: StoryProject,
         index: ProjectIndex
     ) -> String {
-        var lines = ["# \(character.name.isEmpty ? CoreText.text("未命名人物") : character.name)"]
+        let title = character.name.isEmpty ? CoreText.text("未命名人物") : character.name
+        var lines = ["# " + (character.isProtagonist ? String(format: CoreText.text("%@（主人公）"), title) : title)]
         if !character.summary.isEmpty { lines += ["", CoreText.format("简介：%@", character.summary)] }
         if !character.notes.isEmpty { lines.append(CoreText.format("备注：%@", character.notes)) }
         let scenes = project.nodes.filter {
@@ -448,12 +542,21 @@ final class MCPServer: @unchecked Sendable {
         if !relations.isEmpty {
             lines += ["", CoreText.text("亲属与亲友：")] + relations
         }
+        let owned = project.library.filter { $0.ownerCharacterIDs.contains(character.id) }
+        if !owned.isEmpty {
+            lines += ["", CoreText.text("物品、技能与属性：")]
+            for entry in owned {
+                let detail = entry.summary.isEmpty ? "" : CoreText.format("：%@", entry.summary)
+                let value = entry.valueDescription.map { "（\($0)）" } ?? ""
+                lines.append("- \(CoreText.text(entry.kind.displayName)) · \(entry.name)\(value)\(detail)")
+            }
+        }
         let graph = CharacterGraph.build(project: project)
         let coPresence = graph.coPresenceLinks.filter {
             $0.from == character.id || $0.to == character.id
         }
         if !coPresence.isEmpty {
-            lines += ["", CoreText.text("同场：")]
+            lines += ["", CoreText.text("同场出场（不计关系）：")]
             for link in coPresence {
                 let otherID = link.from == character.id ? link.to : link.from
                 let other = index.characterByID[otherID]?.name ?? "?"
@@ -654,21 +757,19 @@ final class MCPServer: @unchecked Sendable {
             state.project = loaded.project
             state.url = url
             state.dirty = false
-            state.stamp = ProjectPackage.stamp(in: url)
+            state.stamp = loaded.stamp
             return jsonText(summary(loaded.project, packageURL: url))
         case "save_project":
             guard var project = state.project else { throw ToolError.noProject }
             // 时间戳要在写盘之前改，磁盘与内存才是同一份。
             project.modifiedAt = Timestamp.now()
-            if let path = arguments["path"] as? String {
-                let url = URL(fileURLWithPath: path)
-                _ = try? ProjectHistory.snapshotCurrent(in: url)
-                _ = try ProjectPackage.save(project, to: url)
-                state.url = url
+            let destination = (arguments["path"] as? String).map { URL(fileURLWithPath: $0) }
+            let report: SaveReport
+            if let destination, destination.resolvingSymlinksInPath().path != state.url?.resolvingSymlinksInPath().path {
+                report = try ProjectPackage.install(project, at: destination, copyingAssetsFrom: state.url)
             } else if let url = state.url {
                 do {
-                    _ = try? ProjectHistory.snapshotCurrent(in: url)
-                    _ = try ProjectPackage.save(project, to: url, expecting: state.stamp)
+                    report = try ProjectPackage.save(project, to: url, expecting: state.stamp, recordingHistory: true)
                 } catch let PackageError.conflict(expected, current) {
                     throw ToolError.message(
                         CoreText.format(
@@ -682,7 +783,8 @@ final class MCPServer: @unchecked Sendable {
             }
             state.project = project
             state.dirty = false
-            state.stamp = state.url.flatMap { ProjectPackage.stamp(in: $0) }
+            state.url = report.packageURL
+            state.stamp = report.stamp
             return jsonText([
                 "ok": true,
                 "package": state.url?.path ?? "",
@@ -729,10 +831,11 @@ final class MCPServer: @unchecked Sendable {
                 throw ToolError.message(CoreText.text("当前项目还没落过盘，没有历史可撤"))
             }
             let steps = arguments["steps"] as? Int ?? 1
-            let restored = try ProjectHistory.undo(steps: steps, in: url)
+            let restored = try ProjectHistory.undo(steps: steps, in: url, expecting: state.stamp)
             guard !restored.isEmpty else { throw ToolError.message(CoreText.text("没有可撤回的快照")) }
-            state.project = try ProjectPackage.load(from: url).project
-            state.stamp = ProjectPackage.stamp(in: url)
+            let loaded = try ProjectPackage.load(from: url)
+            state.project = loaded.project
+            state.stamp = loaded.stamp
             state.dirty = false
             let project = try requireProject()
             return jsonText([
@@ -745,10 +848,11 @@ final class MCPServer: @unchecked Sendable {
                 throw ToolError.message(CoreText.text("当前项目还没落过盘，没有历史可重做"))
             }
             let steps = arguments["steps"] as? Int ?? 1
-            let redone = try ProjectHistory.redo(steps: steps, in: url)
+            let redone = try ProjectHistory.redo(steps: steps, in: url, expecting: state.stamp)
             guard !redone.isEmpty else { throw ToolError.message(CoreText.text("没有可重做的快照")) }
-            state.project = try ProjectPackage.load(from: url).project
-            state.stamp = ProjectPackage.stamp(in: url)
+            let loaded = try ProjectPackage.load(from: url)
+            state.project = loaded.project
+            state.stamp = loaded.stamp
             state.dirty = false
             let project = try requireProject()
             return jsonText([
@@ -794,9 +898,7 @@ final class MCPServer: @unchecked Sendable {
             let project = try requireProject()
             switch try string(arguments, "kind") {
             case "character":
-                return jsonText(project.characters.map {
-                    ["id": $0.id.rawValue.uuidString, "name": $0.name, "summary": $0.summary]
-                })
+                return jsonText(charactersDetail(project))
             case "place":
                 return jsonText(project.places.map {
                     ["id": $0.id.rawValue.uuidString, "name": $0.name, "summary": $0.summary]
@@ -805,9 +907,53 @@ final class MCPServer: @unchecked Sendable {
                 return jsonText(project.settings.map {
                     ["id": $0.id.rawValue.uuidString, "title": $0.title, "confirmed": $0.isConfirmed, "locked": $0.isLocked]
                 })
+            case "library":
+                return jsonText(libraryDetail(project))
             default:
-                throw ToolError.message(CoreText.text("kind 只能是 character / place / setting"))
+                throw ToolError.message(CoreText.text("kind 只能是 character / place / setting / library"))
             }
+        case "list_ambient":
+            let project = try requireProject()
+            var card: NodeID?
+            if let ref = arguments["card"] as? String, !ref.isEmpty {
+                if let id = UUID(uuidString: ref), project.node(NodeID(rawValue: id)) != nil {
+                    card = NodeID(rawValue: id)
+                } else if let node = project.nodes.first(where: { $0.title == ref }) {
+                    card = node.id
+                } else {
+                    throw ToolError.message(CoreText.format("找不到卡片「%@」", ref))
+                }
+            }
+            return jsonText(ambientDetail(project, card: card))
+        case "list_recipes":
+            let project = try requireProject()
+            let all = recipesDetail(project)
+            let kind = arguments["kind"] as? String
+            let filtered = kind.map { value in all.filter { ($0["kind"] as? String) == value } } ?? all
+            return jsonText(filtered)
+        case "list_threads":
+            let project = try requireProject()
+            let index = project.makeIndex()
+            return jsonText(project.threads.map { thread -> [String: Any] in
+                [
+                    "id": thread.id.rawValue.uuidString,
+                    "name": thread.name,
+                    "kind": thread.kind.rawValue,
+                    "summary": thread.summary,
+                    "notes": thread.notes,
+                    "unpaid": thread.isUnpaid,
+                    "points": ThreadSpine.points(for: thread, in: project).map { point in
+                        [
+                            "entryID": point.entry.id.uuidString,
+                            "role": point.entry.role.rawValue,
+                            "card": point.node.title,
+                            "cardID": point.entry.nodeID.rawValue.uuidString,
+                            "chapter": point.chapterTitle,
+                            "text": point.entry.text,
+                        ]
+                    },
+                ]
+            })
         case "outline":
             let project = try requireProject()
             let format = arguments["format"] as? String ?? "markdown"
@@ -836,8 +982,8 @@ final class MCPServer: @unchecked Sendable {
                 }
                 return jsonText(payload)
             }
-            return route.map { OutlineMarkdown.render(project: project, route: $0, label: CoreText.text) }
-                ?? OutlineMarkdown.render(project: project, label: CoreText.text)
+            return route.map { OutlineMarkdown.render(project: project, route: $0) }
+                ?? OutlineMarkdown.render(project: project)
         default:
             return nil
         }

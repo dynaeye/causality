@@ -18,6 +18,7 @@ struct SidebarPane: View {
                         chapterSection
                         ideaSection
                         settingSection
+                        librarySection
                         threadSection
                         auditSection
                     }
@@ -33,12 +34,12 @@ struct SidebarPane: View {
     private var totalsFooter: some View {
         let counts = session.wordCounts
         return HStack(spacing: 5) {
-            Text(String(format: InterfaceLanguage.label("全书 %@"), WordCountText.text(counts.total)))
+            Text("全书 \(WordCountText.text(counts.total))")
             Text("·")
             if counts.finalCount > 0 {
-                Text(String(format: InterfaceLanguage.label("定稿 %lld/%lld"), counts.finalCount, counts.sceneCount))
+                Text("定稿 \(counts.finalCount)/\(counts.sceneCount)")
             } else {
-                Text(String(format: InterfaceLanguage.label("%lld 场"), counts.sceneCount))
+                Text("\(counts.sceneCount) 场")
             }
             Spacer(minLength: 0)
         }
@@ -203,6 +204,91 @@ struct SidebarPane: View {
         }
     }
 
+    /// 资料库：物品、技能、属性各记一条，挂人挂场景。这里只做入口与清单。
+    private var librarySection: some View {
+        Group {
+            let entries = project?.library ?? []
+            sectionHeader("资料库", topPadding: 14, trailing: {
+                Menu {
+                    ForEach(LibraryKind.allCases, id: \.self) { kind in
+                        Button(LocalizedStringKey(kind.displayName)) {
+                            if let id = session.addLibraryEntry(kind: kind) {
+                                session.openLibrary(focus: id)
+                            }
+                        }
+                    }
+                } label: {
+                    Image(systemName: "plus")
+                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .frame(width: 18)
+                .help("新建物品、技能或属性")
+            })
+
+            ForEach(LibraryKind.allCases, id: \.self) { kind in
+                let kindCount = entries.count { $0.kind == kind }
+                let selectedKind = session.isBrowsingLibrary
+                    && session.libraryScope == .kind(kind)
+                    && session.focusedLibraryEntryID == nil
+                Button {
+                    session.openLibrary(scope: .kind(kind))
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: kind.symbolName)
+                            .font(theme.fontMin)
+                            .foregroundStyle(theme.textTertiary)
+                        Text(LocalizedStringKey(kind.displayName))
+                            .lineLimit(1)
+                        Spacer(minLength: 4)
+                        Text("\(kindCount)")
+                            .font(theme.fontMin)
+                            .foregroundStyle(theme.textTertiary)
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 5)
+                    .background(selectedKind ? theme.accentSoft : Color.clear)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .help("打开\(InterfaceLanguage.label(kind.displayName))")
+
+                ForEach(session.libraryCategories(of: kind)) { category in
+                    let count = entries.count { $0.categoryIDs.contains(category.id) }
+                    Button {
+                        session.openLibrary(scope: .category(category.id))
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "folder")
+                                .font(theme.fontMin)
+                                .foregroundStyle(theme.textTertiary)
+                            Text(verbatim: category.name)
+                                .lineLimit(1)
+                            Spacer(minLength: 4)
+                            Text("\(count)")
+                                .font(theme.fontMin)
+                                .foregroundStyle(theme.textTertiary)
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.leading, 14)
+                        .padding(.vertical, 4)
+                        .background(
+                            session.isBrowsingLibrary
+                                && session.libraryScope == .category(category.id)
+                                ? theme.accentSoft
+                                : Color.clear
+                        )
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .help("打开「\(category.name)」分类")
+                }
+            }
+        }
+    }
+
+
+
     private var threadSection: some View {
         Group {
             sectionHeader("线索", topPadding: 14, trailing: {
@@ -279,10 +365,10 @@ struct SidebarPane: View {
                         .foregroundStyle(session.auditErrorCount > 0 ? Color.red : theme.accent)
                     VStack(alignment: .leading, spacing: 2) {
                         // 错误数当标题，警告与提示各占一行：窄侧栏里英文不会把词折开。
-                        Text(String(format: InterfaceLanguage.label("错误 %lld"), session.auditErrorCount))
+                        Text("错误 \(session.auditErrorCount)")
                             .foregroundStyle(session.auditErrorCount > 0 ? Color.red : theme.textSecondary)
-                        Text(String(format: InterfaceLanguage.label("警告 %lld"), session.auditWarningCount))
-                        Text(String(format: InterfaceLanguage.label("提示 %lld"), session.auditInfoCount))
+                        Text("警告 \(session.auditWarningCount)")
+                        Text("提示 \(session.auditInfoCount)")
                     }
                     Spacer(minLength: 0)
                 }

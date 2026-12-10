@@ -92,7 +92,7 @@ struct AISettingsView: View {
         let statusText: String = if provider.id == AIProvider.chatGPT.id {
             store.chatGPTStatusLabel
         } else {
-            connected ? InterfaceLanguage.label("已设置 API 密钥") : InterfaceLanguage.label("未设置")
+            connected ? "已设置 API 密钥" : "未设置"
         }
         let statusColor: Color = connected
             ? .green
@@ -239,7 +239,7 @@ struct AISettingsView: View {
         let choice = store.choice(for: role)
         let provider = choice.flatMap { store.provider(id: $0.providerID) }
         let models = store.availableModels(for: role)
-        let configuredProviders = store.configuredProviders
+        let providerOptions = store.providers
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Image(systemName: roleIcon(role))
@@ -258,8 +258,8 @@ struct AISettingsView: View {
                 Spacer(minLength: 0)
             }
 
-            if configuredProviders.isEmpty {
-                Text("先在上方设置提供商，才能给这一档选模型。")
+            if providerOptions.isEmpty {
+                Text("没有可用的提供商。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else {
@@ -269,14 +269,16 @@ struct AISettingsView: View {
                         .foregroundStyle(.secondary)
                         .frame(width: 48, alignment: .leading)
                     Menu {
-                        ForEach(configuredProviders) { item in
+                        ForEach(providerOptions) { item in
                             Button {
                                 store.setRoleProvider(role, providerID: item.id)
                             } label: {
                                 if choice?.providerID == item.id {
                                     Label(item.localizedDisplayName, systemImage: "checkmark")
-                                } else {
+                                } else if store.hasCredential(for: item.id) {
                                     Text(verbatim: item.localizedDisplayName)
+                                } else {
+                                    Text(verbatim: item.localizedDisplayName + " · " + InterfaceLanguage.label("未配置 key"))
                                 }
                             }
                         }

@@ -90,7 +90,7 @@ macOS 第一次仍会按「已隔离」拦一次。install.sh 会清掉隔离标
   xattr -d com.apple.quarantine ~/.local/bin/causal
 
 接到 AI 客户端（Codex / Hermes / Pi）的注册命令、以及让 AI 直接生成故事板的
-提示词示例，见仓库里的 docs/mcp.md。
+提示词示例，见仓库里的 docs/连接-MCP.md。
 TXT
 
 echo "== 打包 =="
@@ -101,11 +101,20 @@ echo "  文件：${ZIP}（$SIZE 字节）"
 echo "  sha256：$SHA"
 
 if [ "$NOTARIZE" = "1" ]; then
-  if [ -z "${NOTARY_PROFILE:-}" ]; then
-    echo "  ! 没设 NOTARY_PROFILE，跳过公证（下载后第一次运行会被 Gatekeeper 拦）"
+  # 与 release.sh 一致：钥匙串 profile 或 App Store Connect API key 二选一
+  NOTARY_ARGS=()
+  if [ -n "${NOTARY_KEY:-}" ]; then
+    : "${NOTARY_KEY_ID:?缺少 NOTARY_KEY_ID}"
+    : "${NOTARY_ISSUER:?缺少 NOTARY_ISSUER}"
+    NOTARY_ARGS+=(--key "$NOTARY_KEY" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER")
+  elif [ -n "${NOTARY_PROFILE:-}" ]; then
+    NOTARY_ARGS+=(--keychain-profile "$NOTARY_PROFILE")
+  fi
+  if [ ${#NOTARY_ARGS[@]} -eq 0 ]; then
+    echo "  ! 没设 NOTARY_PROFILE 或 NOTARY_KEY，跳过公证（下载后第一次运行会被 Gatekeeper 拦）"
   else
     echo "== 公证压缩包 =="
-    xcrun notarytool submit "$ZIP" --keychain-profile "$NOTARY_PROFILE" --wait
+    xcrun notarytool submit "$ZIP" "${NOTARY_ARGS[@]}" --wait
     echo "  说明：裸二进制无法 staple，票据由 Gatekeeper 在线核验"
   fi
 fi

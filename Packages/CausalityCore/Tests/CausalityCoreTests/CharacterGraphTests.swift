@@ -67,6 +67,34 @@ struct CharacterGraphTests {
         #expect(graph.links.contains { $0.label == "隔场因果" })
     }
 
+    @Test("同场出现本身不是关系：没有事件因果就没有线")
+    func coPresenceIsNotALink() {
+        var builder = ProjectBuilder(seed: 82, title: "同场不连线")
+        let chapter = builder.project.chapters[0].id
+        let mason = builder.addCharacter(name: "摆摊石匠")
+        let scholar = builder.addCharacter(name: "过路书生")
+        _ = builder.addNode(title: "集市", chapterID: chapter, isEntry: true, characters: [mason, scholar])
+
+        let graph = CharacterGraph.build(project: builder.finalized())
+        #expect(graph.coPresenceLinks.count == 1)
+        #expect(graph.links.isEmpty)
+        #expect(graph.kinships.isEmpty)
+        #expect(graph.nodes.first { $0.id == mason }?.linkCount == 0)
+        #expect(graph.nodes.first { $0.id == mason }?.relationCount == 0)
+    }
+
+    @Test("场景设定不算人物出场，也不参与因果")
+    func settingIsNotAnAppearance() {
+        var builder = ProjectBuilder(seed: 82, title: "设定")
+        let chapter = builder.project.chapters[0].id
+        let ahe = builder.addCharacter(name: "阿禾")
+        _ = builder.addNode(title: "设定卡", chapterID: chapter, status: .setting, characters: [ahe])
+        let graph = CharacterGraph.build(project: builder.finalized())
+        #expect(graph.nodes.first { $0.id == ahe }?.sceneCount == 0)
+        #expect(graph.nodes.first { $0.id == ahe }?.hasAppeared == false)
+        #expect(graph.links.isEmpty)
+    }
+
     @Test("同一人物跨两条线时记成自身推进")
     func countsSelfAdvance() {
         var builder = ProjectBuilder(seed: 79, title: "自身推进")
@@ -132,6 +160,25 @@ struct CharacterKinshipTests {
         #expect(graph.kinships[0].to == liang)
         #expect(graph.kinships[0].kind == .mentor)
         // 亲属线不影响因果线。
+        #expect(graph.links.isEmpty)
+    }
+
+    @Test("同伙走人物关系层，带虚线标签")
+    func allyRelation() throws {
+        var builder = ProjectBuilder(seed: 92, title: "同伙")
+        let chapter = builder.project.chapters[0].id
+        let mason = builder.addCharacter(name: "摆摊石匠")
+        let scholar = builder.addCharacter(name: "过路书生")
+        _ = builder.addNode(title: "集市", chapterID: chapter, isEntry: true, characters: [mason, scholar])
+        var project = builder.finalized()
+        try ProjectEditing.apply(
+            ProjectMutations.addRelation(.ally, from: mason, to: scholar, in: project),
+            to: &project
+        )
+        let graph = CharacterGraph.build(project: project)
+        let ally = try #require(graph.kinships.first { $0.kind == .ally })
+        #expect(ally.label == "同伙")
+        #expect(graph.nodes.first { $0.id == mason }?.relationCount == 1)
         #expect(graph.links.isEmpty)
     }
 

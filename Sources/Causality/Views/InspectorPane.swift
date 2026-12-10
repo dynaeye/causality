@@ -22,6 +22,8 @@ struct InspectorPane: View {
     @AppStorage("causal.inspector.section.edges") var edgesCollapsed = true
     @AppStorage("causal.inspector.section.notes") var notesCollapsed = true
     @AppStorage("causal.inspector.section.threads") var threadsCollapsed = true
+    @AppStorage("causal.inspector.section.ambient") var ambientCollapsed = true
+    @AppStorage("causal.inspector.section.library") var libraryCollapsed = true
 
     var node: StoryNode? {
         guard let id = session.selectedNodeID else { return nil }
@@ -46,6 +48,20 @@ struct InspectorPane: View {
                                 sceneEngine(node)
                             }
                             bodySection(node)
+                            InspectorSection(
+                                title: "旁白",
+                                hint: ambientHint(node),
+                                collapsed: $ambientCollapsed
+                            ) {
+                                ambientSection(node)
+                            }
+                            InspectorSection(
+                                title: "资料",
+                                hint: libraryHint(node),
+                                collapsed: $libraryCollapsed
+                            ) {
+                                librarySection(node)
+                            }
                             InspectorSection(
                                 title: "基础",
                                 hint: basicsHint(node),
@@ -172,7 +188,7 @@ struct InspectorPane: View {
 
     private func subtitle(_ node: StoryNode) -> String {
         var parts = [InterfaceLanguage.label(node.kind.displayName)]
-        if node.status == .idea { parts.append(InterfaceLanguage.label("灵感卡")) }
+        if node.status != .draft { parts.append(InterfaceLanguage.label(node.status.displayName)) }
         parts.append(
             String(
                 format: InterfaceLanguage.label("正文 %@"),
@@ -206,10 +222,15 @@ struct InspectorPane: View {
                 Toggle("故事入口", isOn: session.intBinding(node.id, \.isEntry))
                     .toggleStyle(.checkbox)
                 Spacer()
-                if node.status == .idea {
-                    Button("写成正式场景") { setIdea(node, false) }
+                if node.status != .draft {
+                    Button("写成正文") { setIdea(node, false) }
                         .buttonStyle(.link)
-                } else {
+                }
+                if node.status != .setting {
+                    Button("改为场景设定") { session.convertCard(node.id, to: .setting) }
+                        .buttonStyle(.link)
+                }
+                if node.status != .idea {
                     Button("退回成念头") { setIdea(node, true) }
                         .buttonStyle(.link)
                 }
@@ -219,11 +240,10 @@ struct InspectorPane: View {
 
     func bodySection(_ node: StoryNode) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("正文")
+            Text(node.status == .draft ? "正文" : "内容")
                 .font(theme.fontMin)
                 .foregroundStyle(.secondary)
-            TextDraftEditor(session: session, field: .nodeBody(node.id))
-                .font(theme.fontBody)
+            TextDraftEditor(session: session, field: .nodeBody(node.id), fontSize: Theme.bodySize)
                 .frame(minHeight: 150)
                 .padding(4)
                 .background(.quaternary.opacity(0.35), in: RoundedRectangle(cornerRadius: 6))
@@ -241,7 +261,7 @@ struct InspectorPane: View {
                     .progressViewStyle(.linear)
                     .tint(theme.accent)
                     .frame(width: 84)
-                Text(String(format: InterfaceLanguage.label("目标 %@"), WordCountText.text(target)))
+                Text("目标 \(WordCountText.text(target))")
             }
             Spacer(minLength: 0)
         }
@@ -385,7 +405,7 @@ struct AddEdgeSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(String(format: InterfaceLanguage.label("从「%@」出发"), source.title))
+            Text("从「\(source.title)」出发")
                 .font(theme.fontCardTitle)
 
             Picker("目标场景", selection: $targetID) {

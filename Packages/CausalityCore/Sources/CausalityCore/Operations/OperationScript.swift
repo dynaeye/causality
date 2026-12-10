@@ -43,6 +43,7 @@ public enum ScriptOp: Sendable, Equatable {
 
     case addChapter(title: String, summary: String?)
     case updateChapter(chapter: String, title: String?, summary: String?)
+    case moveChapter(chapter: String, index: Int)
     case deleteChapter(chapter: String)
 
     case addCard(CardDraft)
@@ -68,6 +69,237 @@ public enum ScriptOp: Sendable, Equatable {
     case attachSetting(setting: String, card: String)
     case detachSetting(setting: String, card: String)
     case deleteSetting(setting: String)
+
+    case addLibraryEntry(LibraryDraft)
+    case updateLibraryEntry(entry: String, patch: LibraryPatch)
+    case deleteLibraryEntry(entry: String)
+    case adjustLibraryValue(entry: String, delta: Double)
+
+    case addAmbient(card: String, draft: AmbientDraft)
+    case updateAmbient(ambient: String, patch: AmbientPatch)
+    case deleteAmbient(ambient: String)
+
+    case addThread(name: String, kind: ThreadKind, summary: String?, notes: String?)
+    case updateThread(thread: String, name: String?, kind: ThreadKind?, summary: String?, notes: String?)
+    case deleteThread(thread: String)
+    case addThreadEntry(thread: String, card: String, role: ThreadRole, text: String?)
+    case removeThreadEntry(thread: String, card: String, role: ThreadRole)
+
+    case setProtagonist(character: String)
+
+    case addCategory(kind: LibraryKind, name: String, summary: String?)
+    case updateCategory(category: String, name: String?, summary: String?)
+    case deleteCategory(category: String)
+    case addRecipe(kind: LibraryKind, inputs: [RecipeRefDraft], output: RecipeRefDraft, note: String?)
+    case updateRecipe(recipe: String, inputs: [RecipeRefDraft]?, output: RecipeRefDraft?, note: String?, enabled: Bool?)
+    case deleteRecipe(recipe: String)
+}
+
+/// 配方一头的文字写法：写条目名或分类名，最后按 category/entry 解析成 UUID。
+public struct RecipeRefDraft: Sendable, Equatable, Decodable {
+    public var refKind: RecipeRefKind
+    public var name: String
+    public var count: Int
+
+    public init(refKind: RecipeRefKind = .entry, name: String, count: Int = 1) {
+        self.refKind = refKind
+        self.name = name
+        self.count = count
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case refKind, name, count, entry, category
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        if let raw = try container.decodeIfPresent(String.self, forKey: .refKind),
+           let kind = RecipeRefKind(rawValue: raw) {
+            refKind = kind
+        } else {
+            refKind = .entry
+        }
+        if let value = try container.decodeIfPresent(String.self, forKey: .entry) {
+            name = value
+            refKind = .entry
+        } else if let value = try container.decodeIfPresent(String.self, forKey: .category) {
+            name = value
+            refKind = .category
+        } else {
+            name = try container.decode(String.self, forKey: .name)
+        }
+        count = max(1, try container.decodeIfPresent(Int.self, forKey: .count) ?? 1)
+    }
+}
+
+/// 新建资料的字段。属性与技能必须写 owners；scenes 只对物品有效。
+public struct LibraryDraft: Sendable, Equatable {
+    public var kind: LibraryKind
+    public var name: String
+    public var summary: String
+    public var detail: String
+    public var tags: [String]
+    public var categories: [String]
+    public var owners: [String]
+    public var scenes: [String]
+    public var value: Double?
+    public var maxValue: Double?
+
+    public init(
+        kind: LibraryKind,
+        name: String,
+        summary: String = "",
+        detail: String = "",
+        tags: [String] = [],
+        categories: [String] = [],
+        owners: [String] = [],
+        scenes: [String] = [],
+        value: Double? = nil,
+        maxValue: Double? = nil
+    ) {
+        self.kind = kind
+        self.name = name
+        self.summary = summary
+        self.detail = detail
+        self.tags = tags
+        self.categories = categories
+        self.owners = owners
+        self.scenes = scenes
+        self.value = value
+        self.maxValue = maxValue
+    }
+}
+
+/// 改资料：写到的字段才改，owners / scenes 是整表替换。
+public struct LibraryPatch: Sendable, Equatable {
+    public var name: String?
+    public var summary: String?
+    public var detail: String?
+    public var tags: [String]?
+    public var categories: [String]?
+    public var owners: [String]?
+    public var scenes: [String]?
+    public var value: Double?
+    public var maxValue: Double?
+
+    public init(
+        name: String? = nil,
+        summary: String? = nil,
+        detail: String? = nil,
+        tags: [String]? = nil,
+        categories: [String]? = nil,
+        owners: [String]? = nil,
+        scenes: [String]? = nil,
+        value: Double? = nil,
+        maxValue: Double? = nil
+    ) {
+        self.name = name
+        self.summary = summary
+        self.detail = detail
+        self.tags = tags
+        self.categories = categories
+        self.owners = owners
+        self.scenes = scenes
+        self.value = value
+        self.maxValue = maxValue
+    }
+
+    public var isEmpty: Bool {
+        name == nil && summary == nil && detail == nil && tags == nil && categories == nil
+            && owners == nil && scenes == nil && value == nil && maxValue == nil
+    }
+}
+
+public struct AmbientConditionDraft: Sendable, Equatable, Decodable {
+    public var dimension: AmbientDimension
+    public var value: String
+
+    public init(dimension: AmbientDimension, value: String = "") {
+        self.dimension = dimension
+        self.value = value
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case dimension, value
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let raw = try container.decode(String.self, forKey: .dimension)
+        guard let dimension = AmbientDimension(rawValue: raw) else {
+            throw DecodingError.dataCorruptedError(
+                forKey: .dimension,
+                in: container,
+                debugDescription: "不认识的维度：\(raw)"
+            )
+        }
+        self.dimension = dimension
+        value = try container.decodeIfPresent(String.self, forKey: .value) ?? ""
+    }
+}
+
+public struct AmbientDraft: Sendable, Equatable {
+    public var card: String
+    public var kind: AmbientKind
+    public var speaker: String?
+    public var label: String?
+    public var text: String
+    public var conditions: [AmbientConditionDraft]
+    public var weight: Int
+    public var enabled: Bool
+
+    public init(
+        card: String,
+        kind: AmbientKind = .narration,
+        speaker: String? = nil,
+        label: String? = nil,
+        text: String = "",
+        conditions: [AmbientConditionDraft] = [],
+        weight: Int = 0,
+        enabled: Bool = true
+    ) {
+        self.card = card
+        self.kind = kind
+        self.speaker = speaker
+        self.label = label
+        self.text = text
+        self.conditions = conditions
+        self.weight = weight
+        self.enabled = enabled
+    }
+}
+
+public struct AmbientPatch: Sendable, Equatable {
+    public var kind: AmbientKind?
+    public var speaker: String?
+    public var label: String?
+    public var text: String?
+    public var conditions: [AmbientConditionDraft]?
+    public var weight: Int?
+    public var enabled: Bool?
+
+    public init(
+        kind: AmbientKind? = nil,
+        speaker: String? = nil,
+        label: String? = nil,
+        text: String? = nil,
+        conditions: [AmbientConditionDraft]? = nil,
+        weight: Int? = nil,
+        enabled: Bool? = nil
+    ) {
+        self.kind = kind
+        self.speaker = speaker
+        self.label = label
+        self.text = text
+        self.conditions = conditions
+        self.weight = weight
+        self.enabled = enabled
+    }
+
+    public var isEmpty: Bool {
+        kind == nil && speaker == nil && label == nil && text == nil
+            && conditions == nil && weight == nil && enabled == nil
+    }
 }
 
 public struct CardDraft: Sendable, Equatable {
@@ -166,6 +398,9 @@ extension ScriptOp: Decodable {
         case chapter, card, after, index, isEntry, kind, status, condition, label, mainline, columns
         case from, to, edge, character, place, setting, confirmed, locked
         case characters, places, settings, annotation
+        case entry, owners, scenes, value, maxValue, delta, tags, detail
+        case ambient, thread, role, conditions, speaker, weight, enabled
+        case category, recipe, inputs, output, refKind, note, categories
     }
 
     /// 读字段的小工具，省掉每处 try? / ?? 的噪音。
@@ -189,10 +424,26 @@ extension ScriptOp: Decodable {
             try? container.decodeIfPresent([String].self, forKey: key)
         }
 
+        func double(_ key: CodingKeys) -> Double? {
+            try? container.decodeIfPresent(Double.self, forKey: key)
+        }
+
+        func conditions() -> [AmbientConditionDraft]? {
+            try? container.decodeIfPresent([AmbientConditionDraft].self, forKey: .conditions)
+        }
+
+        func recipeRefs(_ key: CodingKeys) -> [RecipeRefDraft]? {
+            try? container.decodeIfPresent([RecipeRefDraft].self, forKey: key)
+        }
+
+        func recipeRef(_ key: CodingKeys) -> RecipeRefDraft? {
+            try? container.decodeIfPresent(RecipeRefDraft.self, forKey: key)
+        }
+
         func require(_ key: CodingKeys) throws -> String {
             guard let value = text(key), !value.isEmpty else {
                 throw DecodingError.dataCorruptedError(
-                    forKey: key, in: container, debugDescription: CoreText.format("%@ 缺少 %@", tag, key.rawValue)
+                    forKey: key, in: container, debugDescription: "\(tag) 缺少 \(key.rawValue)"
                 )
             }
             return value
@@ -209,8 +460,13 @@ extension ScriptOp: Decodable {
         if let op = try Self.decodeEdges(tag, reader) { self = op; return }
         if let op = try Self.decodeEntities(tag, reader) { self = op; return }
         if let op = try Self.decodeSettings(tag, reader) { self = op; return }
+        if let op = try Self.decodeLibrary(tag, reader) { self = op; return }
+        if let op = try Self.decodeAmbient(tag, reader) { self = op; return }
+        if let op = try Self.decodeThreads(tag, reader) { self = op; return }
+        if let op = try Self.decodeProtagonist(tag, reader) { self = op; return }
+        if let op = try Self.decodeLibraryGraph(tag, reader) { self = op; return }
         throw DecodingError.dataCorruptedError(
-            forKey: .op, in: container, debugDescription: CoreText.format("不认识的 op：%@", tag)
+            forKey: .op, in: container, debugDescription: "不认识的 op：\(tag)"
         )
     }
 
@@ -224,6 +480,11 @@ extension ScriptOp: Decodable {
             return .addChapter(title: try reader.require(.title), summary: reader.text(.summary))
         case "updateChapter":
             return .updateChapter(chapter: try reader.require(.chapter), title: reader.text(.title), summary: reader.text(.summary))
+        case "moveChapter":
+            guard let index = reader.int(.index) else {
+                throw DecodingError.dataCorruptedError(forKey: .index, in: reader.container, debugDescription: "moveChapter 需要 index（从 0 开始）")
+            }
+            return .moveChapter(chapter: try reader.require(.chapter), index: index)
         case "deleteChapter":
             return .deleteChapter(chapter: try reader.require(.chapter))
         default:
@@ -314,7 +575,7 @@ extension ScriptOp: Decodable {
         case "addRelation":
             guard let kind = reader.text(.kind).flatMap(RelationKind.init(rawValue:)) else {
                 throw DecodingError.dataCorruptedError(
-                    forKey: .kind, in: reader.container, debugDescription: CoreText.text("addRelation 需要 kind")
+                    forKey: .kind, in: reader.container, debugDescription: "addRelation 需要 kind"
                 )
             }
             return .addRelation(from: try reader.require(.from), to: try reader.require(.to), kind: kind)
@@ -355,12 +616,185 @@ extension ScriptOp: Decodable {
         }
     }
 
+    private static func decodeLibrary(_ tag: String, _ reader: Reader) throws -> ScriptOp? {
+        switch tag {
+        case "addLibraryEntry":
+            guard let raw = reader.text(.kind), let kind = LibraryKind(rawValue: raw) else {
+                throw DecodingError.dataCorruptedError(
+                    forKey: .kind, in: reader.container, debugDescription: "addLibraryEntry 需要 kind：item / skill / attribute"
+                )
+            }
+            return .addLibraryEntry(LibraryDraft(
+                kind: kind,
+                name: try reader.require(.name),
+                summary: reader.text(.summary) ?? "",
+                detail: reader.text(.detail) ?? "",
+                tags: reader.strings(.tags) ?? [],
+                categories: reader.strings(.categories) ?? [],
+                owners: reader.strings(.owners) ?? [],
+                scenes: reader.strings(.scenes) ?? [],
+                value: reader.double(.value),
+                maxValue: reader.double(.maxValue)
+            ))
+        case "updateLibraryEntry":
+            return .updateLibraryEntry(entry: try reader.require(.entry), patch: LibraryPatch(
+                name: reader.text(.name),
+                summary: reader.text(.summary),
+                detail: reader.text(.detail),
+                tags: reader.strings(.tags),
+                categories: reader.strings(.categories),
+                owners: reader.strings(.owners),
+                scenes: reader.strings(.scenes),
+                value: reader.double(.value),
+                maxValue: reader.double(.maxValue)
+            ))
+        case "deleteLibraryEntry":
+            return .deleteLibraryEntry(entry: try reader.require(.entry))
+        case "adjustLibraryValue":
+            guard let delta = reader.double(.delta) else {
+                throw DecodingError.dataCorruptedError(
+                    forKey: .delta, in: reader.container, debugDescription: "adjustLibraryValue 需要 delta"
+                )
+            }
+            return .adjustLibraryValue(entry: try reader.require(.entry), delta: delta)
+        default:
+            return nil
+        }
+    }
+
+    private static func decodeAmbient(_ tag: String, _ reader: Reader) throws -> ScriptOp? {
+        switch tag {
+        case "addAmbient":
+            return .addAmbient(card: try reader.require(.card), draft: AmbientDraft(
+                card: try reader.require(.card),
+                kind: reader.text(.kind).flatMap(AmbientKind.init(rawValue:)) ?? .narration,
+                speaker: reader.text(.speaker),
+                label: reader.text(.label),
+                text: reader.text(.text) ?? "",
+                conditions: reader.conditions() ?? [],
+                weight: reader.int(.weight) ?? 0,
+                enabled: reader.bool(.enabled) ?? true
+            ))
+        case "updateAmbient":
+            return .updateAmbient(ambient: try reader.require(.ambient), patch: AmbientPatch(
+                kind: reader.text(.kind).flatMap(AmbientKind.init(rawValue:)),
+                speaker: reader.text(.speaker),
+                label: reader.text(.label),
+                text: reader.text(.text),
+                conditions: reader.conditions(),
+                weight: reader.int(.weight),
+                enabled: reader.bool(.enabled)
+            ))
+        case "deleteAmbient":
+            return .deleteAmbient(ambient: try reader.require(.ambient))
+        default:
+            return nil
+        }
+    }
+
+    private static func decodeThreads(_ tag: String, _ reader: Reader) throws -> ScriptOp? {
+        switch tag {
+        case "addThread":
+            return .addThread(
+                name: try reader.require(.name),
+                kind: reader.text(.kind).flatMap(ThreadKind.init(rawValue:)) ?? .foreshadow,
+                summary: reader.text(.summary),
+                notes: reader.text(.notes)
+            )
+        case "updateThread":
+            return .updateThread(
+                thread: try reader.require(.thread),
+                name: reader.text(.name),
+                kind: reader.text(.kind).flatMap(ThreadKind.init(rawValue:)),
+                summary: reader.text(.summary),
+                notes: reader.text(.notes)
+            )
+        case "deleteThread":
+            return .deleteThread(thread: try reader.require(.thread))
+        case "addThreadEntry":
+            guard let raw = reader.text(.role), let role = ThreadRole(rawValue: raw) else {
+                throw DecodingError.dataCorruptedError(
+                    forKey: .role, in: reader.container, debugDescription: "addThreadEntry 需要 role：plant / reinforce / payoff / subvert"
+                )
+            }
+            return .addThreadEntry(
+                thread: try reader.require(.thread),
+                card: try reader.require(.card),
+                role: role,
+                text: reader.text(.text)
+            )
+        case "removeThreadEntry":
+            guard let raw = reader.text(.role), let role = ThreadRole(rawValue: raw) else {
+                throw DecodingError.dataCorruptedError(
+                    forKey: .role, in: reader.container, debugDescription: "removeThreadEntry 需要 role"
+                )
+            }
+            return .removeThreadEntry(
+                thread: try reader.require(.thread),
+                card: try reader.require(.card),
+                role: role
+            )
+        default:
+            return nil
+        }
+    }
+
+    private static func decodeProtagonist(_ tag: String, _ reader: Reader) throws -> ScriptOp? {
+        guard tag == "setProtagonist" else { return nil }
+        return .setProtagonist(character: try reader.require(.character))
+    }
+
+    private static func decodeLibraryGraph(_ tag: String, _ reader: Reader) throws -> ScriptOp? {
+        switch tag {
+        case "addCategory":
+            return .addCategory(
+                kind: reader.text(.kind).flatMap(LibraryKind.init(rawValue:)) ?? .item,
+                name: try reader.require(.name),
+                summary: reader.text(.summary)
+            )
+        case "updateCategory":
+            return .updateCategory(
+                category: try reader.require(.category),
+                name: reader.text(.name),
+                summary: reader.text(.summary)
+            )
+        case "deleteCategory":
+            return .deleteCategory(category: try reader.require(.category))
+        case "addRecipe", "addLibraryRelation":
+            guard let output = reader.recipeRef(.output) else {
+                throw DecodingError.dataCorruptedError(forKey: .output, in: reader.container, debugDescription: "\(tag) 需要 output")
+            }
+            guard let inputs = reader.recipeRefs(.inputs), !inputs.isEmpty else {
+                throw DecodingError.dataCorruptedError(forKey: .inputs, in: reader.container, debugDescription: "\(tag) 需要 inputs")
+            }
+            return .addRecipe(
+                kind: reader.text(.kind).flatMap(LibraryKind.init(rawValue:)) ?? .item,
+                inputs: inputs,
+                output: output,
+                note: reader.text(.note)
+            )
+        case "updateRecipe", "updateLibraryRelation":
+            return .updateRecipe(
+                recipe: try reader.require(.recipe),
+                inputs: reader.recipeRefs(.inputs),
+                output: reader.recipeRef(.output),
+                note: reader.text(.note),
+                enabled: reader.bool(.enabled)
+            )
+        case "deleteRecipe", "deleteLibraryRelation":
+            return .deleteRecipe(recipe: try reader.require(.recipe))
+        default:
+            return nil
+        }
+    }
+
     public var name: String {
         switch self {
         case .updateHeader: "updateHeader"
         case .arrangeCanvas: "arrangeCanvas"
         case .addChapter: "addChapter"
         case .updateChapter: "updateChapter"
+        case .moveChapter: "moveChapter"
         case .deleteChapter: "deleteChapter"
         case .addCard: "addCard"
         case .updateCard: "updateCard"
@@ -381,6 +815,25 @@ extension ScriptOp: Decodable {
         case .attachSetting: "attachSetting"
         case .detachSetting: "detachSetting"
         case .deleteSetting: "deleteSetting"
+        case .addLibraryEntry: "addLibraryEntry"
+        case .updateLibraryEntry: "updateLibraryEntry"
+        case .deleteLibraryEntry: "deleteLibraryEntry"
+        case .adjustLibraryValue: "adjustLibraryValue"
+        case .addAmbient: "addAmbient"
+        case .updateAmbient: "updateAmbient"
+        case .deleteAmbient: "deleteAmbient"
+        case .addThread: "addThread"
+        case .updateThread: "updateThread"
+        case .deleteThread: "deleteThread"
+        case .addThreadEntry: "addThreadEntry"
+        case .removeThreadEntry: "removeThreadEntry"
+        case .setProtagonist: "setProtagonist"
+        case .addCategory: "addCategory"
+        case .updateCategory: "updateCategory"
+        case .deleteCategory: "deleteCategory"
+        case .addRecipe: "addRecipe"
+        case .updateRecipe: "updateRecipe"
+        case .deleteRecipe: "deleteRecipe"
         }
     }
 }

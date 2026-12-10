@@ -151,9 +151,10 @@ final class AISettingsStore {
         providers.filter { hasCredential(for: $0.id) }
     }
 
+    /// 只清理已删除的服务。暂时读不到 key、换签名读不到钥匙串，都不该把作者选好的角色清空。
     func pruneUnconfiguredRoles() {
-        let configured = Set(configuredProviders.map(\.id))
-        let next = roleChoices.filter { configured.contains($0.value.providerID) }
+        let known = Set(providers.map(\.id))
+        let next = roleChoices.filter { known.contains($0.value.providerID) }
         guard next != roleChoices else { return }
         roleChoices = next
         saveRoleChoices()
@@ -346,7 +347,7 @@ final class AISettingsStore {
         }
         let id = "custom-\(UUID().uuidString)"
         let displayName = name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            ? InterfaceLanguage.label("自定义服务")
+            ? "自定义服务"
             : name.trimmingCharacters(in: .whitespacesAndNewlines)
         let stored = StoredCustomProvider(
             id: id,

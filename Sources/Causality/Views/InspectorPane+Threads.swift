@@ -19,16 +19,18 @@ extension InspectorPane {
                             .font(theme.fontMin)
                             .foregroundStyle(theme.textSecondary)
                         Spacer()
-                        Menu("把本场记为…") {
+                        Menu {
                             ForEach(ThreadRole.allCases, id: \.self) { role in
                                 Button(LocalizedStringKey(role.displayName)) {
                                     session.addThreadEntry(thread.id, nodeID: node.id, role: role)
                                 }
                             }
+                        } label: {
+                            Label("把本场记为…", systemImage: "plus")
+                                .font(theme.fontMin)
                         }
                         .menuStyle(.borderlessButton)
                         .fixedSize()
-                        .font(theme.fontMin)
                     }
 
                     ForEach(session.entries(of: thread, at: node.id)) { entry in
@@ -59,7 +61,7 @@ extension InspectorPane {
 
     func threadHint(_ node: StoryNode) -> String {
         let names = session.threads(at: node.id).map(\.name)
-        return names.isEmpty ? InterfaceLanguage.label("未挂线索") : names.joined(separator: InterfaceLanguage.listSeparator)
+        return names.isEmpty ? "未挂线索" : names.joined(separator: "、")
     }
 
     private func entryTextBinding(thread: StoryThread, entry: ThreadEntry) -> Binding<String> {

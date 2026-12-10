@@ -19,7 +19,10 @@ public struct AlternateGroup: Identifiable, Sendable, Equatable {
 public enum AlternateGroups {
     /// 一章里的所有并列组。当前只处理一层：组内再分叉不另开组。
     public static func compute(chapter: Chapter, project: StoryProject) -> [AlternateGroup] {
-        let index = project.makeIndex()
+        compute(chapter: chapter, project: project, index: project.makeIndex())
+    }
+
+    public static func compute(chapter: Chapter, project: StoryProject, index: ProjectIndex) -> [AlternateGroup] {
         var ordered: [NodeID] = []
         var seen: Set<NodeID> = []
         for id in chapter.order {

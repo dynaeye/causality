@@ -102,6 +102,12 @@ struct StoryboardCardView: View {
                     .padding(.horizontal, 4)
                     .background(theme.warning.opacity(0.18), in: Capsule())
                     .foregroundStyle(theme.warning)
+            } else if node.status == .setting {
+                Text("场景设定")
+                    .font(theme.fontMin)
+                    .padding(.horizontal, 4)
+                    .background(theme.accent.opacity(0.16), in: Capsule())
+                    .foregroundStyle(theme.accent)
             } else if node.kind != .event {
                 KindBadge(kind: node.kind)
             }
@@ -177,14 +183,27 @@ struct StoryboardCardView: View {
     @ViewBuilder
     private var menu: some View {
         if node.status == .idea {
-            Button("写成正式场景") {
+            Button("写成正文") {
                 session.convertCard(node.id, to: .draft)
+            }
+            Button("改为场景设定") {
+                session.convertCard(node.id, to: .setting)
+            }
+        } else if node.status == .setting {
+            Button("写成正文") {
+                session.convertCard(node.id, to: .draft)
+            }
+            Button("退回成念头") {
+                session.convertCard(node.id, to: .idea)
             }
         } else {
             // 选中之后进写作模式；enterWriting 会落在这一场，不用再找一遍。
             Button("写正文") {
                 session.selectedNodeID = node.id
                 session.enterWriting()
+            }
+            Button("改为场景设定") {
+                session.convertCard(node.id, to: .setting)
             }
             Button("退回成念头") {
                 session.convertCard(node.id, to: .idea)
@@ -227,7 +246,7 @@ struct StoryboardCardView: View {
             guard let project = session.project else { return }
             session.apply(
                 ProjectMutations.setEntry(node.id, isEntry: !node.isEntry, in: project),
-                name: InterfaceLanguage.label("设置入口")
+                name: "设置入口"
             )
         }
         Button("选择配图…") {
@@ -236,7 +255,7 @@ struct StoryboardCardView: View {
         Divider()
         Button("删除这张卡", role: .destructive) {
             guard let project = session.project else { return }
-            session.apply(ProjectMutations.deleteNode(node.id, in: project), name: InterfaceLanguage.label("删除卡片"))
+            session.apply(ProjectMutations.deleteNode(node.id, in: project), name: "删除卡片")
             if session.selectedNodeID == node.id {
                 session.selectedNodeID = nil
             }

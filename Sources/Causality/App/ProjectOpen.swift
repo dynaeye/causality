@@ -34,6 +34,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // 窗口默认尺寸可能比屏幕还高（比如 16:9 的小本），底部会被屏幕切掉，
         // 详情面板最后几段就永远看不到。建好后按可见区收一次，换屏幕也再收一次。
         DispatchQueue.main.async { Self.fitWindowsToVisibleScreen() }
+        // 状态恢复发生在启动之后；再补一次，别让上次接的副屏坐标把窗口留在屏幕外。
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { Self.fitWindowsToVisibleScreen() }
         observers.append(NotificationCenter.default.addObserver(
             forName: NSApplication.didChangeScreenParametersNotification,
             object: nil,
@@ -45,7 +47,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private static func fitWindowsToVisibleScreen() {
         for window in NSApp.windows where window.isVisible && window.styleMask.contains(.titled) {
-            guard let screen = window.screen ?? NSScreen.main else { continue }
+            // 副屏拔掉后 window.screen 仍可能是那块不存在的屏幕；
+            // 只在窗口真的落在某块屏的可用区里时信它，否则回主屏。
+            let screen = NSScreen.screens.first { $0.visibleFrame.intersects(window.frame) }
+                ?? NSScreen.main
+            guard let screen else { continue }
             let visible = screen.visibleFrame
             var frame = window.frame
             frame.size.width = min(frame.width, visible.width)

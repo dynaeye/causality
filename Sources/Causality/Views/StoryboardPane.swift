@@ -17,6 +17,11 @@ struct StoryboardPane: View {
     @State private var columnFrames: [ChapterID: CGRect] = [:]
     @State private var draftTitle: String = ""
     @State private var chapterPendingDelete: Chapter?
+    @State private var renamingChapter: ChapterID?
+    @State private var chapterTitleDraft = ""
+    @State private var draggingChapter: ChapterID?
+    @State private var chapterDropIndex: Int?
+    @FocusState private var chapterTitleFocused: Bool
     /// 拖动空白处平移：记下按下时的滚动位置，拖动量按差量换算。
     @State private var scrollPosition = ScrollPosition(idType: Never.self)
     @State private var panAnchor: CGPoint?
@@ -62,7 +67,9 @@ struct StoryboardPane: View {
                 guard let chapterID = session.focusedChapterID else { return }
                 try? await Task.sleep(for: .milliseconds(60))
                 withAnimation(.easeInOut(duration: 0.18)) {
-                    scrollPosition.scrollTo(id: chapterID, anchor: .leading)
+                    // 只想要「横向对准这一章」，纵向必须留在顶部。
+                    // UnitPoint.leading 的纵向是 0.5，会把列滚到屏幕中间，看起来像自动下滑。
+                    scrollPosition.scrollTo(id: chapterID, anchor: UnitPoint(x: 0, y: 0))
                 }
             }
         .background(theme.background)
@@ -94,12 +101,12 @@ struct StoryboardPane: View {
             Button("删除", role: .destructive) {
                 chapterPendingDelete = nil
                 guard let project = session.project else { return }
-                session.apply(ProjectMutations.deleteChapter(chapter.id, in: project), name: InterfaceLanguage.label("删除章节"))
+                session.apply(ProjectMutations.deleteChapter(chapter.id, in: project), name: "删除章节")
             }
             Button("取消", role: .cancel) { chapterPendingDelete = nil }
         } message: { chapter in
             let count = session.cards(in: chapter.id).count
-            Text(String(format: InterfaceLanguage.label("「%@」和里面的 %lld 张卡会一起删除，可以撤销。"), chapter.title, count))
+            Text("「\(chapter.title)」和里面的 \(count) 张卡会一起删除，可以撤销。")
         }
     }
 
@@ -108,7 +115,7 @@ struct StoryboardPane: View {
     private func column(for chapter: Chapter) -> some View {
         let chapterIndex = (session.project?.chapters.firstIndex(where: { $0.id == chapter.id }) ?? 0) + 1
         let cards = session.cards(in: chapter.id)
-        let groups = session.project.map { AlternateGroups.compute(chapter: chapter, project: $0) } ?? []
+        let groups = session.alternateGroups(in: chapter)
         let forkGroups = Dictionary(uniqueKeysWithValues: groups.map { ($0.forkNodeID, $0) })
         let collapsed = groups.filter { session.collapsedAlternateGroups.contains($0.forkNodeID) }
         let hidden = Set(collapsed.flatMap(\.memberNodeIDs))
@@ -162,8 +169,14 @@ struct StoryboardPane: View {
         .background(theme.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(theme.border, lineWidth: 1)
+                .strokeBorder(
+                    draggingChapter != nil && draggingChapter != chapter.id && chapterDropIndex == chapterIndex - 1
+                        ? theme.accent
+                        : theme.border,
+                    lineWidth: draggingChapter != nil && draggingChapter != chapter.id && chapterDropIndex == chapterIndex - 1 ? 2 : 1
+                )
         }
+        .opacity(draggingChapter == chapter.id ? 0.55 : 1)
         .overlay(alignment: .topTrailing) {
             crossChapterBadges(for: chapter)
                 .padding(.top, 42)
@@ -200,10 +213,10 @@ struct StoryboardPane: View {
                         }
                     }
                     .buttonStyle(.plain)
-                    .help(String(format: InterfaceLanguage.label("跨章出口：%@ → %@"), exit.from.title, exit.to.title))
+                    .help("跨章出口：\(exit.from.title) → \(exit.to.title)")
                 }
                 if exits.count > 3 {
-                    Text(String(format: InterfaceLanguage.label("+%lld 条跨章"), exits.count - 3))
+                    Text("+\(exits.count - 3) 条跨章")
                         .font(.system(size: 9))
                         .foregroundStyle(theme.textTertiary)
                 }
@@ -233,7 +246,7 @@ struct StoryboardPane: View {
                 id: edge.id.rawValue.uuidString,
                 from: from,
                 to: to,
-                chapterTitle: project.chapter(targetChapter)?.title ?? InterfaceLanguage.label("另一章")
+                chapterTitle: project.chapter(targetChapter)?.title ?? "另一章"
             ))
         }
         return exits
@@ -241,6 +254,13 @@ struct StoryboardPane: View {
 
     private func header(chapter: Chapter, index: Int, count: Int) -> some View {
         HStack(alignment: .top, spacing: 8) {
+            Image(systemName: "line.3.horizontal")
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(theme.textTertiary)
+                .padding(.top, 3)
+                .contentShape(Rectangle())
+                .help("拖动调整章节顺序")
+                .gesture(chapterDrag(chapter))
             Text("\(index)")
                 .font(.system(size: 14, weight: .semibold, design: .rounded))
                 .foregroundStyle(theme.textSecondary)
@@ -248,25 +268,58 @@ struct StoryboardPane: View {
                 .background(theme.border.opacity(0.5), in: RoundedRectangle(cornerRadius: 5))
             // 章节标题允许两行，统计行单独占一行，列宽 336 pt 下英文也不会截断。
             VStack(alignment: .leading, spacing: 2) {
-                Text(chapter.title)
-                    .font(theme.fontCardTitle)
-                    .foregroundStyle(theme.textPrimary)
-                    .lineLimit(2)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(String(format: InterfaceLanguage.label("%lld 张 · %@"), count, WordCountText.text(session.wordCounts.count(of: chapter.id))))
+                if renamingChapter == chapter.id {
+                    HStack(spacing: 4) {
+                        TextField("章节名", text: $chapterTitleDraft)
+                            .textFieldStyle(.roundedBorder)
+                            .font(theme.fontCardTitle)
+                            .focused($chapterTitleFocused)
+                            .onAppear { chapterTitleFocused = true }
+                            .onSubmit { commitChapterRename(chapter.id) }
+                            .onExitCommand { renamingChapter = nil }
+                        Button {
+                            commitChapterRename(chapter.id)
+                        } label: {
+                            Image(systemName: "checkmark")
+                        }
+                        .buttonStyle(.borderless)
+                        .disabled(chapterTitleDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    }
+                } else {
+                    Text(chapter.title)
+                        .font(theme.fontCardTitle)
+                        .foregroundStyle(theme.textPrimary)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .onTapGesture {
+                            renamingChapter = chapter.id
+                            chapterTitleDraft = chapter.title
+                        }
+                        .help("点一下改章节名")
+                }
+                Text("\(count) 张 · \(WordCountText.text(session.wordCounts.count(of: chapter.id)))")
                     .font(theme.fontMin)
                     .foregroundStyle(theme.textTertiary)
                     .lineLimit(1)
-                    .help("卡数含灵感卡；字数只算正式场景。")
+                    .help("卡数含灵感卡与场景设定；字数只算正式场景。")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             Menu {
+                Button("重命名本章") {
+                    renamingChapter = chapter.id
+                    chapterTitleDraft = chapter.title
+                }
                 Button("在末尾插一张卡") {
                     session.setInsertion(
                         CardInsertionPoint(chapterID: chapter.id, index: count, anchorNodeID: count > 0 ? session.cards(in: chapter.id).last?.id : nil)
                     )
                 }
                 Button("新建章节") { session.addChapter() }
+                Divider()
+                Button("左移一章") { moveChapter(chapter, by: -1) }
+                    .disabled(index <= 1)
+                Button("右移一章") { moveChapter(chapter, by: 1) }
+                    .disabled(index >= (session.project?.chapters.count ?? 1))
                 Divider()
                 Button("删除本章", role: .destructive) {
                     chapterPendingDelete = chapter
@@ -286,6 +339,47 @@ struct StoryboardPane: View {
                 .fill(theme.border)
                 .frame(height: 1)
         }
+    }
+
+    private func commitChapterRename(_ id: ChapterID) {
+        session.renameChapter(id, title: chapterTitleDraft)
+        renamingChapter = nil
+    }
+
+    private func moveChapter(_ chapter: Chapter, by delta: Int) {
+        guard let project = session.project,
+              let current = project.chapters.firstIndex(where: { $0.id == chapter.id }) else { return }
+        session.moveChapter(chapter.id, to: current + delta)
+    }
+
+    private func chapterDrag(_ chapter: Chapter) -> some Gesture {
+        DragGesture(minimumDistance: 3, coordinateSpace: .named("storyboard"))
+            .onChanged { value in
+                if draggingChapter != chapter.id {
+                    draggingChapter = chapter.id
+                    session.insertion = nil
+                    editingGap = nil
+                }
+                chapterDropIndex = chapterDropIndex(at: value.location.x)
+            }
+            .onEnded { value in
+                let target = chapterDropIndex(at: value.location.x)
+                draggingChapter = nil
+                chapterDropIndex = nil
+                session.moveChapter(chapter.id, to: target)
+            }
+    }
+
+    /// 光标落在哪两列之间。用每列的中线判断「插到这一章前面」。
+    private func chapterDropIndex(at x: CGFloat) -> Int {
+        let chapters = session.project?.chapters ?? []
+        guard !chapters.isEmpty else { return 0 }
+        for (index, chapter) in chapters.enumerated() {
+            if let frame = columnFrames[chapter.id], x < frame.midX {
+                return index
+            }
+        }
+        return chapters.count - 1
     }
 
     // MARK: 卡片与缝隙
@@ -315,7 +409,7 @@ struct StoryboardPane: View {
                             .frame(width: 16, height: 16)
                             .background(branchColor(member.1), in: Circle())
                             .offset(x: -8, y: -8)
-                            .help(String(format: InterfaceLanguage.label("第 %lld 条分支"), member.1 + 1))
+                            .help("第 \(member.1 + 1) 条分支")
                     }
                     if closeGroup != nil {
                         Image(systemName: "diamond.fill")
@@ -373,7 +467,7 @@ struct StoryboardPane: View {
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: "rectangle.split.2x1")
-                Text(String(format: InterfaceLanguage.label("选项 %lld · %@"), group.branchCount, titles))
+                Text("选项 \(group.branchCount) · \(titles)")
                     .lineLimit(1)
                 Spacer()
                 Text("展开")

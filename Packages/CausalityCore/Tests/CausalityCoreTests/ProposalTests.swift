@@ -84,6 +84,47 @@ struct ProposalTests {
     // MARK: 过时与冲突
 
     @MainActor
+    @Test("采纳已审提案只替换提案字段，同一卡片后来写的正文保留")
+    func adoptionPreservesLaterBodyEdit() throws {
+        let demo = script()
+        let project = demo.project
+        let id = demo.ending
+        let scope = ProposalScope.selection(nodeID: id, in: project)
+        let proposal = proposal(
+            ProposalPayload(changes: [ProposalChange(target: .node, id: id.rawValue.uuidString, summary: "提案摘要")]),
+            project: project, scope: scope
+        )
+        let preview = ProposalValidator.validate(proposal, in: project, scope: scope)
+        let editor = StoryEditor(project: project)
+        try editor.apply(ProjectMutations.updateNode(id, in: project) { $0.body = "作者刚写的正文" }, name: "写正文")
+        let written = editor.project
+        #expect(try editor.adopt(preview) == 1)
+        #expect(editor.project.node(id)?.body == "作者刚写的正文")
+        #expect(editor.project.node(id)?.summary == "提案摘要")
+        #expect(try editor.undo())
+        #expect(editor.project == written)
+    }
+
+    @MainActor
+    @Test("提案预览之后同一个字段改过，拒绝整组采纳")
+    func adoptionRejectsOverlappingEdit() throws {
+        let demo = script()
+        let project = demo.project
+        let id = demo.ending
+        let scope = ProposalScope.selection(nodeID: id, in: project)
+        let proposal = proposal(
+            ProposalPayload(changes: [ProposalChange(target: .node, id: id.rawValue.uuidString, body: "提案正文")]),
+            project: project, scope: scope
+        )
+        let preview = ProposalValidator.validate(proposal, in: project, scope: scope)
+        let editor = StoryEditor(project: project)
+        try editor.apply(ProjectMutations.updateNode(id, in: project) { $0.body = "作者刚写的正文" }, name: "写正文")
+        let written = editor.project
+        #expect(throws: ProposalApplyError.self) { try editor.adopt(preview) }
+        #expect(editor.project == written)
+    }
+
+    @MainActor
     @Test("项目版本变过，提案整体标为过期并拒绝采纳")
     func staleProposal() throws {
         let demo = script()

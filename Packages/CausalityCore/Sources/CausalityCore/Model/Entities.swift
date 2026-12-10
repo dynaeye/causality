@@ -17,15 +17,18 @@ public enum NodeKind: String, Codable, Sendable, CaseIterable, Hashable {
 }
 
 public enum NodeStatus: String, Codable, Sendable, CaseIterable, Hashable {
-    /// 正式场景，属于某一章。
+    /// 正式场景，属于某一章，参与因果与字数。
     case draft
-    /// 独立灵感卡，尚未接入故事。
+    /// 念头：还没写成正文，但可以留在一章里。
     case idea
+    /// 场景设定：给某一章或某一场看的环境、规则、旁白说明，不推进剧情。
+    case setting
 
     public var displayName: String {
         switch self {
         case .draft: "场景"
         case .idea: "灵感卡"
+        case .setting: "场景设定"
         }
     }
 }
@@ -47,13 +50,13 @@ public enum SceneType: String, Codable, Sendable, CaseIterable, Hashable {
         case .exploration: "探索"
         case .puzzle: "解谜"
         case .combat: "战斗"
-        case .boss: "首领"
+        case .boss: "Boss"
         case .montage: "蒙太奇"
         }
     }
 }
 
-/// 写作完成度。与 `NodeStatus`（正式场景 / 念头）是两根轴，别混。
+/// 写作完成度。与 `NodeStatus`（正式场景 / 念头 / 场景设定）是两根轴，别混。
 public enum WritingState: String, Codable, Sendable, CaseIterable, Hashable {
     case todo
     case drafting
@@ -304,6 +307,7 @@ public enum RelationKind: String, Codable, Sendable, CaseIterable, Hashable {
     case student
     case rival
     case enemy
+    case ally
     case other
 
     public var displayName: String {
@@ -324,6 +328,7 @@ public enum RelationKind: String, Codable, Sendable, CaseIterable, Hashable {
         case .student: "学生"
         case .rival: "对手"
         case .enemy: "仇敌"
+        case .ally: "同伙"
         case .other: "其他"
         }
     }
@@ -340,7 +345,7 @@ public enum RelationKind: String, Codable, Sendable, CaseIterable, Hashable {
         case .youngerSister: .elderSister
         case .mentor: .student
         case .student: .mentor
-        case .sibling, .spouse, .lover, .friend, .rival, .enemy, .other: self
+        case .sibling, .spouse, .lover, .friend, .rival, .enemy, .ally, .other: self
         }
     }
 }
@@ -364,22 +369,26 @@ public struct StoryCharacter: Codable, Sendable, Identifiable, Hashable {
     public var notes: String
     /// 这个人物与其它人物的亲属/亲友关系。只存有向的一份。
     public var relations: [CharacterRelation]
+    /// 主人公。每个工程最多标一位；第一位人物默认是主人公。
+    public var isProtagonist: Bool
 
     public init(
         id: CharacterID = CharacterID(),
         name: String,
         summary: String = "",
         notes: String = "",
-        relations: [CharacterRelation] = []
+        relations: [CharacterRelation] = [],
+        isProtagonist: Bool = false
     ) {
         self.id = id
         self.name = name
         self.summary = summary
         self.notes = notes
         self.relations = relations
+        self.isProtagonist = isProtagonist
     }
 
-    /// 旧工程包里没有 relations，缺了按空处理。
+    /// 旧工程包里没有 relations / isProtagonist，缺了按默认处理。
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(CharacterID.self, forKey: .id)
@@ -387,6 +396,7 @@ public struct StoryCharacter: Codable, Sendable, Identifiable, Hashable {
         summary = try container.decodeIfPresent(String.self, forKey: .summary) ?? ""
         notes = try container.decodeIfPresent(String.self, forKey: .notes) ?? ""
         relations = try container.decodeIfPresent([CharacterRelation].self, forKey: .relations) ?? []
+        isProtagonist = try container.decodeIfPresent(Bool.self, forKey: .isProtagonist) ?? false
     }
 }
 
@@ -532,7 +542,7 @@ public struct Discussion: Codable, Sendable, Identifiable, Hashable {
 
     public init(
         id: DiscussionID = DiscussionID(),
-        title: String = CoreText.text("新讨论"),
+        title: String = "新讨论",
         anchorNodeID: NodeID? = nil,
         references: [DiscussionReference] = [],
         messages: [Message] = [],

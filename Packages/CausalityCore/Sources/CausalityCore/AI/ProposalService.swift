@@ -113,7 +113,7 @@ public struct ProposalRequest: Sendable {
         credential: AICredential,
         excludedReferences: Set<String> = [],
         history: [AIChatTurn] = [],
-        maxOutputTokens: Int = 8000,
+        maxOutputTokens: Int = 16000,
         insertion: CardInsertionPoint? = nil
     ) {
         self.kind = kind
@@ -195,7 +195,12 @@ public actor ProposalService {
         }
 
         if outcome.validated == nil, completion.isTruncated {
-            throw Self.truncated(budget: budget, completion: completion)
+            throw Self.truncated(
+                budget: budget,
+                completion: completion,
+                model: request.effectiveModel,
+                ceiling: request.provider.maxOutputTokensCeiling
+            )
         }
 
         return ProposalResult(
@@ -252,7 +257,12 @@ public actor ProposalService {
         return completion.text.isEmpty && !completion.isInterrupted
     }
 
-    static func truncated(budget: Int, completion: AICompletion) -> AIError {
+    static func truncated(
+        budget: Int,
+        completion: AICompletion,
+        model: String = "",
+        ceiling: Int? = nil
+    ) -> AIError {
         var text = CoreText.format("回复被截断（输出预算 %lld tokens", budget)
         if let used = completion.outputTokens {
             text += CoreText.format("，服务报用掉 %lld", used)
@@ -260,8 +270,14 @@ public actor ProposalService {
         text += CoreText.text(completion.text.isEmpty
             ? "）：思考把额度吃光了，正文一个字也没写出来。"
             : "）：提案写了一半。")
+        if !model.isEmpty {
+            text += CoreText.format("当前模型 %@ 的思考也占输出预算；", model)
+        }
+        if let ceiling, budget >= ceiling {
+            text += CoreText.format("这家服务对输出上限就是 %lld tokens，已经到顶。", ceiling)
+        }
         text += CoreText.text(completion.text.isEmpty
-            ? "这个模型思考很费 token：换一个思考少的模型，或把范围收到几张卡再跑。"
+            ? "换一个思考较少的模型，或把范围收到本章的几张卡再跑。"
             : "把范围收到本章的几张卡，或先用「讨论」把思路理清，再让它整理成大纲。")
         return .truncated(text)
     }

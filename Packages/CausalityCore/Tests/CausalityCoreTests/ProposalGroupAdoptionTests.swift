@@ -68,6 +68,10 @@ struct ProposalGroupAdoptionTests {
 
         #expect(editor.project.node(secretNode)?.body == "守密的人把信压在灯下")
         #expect(editor.project.node(townsfolkNode)?.body == "众人把河灯抬到渡口")
+        #expect(try editor.undo())
+        #expect(editor.adoptedItems(of: validated.proposal.id) == Set(first.adoptableItemIDs))
+        #expect(try editor.redo())
+        #expect(editor.adoptedItems(of: validated.proposal.id) == Set(validated.acceptedItems.map(\.id)))
     }
 
     @MainActor

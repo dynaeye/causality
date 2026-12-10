@@ -1,0 +1,128 @@
+{
+  "literals": {
+    ",，\\n": [
+      "Sources/Causality/App/AISettingsStore.swift:339"
+    ],
+    "500 节点 / 800 关系 / 固定种子": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:52"
+    ],
+    "[export] 写出 \\(path)（\\(data.count) 字节）": [
+      "Sources/Causality/App/ProjectSession.swift:1045",
+      "Sources/Causality/App/ProjectSession.swift:1090"
+    ],
+    "[export] 失败：\\(error)": [
+      "Sources/Causality/App/ProjectSession.swift:1047",
+      "Sources/Causality/App/ProjectSession.swift:1092"
+    ],
+    "[export] 没东西可导": [
+      "Sources/Causality/App/ProjectSession.swift:1040"
+    ],
+    "[export] 没有可导出的大纲": [
+      "Sources/Causality/App/ProjectSession.swift:1085"
+    ],
+    "　\\(point.entry.text)": [
+      "Packages/CausalityCore/Sources/CausalCLI/ThreadCommand.swift:49"
+    ],
+    "。！？!?": [
+      "Packages/CausalityCore/Sources/CausalityCore/Export/BranchSynopsis.swift:419"
+    ],
+    "。！？!?\\n": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/ProseMarkdown.swift:175"
+    ],
+    "一": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "七": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "三": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "九": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "二": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "五": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "八": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "六": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "十": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201",
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:203",
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:206"
+    ],
+    "参考": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:78"
+    ],
+    "发展 \\(attempts)": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:149"
+    ],
+    "四": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "回访旧地": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:121"
+    ],
+    "因": [
+      "Sources/Causality/Views/BrandWordmark.swift:12"
+    ],
+    "基准样本": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:52"
+    ],
+    "弧线": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:78"
+    ],
+    "新建项目不应有校验问题：\\(issues)": [
+      "Sources/Causality/App/ProjectSession.swift:267"
+    ],
+    "新建项目的内置操作失败：\\(error)": [
+      "Sources/Causality/App/ProjectSession.swift:262"
+    ],
+    "新建项目草稿写入失败：\\(error)": [
+      "Sources/Causality/App/ProjectSession.swift:273"
+    ],
+    "日本語": [
+      "Sources/Causality/Theme/InterfaceLanguage.swift:32"
+    ],
+    "果": [
+      "Sources/Causality/Views/BrandWordmark.swift:13"
+    ],
+    "第 \\(index + 1) 个场景的一句摘要。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:76"
+    ],
+    "第 \\(index + 1) 个场景的正文。两三句叙述，用来测量画布与大纲的渲染负担。": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:77"
+    ],
+    "第\\(chineseNumeral(chapters.count + 1))章": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:58"
+    ],
+    "简体中文": [
+      "Sources/Causality/Theme/InterfaceLanguage.swift:30"
+    ],
+    "節點與時機": [
+      "Packages/CausalityCore/Sources/CausalCLI/CLILanguage.swift:25"
+    ],
+    "繁體中文": [
+      "Sources/Causality/Theme/InterfaceLanguage.swift:33"
+    ],
+    "脉络": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/MarkdownLibrary.swift:78"
+    ],
+    "转到下一章": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:131"
+    ],
+    "零": [
+      "Packages/CausalityCore/Sources/CausalityCore/Fixtures/BenchmarkFixture.swift:201"
+    ],
+    "，": [
+      "Packages/CausalityCore/Sources/CausalityCore/Import/StoryboardMarkdown.swift:217"
+    ]
+  }
+}

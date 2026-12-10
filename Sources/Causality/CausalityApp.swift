@@ -143,6 +143,9 @@ struct AppCommands: Commands {
             Button(language.label("线索")) { session?.openThreads() }
                 .keyboardShortcut("l", modifiers: [.command, .shift])
                 .disabled(session?.isOpen != true)
+            Button(language.label("资料库")) { session?.openLibrary() }
+                .keyboardShortcut("k", modifiers: [.command, .shift])
+                .disabled(session?.isOpen != true)
             Button(language.label("试玩")) { session?.startPlaythrough() }
                 .keyboardShortcut("p", modifiers: [.command, .option])
                 .disabled(session?.isOpen != true)

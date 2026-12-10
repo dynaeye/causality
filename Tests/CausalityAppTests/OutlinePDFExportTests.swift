@@ -62,6 +62,68 @@ struct OutlinePDFExportTests {
         }
     }
 
+    @Test("旁白与资料库跟着场景和附录进 PDF")
+    func rendersAmbientAndLibrary() throws {
+        // 这四个小标题来自界面语言；CI 的 runner 是英文环境，不钉住就会取到英文，断言跟着系统漂。
+        let defaults = UserDefaults.standard
+        let savedLanguage = defaults.string(forKey: InterfaceLanguage.storageKey)
+        defaults.set(InterfaceLanguage.simplified.rawValue, forKey: InterfaceLanguage.storageKey)
+        defer {
+            if let savedLanguage {
+                defaults.set(savedLanguage, forKey: InterfaceLanguage.storageKey)
+            } else {
+                defaults.removeObject(forKey: InterfaceLanguage.storageKey)
+            }
+        }
+        var (project, _) = try Self.makeProject(scenes: 2)
+        let nodeID = try #require(project.nodes.first?.id)
+        let owner = StoryCharacter(name: "阿禾", isProtagonist: true)
+        try ProjectEditing.apply(ProjectMutations.appendCharacter(owner, to: project), to: &project)
+        let entry = LibraryEntry(
+            kind: .item,
+            name: "铜钥匙",
+            summary: "能开钟楼侧门",
+            ownerCharacterIDs: [owner.id],
+            attachedNodeIDs: [nodeID],
+            value: 72,
+            maxValue: 100
+        )
+        let line = AmbientLine(
+            nodeID: nodeID,
+            kind: .inner,
+            speakerName: "阿禾",
+            text: "河水比记忆里凉。",
+            conditions: [AmbientCondition(dimension: .weather, value: "雨")]
+        )
+        let category = LibraryCategory(kind: .item, name: "药草")
+        let recipe = LibraryRecipe(
+            kind: .item,
+            inputs: [RecipeRef(categoryID: category.id)],
+            output: RecipeRef(entryID: entry.id)
+        )
+        try ProjectEditing.apply(
+            ProjectMutations.appendLibraryEntry(entry, to: project)
+                + ProjectMutations.appendAmbientLine(line, to: project)
+                + ProjectMutations.appendCategory(category, to: project)
+                + ProjectMutations.appendRecipe(recipe, to: project),
+            to: &project
+        )
+
+        let data = try #require(OutlinePDFExport.makePDF(project: project, route: nil))
+        let document = try #require(PDFDocument(data: data))
+        let text = (0..<document.pageCount).compactMap { document.page(at: $0)?.string }.joined()
+        #expect(text.contains("旁白"))
+        #expect(text.contains("河水比记忆里凉。"))
+        #expect(text.contains("天气 雨"))
+        #expect(text.contains("资料库"))
+        #expect(text.contains("铜钥匙"))
+        #expect(text.contains("能开钟楼侧门"))
+        #expect(text.contains("72 / 100"))
+        #expect(text.contains("主人公"))
+        #expect(text.contains("关系"))
+        #expect(text.contains("药草"))
+    }
+
     @Test("配图与说明进 PDF")
     func drawsImageAndCaption() throws {
         let base = FileManager.default.temporaryDirectory

@@ -21,6 +21,15 @@ public enum ProjectMutations {
         return [.replaceChapter(before: before, after: after)]
     }
 
+    /// 章节次序：把一章拖到新的下标。只动章节数组，卡与连线都不改。
+    public static func moveChapter(_ id: ChapterID, to index: Int, in project: StoryProject) -> [EditOperation] {
+        guard let current = project.chapters.firstIndex(where: { $0.id == id }) else { return [] }
+        let target = min(max(index, 0), project.chapters.count - 1)
+        guard target != current else { return [] }
+        let chapter = project.chapters[current]
+        return [.deleteChapter(chapter, index: current), .insertChapter(chapter, index: target)]
+    }
+
     public static func deleteChapter(_ id: ChapterID, in project: StoryProject) -> [EditOperation] {
         guard let chapter = project.chapter(id) else { return [] }
         var operations: [EditOperation] = []
@@ -101,6 +110,21 @@ public enum ProjectMutations {
             var after = setting
             after.attachedNodeIDs.removeAll { $0 == id }
             operations.append(.replaceSetting(before: setting, after: after))
+        }
+
+        // 资料条目只解除场景挂载，条目本身保留。
+        for entry in project.library where entry.attachedNodeIDs.contains(id) {
+            var after = entry
+            after.attachedNodeIDs.removeAll { $0 == id }
+            operations.append(.replaceLibraryEntry(before: entry, after: after))
+        }
+
+        // 旁白离开场景没有意义，跟着卡一起删。索引倒序，撤销时能原序插回。
+        let ambient = project.ambientLines.enumerated()
+            .filter { $0.element.nodeID == id }
+            .reversed()
+        for (index, line) in ambient {
+            operations.append(.deleteAmbientLine(line, index: index))
         }
 
         for discussion in project.discussions where discussion.anchorNodeID == id {
@@ -325,8 +349,30 @@ public enum ProjectMutations {
 
     // MARK: 人物、地点
 
+    /// 第一位人物默认成为主人公；已经有主人公时原样加入。
     public static func appendCharacter(_ value: StoryCharacter, to project: StoryProject) -> [EditOperation] {
-        [.insertCharacter(value, index: project.characters.count)]
+        var character = value
+        if !project.characters.contains(where: \.isProtagonist) {
+            character.isProtagonist = true
+        }
+        return [.insertCharacter(character, index: project.characters.count)]
+    }
+
+    /// 换主人公：同一个人只标一位，其它人物自动取消。
+    public static func setProtagonist(_ id: CharacterID, in project: StoryProject) -> [EditOperation] {
+        guard project.characters.contains(where: { $0.id == id }) else { return [] }
+        var operations: [EditOperation] = []
+        for character in project.characters where character.id != id && character.isProtagonist {
+            var after = character
+            after.isProtagonist = false
+            operations.append(.replaceCharacter(before: character, after: after))
+        }
+        if let current = project.characters.first(where: { $0.id == id }), !current.isProtagonist {
+            var after = current
+            after.isProtagonist = true
+            operations.append(.replaceCharacter(before: current, after: after))
+        }
+        return operations
     }
 
     public static func setCharacterCanvasPoint(
@@ -378,11 +424,56 @@ public enum ProjectMutations {
         }
     }
 
-    /// 删人物会同时把出场关系从所有场景上摘掉，场景本身保留。
+    /// 删人物：出场关系、持物与旁白署名一起处理。
+    ///
+    /// 物品只摘掉持有人，条目留着；属性与技能长在人物身上，只属于这个人时跟着一起删。
+    /// 删掉的正是主人公时，把第一位剩下的人物接成主人公。
     public static func deleteCharacter(_ id: CharacterID, in project: StoryProject) -> [EditOperation] {
         guard let character = project.characters.first(where: { $0.id == id }) else { return [] }
+        var operations: [EditOperation] = []
+
+        var removals: [(index: Int, entry: LibraryEntry)] = []
+        for (index, entry) in project.library.enumerated() where entry.ownerCharacterIDs.contains(id) {
+            let remaining = entry.ownerCharacterIDs.filter { $0 != id }
+            if remaining.isEmpty, entry.kind.requiresCharacter {
+                removals.append((index, entry))
+            } else {
+                var after = entry
+                after.ownerCharacterIDs = remaining
+                operations.append(.replaceLibraryEntry(before: entry, after: after))
+            }
+        }
+        // 索引倒序删除，撤销时反向即为升序插回。
+        for item in removals.sorted(by: { $0.index > $1.index }) {
+            operations.append(.deleteLibraryEntry(item.entry, index: item.index))
+        }
+        let removedIDs = Set(removals.map(\.entry.id))
+        if !removedIDs.isEmpty {
+            for (recipeIndex, recipe) in project.libraryRecipes.enumerated().reversed()
+            where recipe.inputs.contains(where: { $0.entryID.map(removedIDs.contains) == true })
+                || recipe.output.entryID.map(removedIDs.contains) == true {
+                operations.append(.deleteRecipe(recipe, index: recipeIndex))
+            }
+        }
+
+        for line in project.ambientLines where line.speakerCharacterID == id {
+            var after = line
+            after.speakerCharacterID = nil
+            if after.speakerName.isEmpty { after.speakerName = character.name }
+            operations.append(.replaceAmbientLine(before: line, after: after))
+        }
+
+        if character.isProtagonist,
+           let next = project.characters.first(where: { $0.id != id }),
+           !next.isProtagonist {
+            var after = next
+            after.isProtagonist = true
+            operations.append(.replaceCharacter(before: next, after: after))
+        }
+
         let index = project.characters.firstIndex { $0.id == id } ?? project.characters.count - 1
-        return [.deleteCharacter(character, index: index)]
+        operations.append(.deleteCharacter(character, index: index))
+        return operations
     }
 
     public static func updatePlace(

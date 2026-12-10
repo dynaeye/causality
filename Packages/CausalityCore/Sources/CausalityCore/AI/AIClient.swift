@@ -202,7 +202,7 @@ public actor AIClient {
             if state.text.isEmpty {
                 let used = state.outputTokens.map { CoreText.format("，服务报用掉 %lld", $0) } ?? ""
                 return CoreText.format(
-                    "输出预算 %lld tokens 在写出正文之前就用完了%@——思考过程也算在这里面。已自动加重预算重试仍不够，这一轮要处理的卡太多了。",
+                    "输出预算 %lld tokens 在写出正文之前就用完了%@——思考过程也算在这个预算里。换一个思考较少的模型，或把范围缩到几张卡再试。",
                     budget, used
                 )
             }

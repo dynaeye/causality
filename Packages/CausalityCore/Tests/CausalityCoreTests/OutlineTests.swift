@@ -121,4 +121,98 @@ struct OutlineTests {
         let outline = OutlineBuilder.build(project: builder.finalized())[0]
         #expect(outline.rows.map(\.nodeTitle) == ["正式场景"])
     }
+
+    @Test("念头与场景设定留在大纲，垫在正文之后")
+    func referencesStayInOutline() {
+        var builder = ProjectBuilder(seed: 23, title: "设定")
+        let chapter = builder.project.chapters[0].id
+        let draft = builder.addNode(title: "正文", chapterID: chapter, isEntry: true)
+        let idea = builder.addNode(title: "念头", chapterID: chapter, status: .idea)
+        let setting = builder.addNode(title: "场景设定", chapterID: chapter, status: .setting)
+
+        let outline = OutlineBuilder.build(project: builder.finalized())[0]
+        #expect(outline.rows.map(\.role) == [.scene, .reference, .reference])
+        #expect(outline.rows.map(\.nodeStatus) == [.draft, .idea, .setting])
+        #expect(outline.rows.map(\.nodeID) == [draft, idea, setting])
+        #expect(outline.sceneCount == 1)
+        #expect(outline.referenceCount == 2)
+
+        let project = builder.finalized()
+        let filtered = OutlineBuilder.build(
+            project: project,
+            index: project.makeIndex(),
+            nodes: [draft]
+        )[0]
+        #expect(filtered.rows.map(\.role) == [.scene])
+        #expect(filtered.referenceCount == 0)
+    }
+
+    @Test("章节可以前后移动，撤销复原")
+    func reorderChapters() throws {
+        var builder = ProjectBuilder(seed: 29, title: "章节顺序")
+        let first = builder.project.chapters[0].id
+        let second = builder.addChapter(title: "第二")
+        let third = builder.addChapter(title: "第三")
+        _ = builder.addNode(title: "A", chapterID: first, isEntry: true)
+        _ = builder.addNode(title: "B", chapterID: second, isEntry: true)
+        _ = builder.addNode(title: "C", chapterID: third, isEntry: true)
+
+        var project = builder.finalized()
+        let operations = ProjectMutations.moveChapter(second, to: 2, in: project)
+        try ProjectEditing.apply(operations, to: &project)
+        #expect(project.chapters.map(\.id) == [first, third, second])
+        #expect(OutlineBuilder.build(project: project).map(\.chapterTitle) == ["第一章", "第三", "第二"])
+
+        try ProjectEditing.revert(operations, in: &project)
+        #expect(project.chapters.map(\.id) == [first, second, third])
+
+        let toFront = ProjectMutations.moveChapter(third, to: 0, in: project)
+        try ProjectEditing.apply(toFront, to: &project)
+        #expect(project.chapters.map(\.id) == [third, first, second])
+    }
+
+    @Test("章节改名走同一条编辑路径")
+    func renameChapter() throws {
+        var project = ProjectBuilder(seed: 31, title: "改名").finalized()
+        let id = try #require(project.chapters.first?.id)
+        try ProjectEditing.apply(
+            ProjectMutations.updateChapter(id, in: project) { $0.title = "楔子" },
+            to: &project
+        )
+        #expect(project.chapter(id)?.title == "楔子")
+        #expect(OutlineBuilder.build(project: project).first?.chapterTitle == "楔子")
+    }
+
+    @Test("Markdown 把设定排进章内，灵感卡附录只留章外")
+    func markdownReferences() {
+        var builder = ProjectBuilder(seed: 37, title: "设定导出")
+        let chapter = builder.project.chapters[0].id
+        _ = builder.addNode(title: "正文", chapterID: chapter, isEntry: true)
+        _ = builder.addNode(title: "布景", chapterID: chapter, status: .setting)
+        _ = builder.addNode(title: "章内念头", chapterID: chapter, status: .idea)
+        _ = builder.addNode(title: "全局灵感", status: .idea)
+
+        let markdown = OutlineMarkdown.document(project: builder.finalized()).markdown
+        #expect(markdown.contains("#### 场景设定 · 布景"))
+        #expect(markdown.contains("#### 灵感卡 · 章内念头"))
+        #expect(markdown.contains("- 全局灵感"))
+        // 章内念头只在章节里出现一次，不再进末尾附录。
+        #expect(markdown.components(separatedBy: "章内念头").count == 2)
+    }
+
+    @Test("念头与设定跟着前面那张正文走")
+    func referencesFollowPrecedingScene() {
+        var builder = ProjectBuilder(seed: 41, title: "设定位置")
+        let chapter = builder.project.chapters[0].id
+        let leading = builder.addNode(title: "章首念头", chapterID: chapter, status: .idea)
+        let first = builder.addNode(title: "第一场", chapterID: chapter, isEntry: true)
+        let afterFirst = builder.addNode(title: "第一场设定", chapterID: chapter, status: .setting)
+        let second = builder.addNode(title: "第二场", chapterID: chapter)
+        let afterSecond = builder.addNode(title: "第二场念头", chapterID: chapter, status: .idea)
+        builder.connect(first, to: second, kind: .plain, label: "接下来")
+
+        let outline = OutlineBuilder.build(project: builder.finalized())[0]
+        #expect(outline.rows.map(\.nodeID) == [leading, first, afterFirst, second, afterSecond])
+        #expect(outline.rows.map(\.role) == [.reference, .scene, .reference, .scene, .reference])
+    }
 }

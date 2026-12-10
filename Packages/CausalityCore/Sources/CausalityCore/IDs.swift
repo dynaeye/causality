@@ -66,6 +66,10 @@ public enum SettingTag: Hashable, Sendable {}
 public enum AssetTag: Hashable, Sendable {}
 public enum DiscussionTag: Hashable, Sendable {}
 public enum ThreadTag: Hashable, Sendable {}
+public enum LibraryTag: Hashable, Sendable {}
+public enum CategoryTag: Hashable, Sendable {}
+public enum RecipeTag: Hashable, Sendable {}
+public enum AmbientTag: Hashable, Sendable {}
 
 public typealias NodeID = ID<NodeTag>
 public typealias EdgeID = ID<EdgeTag>
@@ -76,3 +80,7 @@ public typealias SettingID = ID<SettingTag>
 public typealias AssetID = ID<AssetTag>
 public typealias DiscussionID = ID<DiscussionTag>
 public typealias ThreadID = ID<ThreadTag>
+public typealias LibraryID = ID<LibraryTag>
+public typealias CategoryID = ID<CategoryTag>
+public typealias RecipeID = ID<RecipeTag>
+public typealias AmbientID = ID<AmbientTag>

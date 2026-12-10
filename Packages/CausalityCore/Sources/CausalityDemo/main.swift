@@ -15,6 +15,7 @@ func renderOutline(_ project: StoryProject) -> String {
             "汇合跳转 \(outline.revisitCount)",
             "跨章 \(outline.crossChapterCount)",
             "未接线 \(outline.detachedCount)",
+            "设定 \(outline.referenceCount)",
         ].joined(separator: " · ")
         lines.append("【\(outline.chapterTitle)】 " + summary)
         for row in outline.rows {
@@ -28,6 +29,8 @@ func renderOutline(_ project: StoryProject) -> String {
             case .crossChapter:
                 let chapterTitle = row.targetChapterID.flatMap { index.chapterByID[$0]?.title } ?? "另一章"
                 title = "→ 转入 \(chapterTitle)「\(row.nodeTitle)」"
+            case .reference:
+                title = "[\(row.nodeStatus.displayName)] \(row.nodeTitle)"
             }
             let source = row.incoming.map { "  ← \($0.displayText)" } ?? ""
             lines.append("  \(pad)\(title)\(source)")

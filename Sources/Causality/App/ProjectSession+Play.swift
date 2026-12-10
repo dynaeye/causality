@@ -12,6 +12,7 @@ extension ProjectSession {
         isAuditing = false
         isSynopsizing = false
         isThreading = false
+        isBrowsingLibrary = false
         isPlaying = true
         playthrough = play
     }

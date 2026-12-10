@@ -7,18 +7,19 @@ struct InspectorSection<Content: View>: View {
     /// 折叠时显示的摘要。空字符串就只留标题。
     let hint: String
     @Binding var collapsed: Bool
-    let content: Content
+    /// 折叠时不构造内容：旁白、资料这些段落里的菜单只在展开时才建。
+    let content: () -> Content
 
     init(
         title: String,
         hint: String = "",
         collapsed: Binding<Bool>,
-        @ViewBuilder content: () -> Content
+        @ViewBuilder content: @escaping () -> Content
     ) {
         self.title = title
         self.hint = hint
         self._collapsed = collapsed
-        self.content = content()
+        self.content = content
     }
 
     var body: some View {
@@ -48,10 +49,10 @@ struct InspectorSection<Content: View>: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .help(String(format: InterfaceLanguage.label(collapsed ? "展开「%@」" : "收起「%@」"), title))
+            .help(collapsed ? "展开「\(title)」" : "收起「\(title)」")
 
             if !collapsed {
-                content
+                content()
                     .padding(.bottom, 8)
             }
         }

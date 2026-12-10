@@ -41,7 +41,7 @@ struct CharacterMatrixView: View {
             legendItem(.absent, color: theme.borderStrong)
             legendItem(.unwritten, color: theme.border)
             Spacer()
-            Text(String(format: InterfaceLanguage.label("%lld 人 × %lld 章"), matrix.rows.count, matrix.chapters.count))
+            Text("\(matrix.rows.count) 人 × \(matrix.chapters.count) 章")
                 .font(theme.fontMin)
                 .foregroundStyle(theme.textTertiary)
         }
@@ -104,6 +104,12 @@ struct CharacterMatrixView: View {
                     Circle()
                         .fill(row.firstChapterIndex == nil ? theme.borderStrong : theme.accent)
                         .frame(width: 6, height: 6)
+                    if row.character.isProtagonist {
+                        Image(systemName: "star.fill")
+                            .font(.system(size: 8))
+                            .foregroundStyle(theme.accent)
+                            .help("主人公")
+                    }
                     Text(verbatim: row.character.name.isEmpty ? InterfaceLanguage.label("未命名人物") : row.character.name)
                         .font(theme.fontBody)
                         .foregroundStyle(theme.textPrimary)

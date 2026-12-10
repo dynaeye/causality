@@ -56,9 +56,14 @@ struct WordCountTests {
         idea.body = "一个还没写下来的念头。"
         try ProjectEditing.apply(ProjectMutations.appendNode(idea, to: project), to: &project)
 
+        var setting = StoryNode(status: .setting, title: "场景设定", chapterID: chapter.id)
+        setting.body = "这一章的天色、集市声与规矩。"
+        try ProjectEditing.apply(ProjectMutations.appendNode(setting, to: project), to: &project)
+
         let book = WordCount.Book(project: project)
         #expect(book.count(of: scene.id) == WordCount.count(of: scene))
         #expect(book.count(of: idea.id) == WordCount.count(of: idea))
+        #expect(book.count(of: setting.id) == WordCount.count(of: setting))
         #expect(book.count(of: chapter.id) == WordCount.count(of: chapter.id, in: project))
         #expect(book.total == WordCount.total(in: project))
         #expect(book.sceneCount == 1)
